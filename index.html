@@ -56,7 +56,7 @@
   }
   .howto-sub { margin: 0 0 32px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); max-width: 34em; line-height: 1.45; }
   .howto-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
     align-items: start;
   }
   .howto-card { min-width: 0; }
@@ -91,10 +91,12 @@
     font-size: 15px; line-height: 1.5; max-width: 42em;
   }
   .howto-note strong { color: var(--ink); }
-  @media (max-width: 860px) {
-    .howto-grid { grid-template-columns: 1fr; max-width: 320px; }
+  @media (max-width: 1100px) {
+    .howto-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
   }
   @media (max-width: 640px) {
+    .howto-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+    .howto-section { padding: 40px 16px 8px; }
     .screenshots-section { padding: 40px 16px; }
     .ss-wrap { max-width: 100%; }
     .ss-grid { gap: 10px; }
@@ -102,7 +104,6 @@
     .ss-screen { border-radius: 22px; }
     .ss-phone::before { width: 60px; height: 18px; top: 7px; }
     .ss-heading { font-size: 28px; }
-    .howto-section { padding: 40px 16px 8px; }
   }
 </style>
 </head>
@@ -177,7 +178,7 @@
     <section id="howto" class="howto-section" aria-labelledby="howto-heading">
       <div class="howto-wrap">
         <h2 class="howto-heading" id="howto-heading">From here to better weather</h2>
-        <p class="howto-sub">Three taps. One clear next stop.</p>
+        <p class="howto-sub">Four taps. One clear next stop.</p>
         <div class="howto-grid">
           <article class="howto-card">
             <div class="howto-phone">
@@ -202,6 +203,14 @@
             <div class="howto-step" aria-hidden="true">3</div>
             <h3>See why it&rsquo;s #1</h3>
             <p>Expand the pill — weather vs home, conditions, and the match in one glance.</p>
+          </article>
+          <article class="howto-card">
+            <div class="howto-phone">
+              <img src="assets/home-flow/04-sun-king-detail.webp" alt="SunNomad Best Match and Sun King pills expanded for Loreto" width="592" height="1280" loading="lazy" />
+            </div>
+            <div class="howto-step" aria-hidden="true">4</div>
+            <h3>Best Match ≠ just sun</h3>
+            <p>Sun King is pure weather. Best Match weighs place quality too — then Drive There.</p>
           </article>
         </div>
         <p class="howto-note"><strong>Best Match</strong> is your strongest option in range — weather and place quality, not just the nearest pin. One clear answer when you don&rsquo;t want to hunt.</p>
