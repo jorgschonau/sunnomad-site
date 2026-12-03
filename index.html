@@ -48,6 +48,52 @@
   .footer { font-weight: 400; }
   .ph-badge { display: inline-block; margin-top: 28px; }
   .ph-badge img { width: 190px; max-width: 100%; height: auto; display: block; }
+  .howto-section { padding: 56px 20px 20px; }
+  .howto-wrap { max-width: var(--max); margin: 0 auto; }
+  .howto-heading {
+    font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -.03em;
+    margin: 0 0 8px; color: var(--ink); line-height: 1.1;
+  }
+  .howto-sub { margin: 0 0 32px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); max-width: 34em; line-height: 1.45; }
+  .howto-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    align-items: start;
+  }
+  .howto-card { min-width: 0; }
+  .howto-phone {
+    position: relative; border-radius: 28px; background: #111; padding: 8px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset, 0 24px 60px rgba(15,27,45,.16);
+    aspect-ratio: 9 / 19.5; overflow: hidden; margin-bottom: 16px;
+  }
+  .howto-phone::before {
+    content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    width: 64px; height: 18px; background: #111; border-radius: 0 0 12px 12px; z-index: 2;
+  }
+  .howto-phone img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top;
+    border-radius: 20px; display: block;
+  }
+  .howto-step {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 999px;
+    background: rgba(197,106,26,.12); color: var(--accent);
+    font-size: 13px; font-weight: 800; margin: 0 0 8px;
+  }
+  .howto-card h3 {
+    margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--ink);
+  }
+  .howto-card p {
+    margin: 0; font-size: 15px; line-height: 1.5; color: rgba(15,27,45,.7);
+  }
+  .howto-note {
+    margin: 28px 0 0; padding: 16px 18px; border-radius: 14px;
+    background: rgba(197,106,26,.08); color: rgba(15,27,45,.75);
+    font-size: 15px; line-height: 1.5; max-width: 42em;
+  }
+  .howto-note strong { color: var(--ink); }
+  @media (max-width: 860px) {
+    .howto-grid { grid-template-columns: 1fr; max-width: 320px; }
+  }
   @media (max-width: 640px) {
     .screenshots-section { padding: 40px 16px; }
     .ss-wrap { max-width: 100%; }
@@ -56,6 +102,7 @@
     .ss-screen { border-radius: 22px; }
     .ss-phone::before { width: 60px; height: 18px; top: 7px; }
     .ss-heading { font-size: 28px; }
+    .howto-section { padding: 40px 16px 8px; }
   }
 </style>
 </head>
@@ -66,6 +113,7 @@
     </a>
     <nav class="nav">
       <a class="nav__link" href="/updates.html">Updates</a>
+      <a class="nav__link" href="#howto">How it works</a>
       <a class="nav__link" href="#features">Features</a>
       <a class="nav__link" href="#screenshots">Screenshots</a>
       <a class="nav__link" href="#faq">FAQ</a>
@@ -126,11 +174,45 @@
       </div>
     </section>
 
+    <section id="howto" class="howto-section" aria-labelledby="howto-heading">
+      <div class="howto-wrap">
+        <h2 class="howto-heading" id="howto-heading">From here to better weather</h2>
+        <p class="howto-sub">Three taps. One clear next stop.</p>
+        <div class="howto-grid">
+          <article class="howto-card">
+            <div class="howto-phone">
+              <img src="assets/home-flow/01-set-radius.webp" alt="SunNomad map with search radius" width="739" height="1600" loading="lazy" />
+            </div>
+            <div class="howto-step" aria-hidden="true">1</div>
+            <h3>Set your radius</h3>
+            <p>Pick a day and how far you&rsquo;re willing to drive. The map shows what the weather is doing nearby.</p>
+          </article>
+          <article class="howto-card">
+            <div class="howto-phone">
+              <img src="assets/home-flow/02-best-match.webp" alt="SunNomad map summary with Best Match and Sun King" width="591" height="1280" loading="lazy" />
+            </div>
+            <div class="howto-step" aria-hidden="true">2</div>
+            <h3>See what&rsquo;s worth it</h3>
+            <p>The map summary flags Best Match, Sun King, and Budget Pick. Tap to filter matching places.</p>
+          </article>
+          <article class="howto-card">
+            <div class="howto-phone">
+              <img src="assets/home-flow/03-open-place.webp" alt="SunNomad destination detail for Sedona" width="591" height="1280" loading="lazy" />
+            </div>
+            <div class="howto-step" aria-hidden="true">3</div>
+            <h3>Open the place</h3>
+            <p>Check the forecast, Stop &amp; Stay, and costs — then decide if it&rsquo;s worth the drive.</p>
+          </article>
+        </div>
+        <p class="howto-note"><strong>Best Match</strong> is your strongest option in range — weather and place quality, not just the nearest pin. One clear answer when you don&rsquo;t want to hunt.</p>
+      </div>
+    </section>
+
     <section id="screenshots" class="screenshots-section">
       <div class="ss-wrap">
         <h2 class="ss-heading">Screenshots</h2>
         <p class="ss-sub">A quick look inside the app.</p>
-        <p class="ss-label">How It Works</p>
+        <p class="ss-label">Inside the app</p>
         <div class="ss-grid">
           <div class="ss-phone"><div class="ss-screen"><img src="assets/berlin_map.webp" alt="SunNomad weather map over Europe" loading="lazy"></div></div>
           <div class="ss-phone"><div class="ss-screen"><img src="assets/filter_us.webp" alt="SunNomad filter panel" loading="lazy"></div></div>
@@ -155,28 +237,20 @@
       <h2 class="h2">What SunNomad does</h2>
       <div class="seo-grid">
         <div class="seo-block">
+          <h3 class="seo-block__title">Best Match</h3>
+          <p class="body">Your strongest option in the radius — weather and place quality together. One clear pick when you want the answer, not a pile of pins.</p>
+        </div>
+        <div class="seo-block">
+          <h3 class="seo-block__title">Map summary &amp; badges</h3>
+          <p class="body">See what&rsquo;s worth it nearby at a glance — Sun King, Budget Pick, Worth the Drive, and more. Tap to filter matching places. <a href="/weather-badges" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Every weather badge explained →</a></p>
+        </div>
+        <div class="seo-block">
           <h3 class="seo-block__title">Weather map &amp; filters</h3>
-          <p class="body">Set a radius, pick a day up to +10, and filter by sun, rain, snow, or wind. Landscape chips for mountains, coast, and lakes. Sort warmer or cooler — see where the weather is good before you drive.</p>
+          <p class="body">Set a radius, pick a day up to +10, and filter by sun, rain, snow, or wind. Landscape chips for mountains, coast, and lakes. Sort warmer or cooler.</p>
         </div>
         <div class="seo-block">
-          <h3 class="seo-block__title">Weather chips &amp; badges</h3>
-          <p class="body">Heat, streak, and curse on the map. Indian Summer for mild golden days. Spot the signal before you commit to the drive. <a href="/weather-badges" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Every weather badge explained →</a></p>
-        </div>
-        <div class="seo-block">
-          <h3 class="seo-block__title">Stop &amp; Stay</h3>
-          <p class="body">Camping hints for each place — best spot, alternative, and whether freestanding is an option.</p>
-        </div>
-        <div class="seo-block">
-          <h3 class="seo-block__title">Place details</h3>
-          <p class="body">Forecasts, <a href="/weather-badges" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">weather badges</a>, and Stop &amp; Stay hints for each destination — open a place and decide if it's worth the drive.</p>
-        </div>
-        <div class="seo-block">
-          <h3 class="seo-block__title">Your maps</h3>
-          <p class="body">Open places in Apple Maps or Google Maps — your choice is remembered.</p>
-        </div>
-        <div class="seo-block">
-          <h3 class="seo-block__title">Guest or account</h3>
-          <p class="body">Browse the map, filters, and place details without signing in. Create an account to save favourites and sync across devices.</p>
+          <h3 class="seo-block__title">Stop &amp; Stay + costs</h3>
+          <p class="body">Camping hints for each place, plus clearer van-week and fuel costs vs your region — so you know the drive before you roll.</p>
         </div>
       </div>
     </section>
@@ -201,7 +275,7 @@
         </details>
         <details class="faq__item">
           <summary>What do the weather badges mean?</summary>
-          <p>Each badge flags a weather story — Worth the Drive, Sunny Streak, Heatwave, Weather Curse, Indian Summer, and more. <a href="/weather-badges">See every badge explained</a>.</p>
+          <p>Each badge flags a weather story — Best Match, Sun King, Worth the Drive, Sunny Streak, Heatwave, and more. <a href="/weather-badges">See every badge explained</a>.</p>
         </details>
         <details class="faq__item">
           <summary>Who is SunNomad for?</summary>
