@@ -61,9 +61,10 @@
   }
   .howto-card { min-width: 0; }
   .howto-phone {
-    position: relative; border-radius: 28px; background: #111; padding: 8px;
+    position: relative; width: 75%; margin: 0 auto 16px;
+    border-radius: 28px; background: #111; padding: 8px;
     box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset, 0 24px 60px rgba(15,27,45,.16);
-    aspect-ratio: 9 / 19.5; overflow: hidden; margin-bottom: 16px;
+    aspect-ratio: 9 / 19.5; overflow: hidden;
   }
   .howto-phone::before {
     content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
@@ -95,7 +96,8 @@
     .howto-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
   }
   @media (max-width: 640px) {
-    .howto-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+    .howto-grid { grid-template-columns: 1fr; max-width: 240px; margin: 0 auto; }
+    .howto-phone { width: 100%; }
     .howto-section { padding: 40px 16px 8px; }
     .screenshots-section { padding: 40px 16px; }
     .ss-wrap { max-width: 100%; }
