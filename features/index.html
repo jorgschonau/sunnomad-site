@@ -59,8 +59,9 @@
     }
     .fx-block p:last-child{ margin-bottom:0; }
 
+    /* One phone size across secondary blocks; intro can be slightly larger */
     .fx-phone{
-      position:relative; width:100%; max-width:220px;
+      position:relative; width:100%; max-width:200px;
       border-radius:22px; background:#111; padding:6px;
       box-shadow:0 0 0 1px rgba(255,255,255,.07) inset, 0 16px 40px rgba(15,27,45,.16);
       aspect-ratio:9 / 19.5; overflow:hidden;
@@ -73,11 +74,11 @@
     /* Intro: copy + primary screenshot */
     .fx-intro{
       display:grid;
-      grid-template-columns:minmax(0,1fr) minmax(160px,220px);
+      grid-template-columns:minmax(0,1fr) 200px;
       gap:20px 28px;
       align-items:start;
     }
-    .fx-intro .fx-phone{ max-width:220px; justify-self:end; }
+    .fx-intro .fx-phone{ max-width:200px; justify-self:end; }
 
     .fx-modes{
       margin:14px 0 14px; padding:0; list-style:none;
@@ -102,29 +103,30 @@
     }
     .fx-compare strong{ color:var(--ink); }
 
-    /* Compact where-it-lives */
+    /* Compact where-it-lives — same phone width as quote shots */
     .fx-lives{
       display:grid;
-      grid-template-columns:minmax(120px,160px) minmax(0,1fr);
-      gap:16px 18px;
+      grid-template-columns:200px minmax(0,1fr);
+      gap:16px 20px;
       align-items:center;
-      padding:14px 14px;
+      padding:14px 16px;
       background:rgba(255,255,255,.7);
       border:1px solid rgba(15,27,45,.08);
       border-radius:16px;
     }
-    .fx-lives .fx-phone{ max-width:160px; }
+    .fx-lives .fx-phone{ max-width:200px; }
     .fx-lives h3{ margin-bottom:6px; }
     .fx-lives p{ margin:0; font-size:14px; }
 
-    /* Quote trio */
+    /* Quote trio — hard-capped to same 200px phones, not ⅓ page width */
     .fx-quotes{
       display:grid;
-      grid-template-columns:repeat(3, minmax(0,1fr));
+      grid-template-columns:repeat(3, 200px);
       gap:12px;
       margin-top:12px;
+      justify-content:start;
     }
-    .fx-quotes .fx-phone{ max-width:none; width:100%; }
+    .fx-quotes .fx-phone{ max-width:200px; width:200px; }
 
     .fx-more{
       margin:8px 0 0; padding:14px 16px;
@@ -137,18 +139,30 @@
 
     @media (max-width:720px){
       .fx-intro{ grid-template-columns:1fr; }
-      .fx-intro .fx-phone{ justify-self:start; max-width:200px; }
+      .fx-intro .fx-phone{ justify-self:start; }
       .fx-modes{ grid-template-columns:1fr; }
       .fx-lives{
-        grid-template-columns:minmax(110px,140px) minmax(0,1fr);
-        gap:12px;
+        grid-template-columns:160px minmax(0,1fr);
+        gap:12px 14px;
       }
-      .fx-quotes{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+      .fx-lives .fx-phone,
+      .fx-quotes .fx-phone,
+      .fx-intro .fx-phone{ max-width:160px; width:160px; }
+      .fx-quotes{
+        grid-template-columns:repeat(3, 160px);
+        gap:8px;
+      }
     }
-    @media (max-width:480px){
+    @media (max-width:520px){
       .fx-lives{ grid-template-columns:1fr; }
-      .fx-lives .fx-phone{ max-width:160px; }
-      .fx-quotes{ grid-template-columns:1fr; max-width:220px; }
+      .fx-lives .fx-phone,
+      .fx-quotes .fx-phone,
+      .fx-intro .fx-phone{ max-width:180px; width:180px; }
+      .fx-quotes{
+        grid-template-columns:repeat(3, minmax(0,1fr));
+        max-width:100%;
+      }
+      .fx-quotes .fx-phone{ width:100%; max-width:none; }
     }
   </style>
 </head>
