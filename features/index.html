@@ -110,10 +110,10 @@
     }
     .fx-compare strong{ color:var(--ink); }
 
-    /* Compact where-it-lives — same phone width as quote shots */
+    /* Where it lives — native screenshot aspect, never crop the tip */
     .fx-lives{
       display:grid;
-      grid-template-columns:200px minmax(0,1fr);
+      grid-template-columns:minmax(180px,240px) minmax(0,1fr);
       gap:16px 20px;
       align-items:center;
       padding:14px 16px;
@@ -121,7 +121,19 @@
       border:1px solid rgba(15,27,45,.08);
       border-radius:16px;
     }
-    .fx-lives .fx-phone{ max-width:200px; }
+    .fx-lives-shot{
+      margin:0;
+      max-width:240px;
+      width:100%;
+      border-radius:18px;
+      background:#111;
+      padding:6px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.07) inset, 0 12px 28px rgba(15,27,45,.14);
+    }
+    .fx-lives-shot img{
+      display:block; width:100%; height:auto;
+      border-radius:14px;
+    }
     .fx-lives h3{ margin-bottom:6px; }
     .fx-lives p{ margin:0; font-size:14px; }
 
@@ -197,10 +209,10 @@
       .fx-intro .fx-phone{ justify-self:start; }
       .fx-modes{ grid-template-columns:1fr; }
       .fx-lives{
-        grid-template-columns:160px minmax(0,1fr);
+        grid-template-columns:minmax(140px,180px) minmax(0,1fr);
         gap:12px 14px;
       }
-      .fx-lives .fx-phone,
+      .fx-lives-shot{ max-width:180px; }
       .fx-intro .fx-phone{ max-width:160px; width:160px; }
       .fx-carousel{ max-width:100%; }
       .fx-carousel__nav--prev{ left:4px; }
@@ -208,7 +220,7 @@
     }
     @media (max-width:640px){
       .fx-lives{ grid-template-columns:1fr; }
-      .fx-lives .fx-phone,
+      .fx-lives-shot{ max-width:200px; }
       .fx-intro .fx-phone{ max-width:180px; width:180px; }
       .fx-carousel{ max-width:100%; }
       .fx-carousel__viewport{
@@ -279,15 +291,15 @@
 
     <div class="fx-block">
       <div class="fx-lives">
-        <div class="fx-phone">
+        <figure class="fx-lives-shot">
           <img
-            src="/assets/features/feeling-lucky-map.webp?v=20261204fed"
+            src="/assets/features/feeling-lucky-map.webp?v=20261204g"
             alt="Feeling Lucky tip pointing at the dice on the SunNomad map"
-            width="592"
+            width="720"
             height="1280"
             loading="lazy"
           />
-        </div>
+        </figure>
         <div>
           <h3>Where it lives</h3>
           <p>Look for the dice button on the right-hand side of the weather map. Pick your mood, choose your radius and leave the destination to chance.</p>
