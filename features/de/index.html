@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Features — SunNomad</title>
+  <meta name="description" content="Jenseits der Karte — Feeling Lucky und weitere Wege zum nächsten SunNomad-Ziel." />
+  <meta name="theme-color" content="#fbf7ef" />
+  <link rel="canonical" href="https://sunnomad.app/features/de" />
+  <link rel="alternate" hreflang="en" href="https://sunnomad.app/features" />
+  <link rel="alternate" hreflang="de" href="https://sunnomad.app/features/de" />
+  <meta property="og:title" content="Jenseits der Karte — SunNomad Features" />
+  <meta property="og:description" content="Weitere Wege zu deinem nächsten Ziel — angefangen mit Feeling Lucky." />
+  <meta property="og:url" content="https://sunnomad.app/features/de" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sunnomad.app/assets/sunnomad-logo.png?v=20261112" />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261109e" />
+  <style>
+    .fx-page{ max-width:960px; margin:0 auto; padding:16px 20px 64px; }
+    .fx-pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 14px; border-radius:999px;
+      background:rgba(197,106,26,.12); color:var(--accent);
+      font-weight:800; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+      margin-bottom:16px;
+    }
+    .fx-page h1{
+      font-size:clamp(32px,4.5vw,48px); font-weight:800;
+      letter-spacing:-.04em; line-height:1.08; margin:0 0 8px; color:var(--ink);
+    }
+    .fx-lead{
+      color:var(--muted); font-size:clamp(16px,2vw,19px);
+      line-height:1.45; margin:0 0 32px; max-width:32em;
+    }
+
+    /* Modular feature module — reuse for future extras */
+    .fx-module{
+      margin:0 0 40px;
+      padding-top:8px;
+      border-top:1px solid rgba(15,27,45,.08);
+    }
+    .fx-module:first-of-type{ border-top:0; padding-top:0; }
+    .fx-module > h2{
+      margin:0 0 6px; font-size:clamp(26px,3.2vw,34px); font-weight:800;
+      letter-spacing:-.03em; color:var(--ink); line-height:1.15;
+    }
+    .fx-module__tag{
+      margin:0 0 18px; font-size:12px; font-weight:800; letter-spacing:.08em;
+      text-transform:uppercase; color:rgba(15,27,45,.42);
+    }
+
+    .fx-block{ margin:0 0 28px; }
+    .fx-block:last-child{ margin-bottom:0; }
+    .fx-block h3{
+      margin:0 0 10px; font-size:clamp(18px,2.2vw,22px); font-weight:800;
+      letter-spacing:-.02em; color:var(--ink);
+    }
+    .fx-block p{
+      margin:0 0 12px; font-size:15px; line-height:1.55; color:rgba(15,27,45,.72);
+    }
+    .fx-block p:last-child{ margin-bottom:0; }
+
+    /* One phone size across secondary blocks; intro can be slightly larger */
+    .fx-phone{
+      position:relative; width:100%; max-width:200px;
+      border-radius:22px; background:#111; padding:6px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.07) inset, 0 16px 40px rgba(15,27,45,.16);
+      aspect-ratio:9 / 19.5; overflow:hidden;
+    }
+    .fx-phone img{
+      width:100%; height:100%; object-fit:cover; object-position:top;
+      border-radius:16px; display:block;
+    }
+
+    /* Intro: copy + primary screenshot */
+    .fx-intro{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 200px;
+      gap:20px 28px;
+      align-items:start;
+    }
+    .fx-intro .fx-phone{ max-width:200px; justify-self:end; }
+
+    .fx-modes{
+      margin:14px 0 14px; padding:0; list-style:none;
+      display:grid; grid-template-columns:1fr 1fr; gap:8px 12px;
+    }
+    .fx-modes li{
+      margin:0; padding:10px 12px;
+      background:rgba(255,255,255,.7);
+      border:1px solid rgba(15,27,45,.08);
+      border-radius:12px;
+      font-size:14px; line-height:1.35; color:rgba(15,27,45,.72);
+    }
+    .fx-modes strong{
+      display:block; font-size:14px; font-weight:800; color:var(--ink);
+      margin-bottom:2px; letter-spacing:-.01em;
+    }
+
+    .fx-compare{
+      margin:14px 0 0; padding:12px 14px;
+      background:rgba(197,106,26,.08); border-radius:12px;
+      font-size:14px; line-height:1.5; color:rgba(15,27,45,.75);
+    }
+    .fx-compare strong{ color:var(--ink); }
+
+    /* Compact where-it-lives — same phone width as quote shots */
+    .fx-lives{
+      display:grid;
+      grid-template-columns:200px minmax(0,1fr);
+      gap:16px 20px;
+      align-items:center;
+      padding:14px 16px;
+      background:rgba(255,255,255,.7);
+      border:1px solid rgba(15,27,45,.08);
+      border-radius:16px;
+    }
+    .fx-lives .fx-phone{ max-width:200px; }
+    .fx-lives h3{ margin-bottom:6px; }
+    .fx-lives p{ margin:0; font-size:14px; }
+
+    /* Fate quote carousel — 3 visible desktop, swipe + peek mobile */
+    .fx-fate__punch{
+      margin:0 0 14px !important;
+      font-size:15px; font-weight:800; letter-spacing:-.01em;
+      color:var(--ink); line-height:1.4;
+    }
+    .fx-carousel{
+      position:relative;
+      margin-top:4px;
+      max-width:calc(3 * 200px + 2 * 12px);
+    }
+    .fx-carousel__viewport{
+      overflow:hidden;
+      width:100%;
+      border-radius:4px;
+    }
+    .fx-carousel__track{
+      display:flex;
+      gap:12px;
+      transition:transform .35s ease;
+      will-change:transform;
+    }
+    .fx-carousel__slide{
+      flex:0 0 200px;
+      width:200px;
+    }
+    .fx-carousel__slide .fx-phone{
+      max-width:200px; width:200px;
+      box-shadow:0 10px 28px rgba(15,27,45,.12);
+    }
+    .fx-carousel__nav{
+      position:absolute; top:50%; transform:translateY(-50%);
+      z-index:2;
+      width:34px; height:34px; border-radius:999px;
+      border:1px solid rgba(15,27,45,.12);
+      background:rgba(255,255,255,.92);
+      color:var(--ink);
+      display:inline-flex; align-items:center; justify-content:center;
+      cursor:pointer; padding:0;
+      box-shadow:0 6px 16px rgba(15,27,45,.1);
+    }
+    .fx-carousel__nav:hover{ background:#fff; }
+    .fx-carousel__nav:disabled{ opacity:.35; cursor:default; }
+    .fx-carousel__nav--prev{ left:-14px; }
+    .fx-carousel__nav--next{ right:-14px; }
+    .fx-carousel__nav svg{ width:16px; height:16px; display:block; }
+    .fx-carousel__dots{
+      display:flex; justify-content:center; gap:7px;
+      margin:12px 0 0; padding:0; list-style:none;
+    }
+    .fx-carousel__dots button{
+      width:7px; height:7px; border-radius:999px; border:0; padding:0;
+      background:rgba(15,27,45,.18); cursor:pointer;
+    }
+    .fx-carousel__dots button[aria-current="true"]{
+      background:var(--accent); width:16px;
+    }
+
+    .fx-more{
+      margin:8px 0 0; padding:14px 16px;
+      border:1px dashed rgba(15,27,45,.16); border-radius:14px;
+      color:rgba(15,27,45,.55); font-size:14px; line-height:1.45;
+    }
+    .fx-cta{ margin-top:22px; font-size:15px; }
+    .fx-cta a{ color:var(--accent); font-weight:700; text-decoration:none; }
+    .fx-cta a:hover{ text-decoration:underline; }
+
+    @media (max-width:720px){
+      .fx-intro{ grid-template-columns:1fr; }
+      .fx-intro .fx-phone{ justify-self:start; }
+      .fx-modes{ grid-template-columns:1fr; }
+      .fx-lives{
+        grid-template-columns:160px minmax(0,1fr);
+        gap:12px 14px;
+      }
+      .fx-lives .fx-phone,
+      .fx-intro .fx-phone{ max-width:160px; width:160px; }
+      .fx-carousel{ max-width:100%; }
+      .fx-carousel__nav--prev{ left:4px; }
+      .fx-carousel__nav--next{ right:4px; }
+    }
+    @media (max-width:640px){
+      .fx-lives{ grid-template-columns:1fr; }
+      .fx-lives .fx-phone,
+      .fx-intro .fx-phone{ max-width:180px; width:180px; }
+      .fx-carousel{ max-width:100%; }
+      .fx-carousel__viewport{
+        overflow-x:auto;
+        scroll-snap-type:x mandatory;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+      }
+      .fx-carousel__viewport::-webkit-scrollbar{ display:none; }
+      .fx-carousel__track{
+        transition:none;
+        padding-right:18%;
+      }
+      .fx-carousel__slide{
+        flex:0 0 72%;
+        width:72%;
+        scroll-snap-align:start;
+      }
+      .fx-carousel__slide .fx-phone{
+        width:100%; max-width:none;
+      }
+      .fx-carousel__nav{ display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="/" aria-label="SunNomad home">
+    <img class="brand__logo--hero" src="/assets/sunnomad-logo.png?v=20261112" alt="SunNomad logo" />
+  </a>
+  <a href="/" class="back-link">← Zur Startseite</a>
+  <a href="/features" class="back-link" style="font-size:13px;color:rgba(15,27,45,.55);">English</a>
+</header>
+
+<main class="fx-page">
+  <div class="fx-pill">✨ Features</div>
+  <h1>Jenseits der Karte</h1>
+  <p class="fx-lead">Weitere Wege zu deinem nächsten Ziel.</p>
+
+  <section class="fx-module" id="feeling-lucky" aria-labelledby="feeling-lucky-title">
+    <p class="fx-module__tag">Feature</p>
+    <h2 id="feeling-lucky-title">Feeling Lucky</h2>
+
+    <div class="fx-block fx-intro">
+      <div>
+        <h3>Wähle deine Art von Escape</h3>
+        <p>Manchmal sind die besten Trips die, die du nicht geplant hast.</p>
+        <p>Wirf die Würfel und lass SunNomad dich mit einem lohnenden Ziel in deinem Radius überraschen. Du entscheidest, welche Art Escape du willst. SunNomad erledigt den Rest.</p>
+        <ul class="fx-modes">
+          <li><strong>Chase the Sun</strong> Auf die Sonne zu.</li>
+          <li><strong>Cool Me Down</strong> Raus aus der Hitze.</li>
+          <li><strong>Into the Wild</strong> Nationalparks, Berge und wilde Landschaften.</li>
+          <li><strong>Get Me Out of Here!</strong> Kein Plan. Einfach irgendwohin, das sich lohnt.</li>
+        </ul>
+        <p>Wähle Modus und Radius — dann würfeln.</p>
+        <p class="fx-compare"><strong>Best Match</strong> findet deine stärkste Option. <strong>Feeling Lucky</strong> lässt Platz für Abenteuer.</p>
+      </div>
+      <div class="fx-phone">
+        <img
+          src="/assets/features/feeling-lucky-picker.webp?v=20261204"
+          alt="Feeling Lucky — pick mode and radius, then roll the dice"
+          width="592"
+          height="1280"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <div class="fx-block">
+      <div class="fx-lives">
+        <div class="fx-phone">
+          <img
+            src="/assets/features/feeling-lucky-map.webp?v=20261204b"
+            alt="Feeling Lucky tip pointing at the dice on the SunNomad map"
+            width="592"
+            height="1280"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h3>Wo du es findest</h3>
+          <p>Der Würfel sitzt rechts auf der Wetterkarte. Mood wählen, Radius setzen — und das Ziel dem Zufall überlassen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-block fx-fate">
+      <h3>Ein bisschen Schicksal, ein bisschen Abenteuer</h3>
+      <p>Ein Wurf mit den Würfeln, ein bisschen Weisheit und gelegentlich fragwürdiger Rat.</p>
+      <p>Von alten Dichtern und literarischen Klassikern bis zu Kultfilmen, Songzeilen und herrlich absurder Roadside-Philosophie. Du weißt nie genau, was kommt.</p>
+      <p class="fx-fate__punch">Das Ziel ist eine Überraschung. Die Qualität nicht.</p>
+
+      <div class="fx-carousel" data-fx-carousel>
+        <button type="button" class="fx-carousel__nav fx-carousel__nav--prev" aria-label="Vorherige Screenshots" data-fx-prev>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5 6 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="fx-carousel__viewport" data-fx-viewport>
+          <div class="fx-carousel__track" data-fx-track>
+            <div class="fx-carousel__slide">
+              <div class="fx-phone">
+                <img src="/assets/features/feeling-lucky-quote-1.webp?v=20261204c" alt="Feeling Lucky — Critical hit, Shawshank Redemption" width="592" height="1280" loading="lazy" />
+              </div>
+            </div>
+            <div class="fx-carousel__slide">
+              <div class="fx-phone">
+                <img src="/assets/features/feeling-lucky-quote-2.webp?v=20261204c" alt="Feeling Lucky — Boxcars, Matsuo Bashō" width="592" height="1280" loading="lazy" />
+              </div>
+            </div>
+            <div class="fx-carousel__slide">
+              <div class="fx-phone">
+                <img src="/assets/features/feeling-lucky-quote-3.webp?v=20261204c" alt="Feeling Lucky — Lucky seven, The Dice Man" width="592" height="1280" loading="lazy" />
+              </div>
+            </div>
+            <div class="fx-carousel__slide">
+              <div class="fx-phone">
+                <img src="/assets/features/feeling-lucky-quote-4.webp?v=20261204c" alt="Feeling Lucky — Lucky seven, The Big Lebowski" width="592" height="1280" loading="lazy" />
+              </div>
+            </div>
+            <div class="fx-carousel__slide">
+              <div class="fx-phone">
+                <img src="/assets/features/feeling-lucky-quote-5.webp?v=20261204c" alt="Feeling Lucky — Lucky seven, Werner Herzog" width="592" height="1280" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="fx-carousel__nav fx-carousel__nav--next" aria-label="Nächste Screenshots" data-fx-next>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8 5.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="fx-carousel__dots" data-fx-dots role="tablist" aria-label="Zitat-Screenshots"></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="fx-more">Weitere Features landen hier, sobald sie live sind&mdash;gleiche Seite, neue Module.</p>
+
+  <p class="fx-cta">
+    <a href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_features&amp;mt=8">SunNomad im App Store →</a>
+    &nbsp;·&nbsp;
+    <a href="/weather-badges">Wetter-Badges erklärt →</a>
+  </p>
+</main>
+
+<footer class="footer">
+  <div class="footer__left">
+    <div class="publisher">
+      <img class="publisher__logo" src="/assets/goldieapps.png" alt="GoldieApps" />
+      <div class="publisher__text">
+        <div class="publisher__line"><strong><a href="https://www.linkedin.com/company/goldieapps" target="_blank" rel="noopener noreferrer">GoldieApps</a></strong></div>
+        <div class="publisher__line">Built for van life. Inspired by dog life.</div>
+        <div class="publisher__line" style="margin-top:8px;font-size:14px;color:rgba(15,27,45,.60);">© GoldieApps 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__right">
+    <a href="/updates.html">Updates</a>
+    <a href="/features">Features</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/support">Support</a>
+    <a href="https://www.linkedin.com/company/goldieapps" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:hola@sunnomad.app">Contact</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-fx-carousel]');
+  if (!root) return;
+  var viewport = root.querySelector('[data-fx-viewport]');
+  var track = root.querySelector('[data-fx-track]');
+  var slides = Array.prototype.slice.call(root.querySelectorAll('.fx-carousel__slide'));
+  var prevBtn = root.querySelector('[data-fx-prev]');
+  var nextBtn = root.querySelector('[data-fx-next]');
+  var dotsWrap = root.querySelector('[data-fx-dots]');
+  var index = 0;
+  var gap = 12;
+
+  function mobileMode() {
+    return window.matchMedia('(max-width: 640px)').matches;
+  }
+
+  function visibleCount() {
+    return mobileMode() ? 1 : 3;
+  }
+
+  function maxIndex() {
+    return Math.max(0, slides.length - visibleCount());
+  }
+
+  function slideStep() {
+    if (!slides[0]) return 0;
+    return slides[0].getBoundingClientRect().width + gap;
+  }
+
+  function renderDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    var pages = maxIndex() + 1;
+    for (var i = 0; i < pages; i += 1) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Satz ' + (i + 1) + ' anzeigen');
+      if (i === index) btn.setAttribute('aria-current', 'true');
+      (function (page) {
+        btn.addEventListener('click', function () { goTo(page); });
+      })(i);
+      dotsWrap.appendChild(btn);
+    }
+  }
+
+  function syncNav() {
+    if (prevBtn) prevBtn.disabled = index <= 0;
+    if (nextBtn) nextBtn.disabled = index >= maxIndex();
+    if (!dotsWrap) return;
+    var buttons = dotsWrap.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i += 1) {
+      if (i === index) buttons[i].setAttribute('aria-current', 'true');
+      else buttons[i].removeAttribute('aria-current');
+    }
+  }
+
+  function goTo(next) {
+    index = Math.max(0, Math.min(maxIndex(), next));
+    if (mobileMode()) {
+      var left = slides[index] ? slides[index].offsetLeft : 0;
+      viewport.scrollTo({ left: left, behavior: 'smooth' });
+    } else {
+      track.style.transform = 'translateX(' + (-index * slideStep()) + 'px)';
+    }
+    syncNav();
+  }
+
+  function onScroll() {
+    if (!mobileMode()) return;
+    var step = slideStep() || 1;
+    var next = Math.round(viewport.scrollLeft / step);
+    index = Math.max(0, Math.min(maxIndex(), next));
+    syncNav();
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(index - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(index + 1); });
+  viewport.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    track.style.transform = '';
+    renderDots();
+    goTo(Math.min(index, maxIndex()));
+  });
+
+  renderDots();
+  syncNav();
+})();
+</script>
+
+</body>
+</html>
