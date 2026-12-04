@@ -69,8 +69,13 @@
       aspect-ratio:9 / 19.5; overflow:hidden;
     }
     .fx-phone img{
-      width:100%; height:100%; object-fit:cover; object-position:top;
+      width:100%; height:100%; object-fit:cover; object-position:center top;
       border-radius:16px; display:block;
+    }
+    /* Map tip shot: keep full UI (dice callout) — never side-crop */
+    .fx-lives .fx-phone img{
+      object-fit:contain; object-position:center;
+      background:#111;
     }
 
     /* Intro: copy + primary screenshot */
@@ -277,7 +282,7 @@
       <div class="fx-lives">
         <div class="fx-phone">
           <img
-            src="/assets/features/feeling-lucky-map.webp?v=20261204eed"
+            src="/assets/features/feeling-lucky-map.webp?v=20261204fed"
             alt="Feeling Lucky tip pointing at the dice on the SunNomad map"
             width="592"
             height="1280"
