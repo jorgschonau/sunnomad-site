@@ -13,7 +13,7 @@
   <meta property="og:description" content="More ways to discover your next destination — starting with Feeling Lucky." />
   <meta property="og:url" content="https://sunnomad.app/features" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://sunnomad.app/assets/sunnomad-logo.png?v=20261112" />
+  <meta property="og:image" content="https://sunnomad.app/assets/features/feeling-lucky-og.webp?v=20261205" />
   <link rel="icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/styles.css?v=20261109e" />
   <style>
@@ -103,6 +103,32 @@
       font-size:14px; line-height:1.5; color:rgba(15,27,45,.75);
     }
     .fx-compare strong{ color:var(--ink); }
+
+
+    /* Cinematic mood strip — roll → land → crossroads */
+    .fx-mood{
+      margin:0 0 28px;
+    }
+    .fx-mood__grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      list-style:none; margin:0; padding:0;
+    }
+    .fx-mood__grid figure{
+      margin:0; border-radius:14px; overflow:hidden;
+      background:#1a1410;
+      box-shadow:0 10px 28px rgba(15,27,45,.12);
+      aspect-ratio:1024 / 682;
+    }
+    .fx-mood__grid img{
+      display:block; width:100%; height:100%;
+      object-fit:cover; object-position:center;
+    }
+    .fx-mood__caption{
+      margin:10px 0 0; font-size:13px; line-height:1.4;
+      color:rgba(15,27,45,.55);
+    }
 
     /* Where it lives — native screenshot aspect, never crop the tip */
     .fx-lives{
@@ -238,6 +264,20 @@
       }
       .fx-carousel__nav{ display:none; }
     }
+
+    @media (max-width:720px){
+      .fx-mood__grid{
+        display:flex; gap:10px; overflow-x:auto;
+        scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+        padding-bottom:4px;
+      }
+      .fx-mood__grid > li{
+        flex:0 0 78%; scroll-snap-align:start;
+      }
+    }
+    @media (min-width:721px) and (max-width:900px){
+      .fx-mood__grid{ gap:8px; }
+    }
   </style>
 </head>
 <body>
@@ -281,6 +321,28 @@
           loading="eager"
         />
       </div>
+    </div>
+
+
+    <div class="fx-block fx-mood" aria-label="Feeling Lucky atmosphere">
+      <ul class="fx-mood__grid">
+        <li>
+          <figure>
+            <img src="/assets/features/feeling-lucky-mood-1.webp?v=20261205" alt="Rolling the dice at a desert roadside stop" width="1024" height="682" loading="lazy" />
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="/assets/features/feeling-lucky-mood-2.webp?v=20261205" alt="The die lands on a living map of the road ahead" width="1024" height="682" loading="lazy" />
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="/assets/features/feeling-lucky-mood-3.webp?v=20261205" alt="A dice signpost at a desert crossroads" width="1024" height="682" loading="lazy" />
+          </figure>
+        </li>
+      </ul>
+      <p class="fx-mood__caption">Roll. Land. Pick a road.</p>
     </div>
 
     <div class="fx-block">
