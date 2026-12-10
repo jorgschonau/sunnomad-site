@@ -104,6 +104,25 @@
       font-size:14px; line-height:1.55; color:rgba(15,27,45,.7);
       max-width:42em;
     }
+
+    .bd-cta-row{
+      display:flex; flex-wrap:wrap; gap:10px 14px;
+      align-items:center; margin:0 0 28px;
+    }
+    .bd-cta-btn{
+      display:inline-flex; align-items:center;
+      padding:8px 14px; border-radius:999px;
+      background:var(--accent); color:#fff !important;
+      font-weight:700; font-size:12.5px; letter-spacing:.01em;
+      text-decoration:none !important; line-height:1.2;
+      box-shadow:0 6px 16px rgba(197,106,26,.22);
+    }
+    .bd-cta-btn:hover{ filter:brightness(1.05); }
+    .bd-cta-link{
+      color:var(--accent); font-weight:700; text-decoration:none; font-size:13px;
+    }
+    .bd-cta-link:hover{ text-decoration:underline; }
+
     .bd-cta{ margin-top:28px; }
     .bd-cta a{
       color:var(--accent); font-weight:700; text-decoration:none;
@@ -138,11 +157,10 @@
     <a href="/destination-badges" style="color:var(--accent);font-weight:700;text-decoration:none;">Destination Badges</a> page.
   </p>
 
-  <p class="bd-cta" style="margin:0 0 36px;">
-    <a href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_weather_badges&amp;mt=8">Download SunNomad on the App Store</a>
-    &nbsp;·&nbsp;
-    <a href="/destination-badges">Destination badges explained →</a>
-  </p>
+  <div class="bd-cta-row">
+    <a class="bd-cta-btn" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_weather_badges&amp;mt=8">Download SunNomad on the App Store</a>
+    <a class="bd-cta-link" href="/destination-badges">Destination badges explained →</a>
+  </div>
 
   <figure class="bd-hero">
     <figcaption>Ever wondered what those little icons aka weather badges on the SunNomad map mean? Here&rsquo;s how to read them.</figcaption>
@@ -423,12 +441,10 @@
     </div>
   </section>
 
-  <p class="bd-cta">
-    See them live in the app —
-    <a href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_weather_badges&amp;mt=8">Download SunNomad on the App Store</a>
-    &nbsp;·&nbsp;
-    <a href="/destination-badges">Destination badges explained →</a>
-  </p>
+  <div class="bd-cta-row" style="margin-top:28px; margin-bottom:0;">
+    <a class="bd-cta-btn" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_weather_badges&amp;mt=8">Download SunNomad on the App Store</a>
+    <a class="bd-cta-link" href="/destination-badges">Destination badges explained →</a>
+  </div>
 </main>
 
 <footer class="footer">

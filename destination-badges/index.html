@@ -36,20 +36,22 @@
       margin:0 0 36px; max-width:42em;
       font-size:15px; line-height:1.55; color:rgba(15,27,45,.72);
     }
+
     .bd-cta-row{
-      display:flex; flex-wrap:wrap; gap:10px 16px;
-      align-items:center; margin:0 0 36px;
+      display:flex; flex-wrap:wrap; gap:10px 14px;
+      align-items:center; margin:0 0 28px;
     }
     .bd-cta-btn{
       display:inline-flex; align-items:center;
-      padding:12px 18px; border-radius:999px;
+      padding:8px 14px; border-radius:999px;
       background:var(--accent); color:#fff !important;
-      font-weight:800; font-size:14px; text-decoration:none !important;
-      box-shadow:0 10px 24px rgba(197,106,26,.28);
+      font-weight:700; font-size:12.5px; letter-spacing:.01em;
+      text-decoration:none !important; line-height:1.2;
+      box-shadow:0 6px 16px rgba(197,106,26,.22);
     }
     .bd-cta-btn:hover{ filter:brightness(1.05); }
     .bd-cta-link{
-      color:var(--accent); font-weight:700; text-decoration:none; font-size:14px;
+      color:var(--accent); font-weight:700; text-decoration:none; font-size:13px;
     }
     .bd-cta-link:hover{ text-decoration:underline; }
     .bd-cat{ margin:0 0 36px; }
@@ -643,12 +645,10 @@
     </div>
   </section>
 
-  <p class="bd-cta">
-    See them live in the app —
-    <a href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_destination_badges&amp;mt=8">Download SunNomad on the App Store</a>
-    &nbsp;·&nbsp;
-    <a href="/weather-badges">Every weather badge explained →</a>
-  </p>
+  <div class="bd-cta-row" style="margin-top:28px; margin-bottom:0;">
+    <a class="bd-cta-btn" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_destination_badges&amp;mt=8">Download SunNomad on the App Store</a>
+    <a class="bd-cta-link" href="/weather-badges">Weather badges explained →</a>
+  </div>
 </main>
 
 <footer class="footer">
