@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://sunnomad.app/assets/home-flow/01-map-overview.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/logo.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261109e" />
+  <link rel="stylesheet" href="/styles.css?v=20261210lp" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -96,9 +96,9 @@
       width:100%; height:100%; object-fit:cover; object-position:center top;
       border-radius:22px; display:block;
     }
-    .sn-phone--hero{ --pw:320px; --pmh:690px; }
-    .sn-phone--show{ --pw:300px; --pmh:640px; }
-    .sn-phone--support{ --pw:250px; --pmh:520px; }
+    /* hero phone: use .lp-phone--hero */
+    .sn-phone--show{ --pw:300px; --pmh:620px; }
+    .sn-phone--support{ --pw:260px; --pmh:540px; }
 
     .sn-hero{ padding:12px 0 40px; }
     .sn-hero__stage{
@@ -264,19 +264,18 @@
       .sn-feature--flip .sn-feature__copy, .sn-feature--flip .sn-feature__media{ order:unset; }
       .sn-steps__grid{ grid-template-columns:1fr; }
       .sn-badges__row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .sn-phone--hero{ --pw:280px; --pmh:600px; }
       .sn-phone--show{ --pw:280px; --pmh:600px; }
     }
     @media (max-width:420px){
       .sn-hero h1{ font-size:32px; }
       .sn-badges__row{ grid-template-columns:1fr 1fr; }
-      .sn-phone--hero, .sn-phone--show{ --pw:250px; --pmh:540px; }
+      .sn-phone--show{ --pw:250px; --pmh:540px; }
     }
   </style>
 </head>
 <body class="sn">
 
-<header class="header sn-header">
+<header class="header lp-header sn-header">
   <a class="brand" href="/" aria-label="SunNomad home">
     <img class="brand__logo--hero" src="/assets/sunnomad-logo.png?v=20261112" alt="SunNomad logo" />
   </a>
@@ -284,8 +283,8 @@
 </header>
 
 <main>
-  <section class="sn-hero">
-    <div class="sn-wrap sn-hero__stage">
+  <section class="sn-hero lp-hero">
+    <div class="sn-wrap lp-wrap lp-hero__stage sn-hero__stage">
       <div>
         <p class="sn-eyebrow">Better weather within driving distance</p>
         <h1>Where is it sunny near me?</h1>
@@ -301,9 +300,9 @@
         </a>
         <p class="sn-micro">For iPhone · No account needed to explore</p>
       </div>
-      <div class="sn-hero__visual">
-        <div class="sn-hero__glow" aria-hidden="true"></div>
-        <div class="sn-phone sn-phone--hero">
+      <div class="sn-hero__visual lp-hero__visual">
+        <div class="sn-hero__glow lp-hero__glow" aria-hidden="true"></div>
+        <div class="lp-phone lp-phone--hero">
           <img
             src="/assets/home-flow/01-map-overview.webp"
             alt="SunNomad map showing sunny destinations near me within a driving radius"

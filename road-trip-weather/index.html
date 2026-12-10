@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://sunnomad.app/assets/road-trip-weather/01-weather-map.webp" />
   <link rel="icon" href="/assets/logo.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261109e" />
+  <link rel="stylesheet" href="/styles.css?v=20261210lp" />
   <style>
     :root{
       --rt-cream:#f4efe6;
@@ -110,9 +110,9 @@
     /* Hero: strong, slightly under the map showcase */
     .rt-phone--hero{ --pw:320px; --pmh:690px; }
     /* Weather discovery: primary product showcase */
-    .rt-phone--showcase{ --pw:360px; --pmh:740px; }
+    .rt-phone--showcase{ --pw:320px; --pmh:690px; }
     /* Feeling Lucky: highlight, not giant */
-    .rt-phone--lucky{ --pw:340px; --pmh:700px; }
+    .rt-phone--lucky{ --pw:320px; --pmh:690px; }
     /* Supporting features — compact */
     .rt-phone--support{ --pw:260px; --pmh:540px; }
     .rt-phone--persona{ --pw:220px; --pmh:460px; }
@@ -435,7 +435,7 @@
 </head>
 <body class="rt">
 
-<header class="header rt-header">
+<header class="header lp-header rt-header">
   <a class="brand" href="/" aria-label="SunNomad home">
     <img class="brand__logo--hero" src="/assets/sunnomad-logo.png?v=20261112" alt="SunNomad logo" />
   </a>
@@ -444,8 +444,8 @@
 
 <main>
   <!-- 1 Hero -->
-  <section class="rt-hero">
-    <div class="rt-wrap rt-hero__stage">
+  <section class="rt-hero lp-hero">
+    <div class="rt-wrap lp-wrap lp-hero__stage rt-hero__stage">
       <div>
         <p class="rt-eyebrow">The road looks better from here</p>
         <h1>Find better weather for your next road trip</h1>
@@ -461,9 +461,9 @@
         </a>
         <p class="rt-micro">For iPhone · No account needed to explore</p>
       </div>
-      <div class="rt-hero__visual">
-        <div class="rt-hero__glow" aria-hidden="true"></div>
-        <div class="rt-phone rt-phone--hero">
+      <div class="rt-hero__visual lp-hero__visual">
+        <div class="rt-hero__glow lp-hero__glow" aria-hidden="true"></div>
+        <div class="lp-phone lp-phone--hero">
           <img
             src="/assets/road-trip-weather/01-weather-map.webp"
             alt="SunNomad weather map with destinations within driving distance"
