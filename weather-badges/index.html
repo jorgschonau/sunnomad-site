@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Weather Badges — SunNomad</title>
-  <meta name="description" content="Every SunNomad weather badge explained — Sun King, Worth the Drive, Best Match, Why leave?, Sunny Streak, Heatwave and more." />
+  <title>Weather Badges Explained — Weather Map Icons &amp; Meanings | SunNomad</title>
+  <meta name="description" content="Weather badges explained: what SunNomad’s weather map icons mean — Sun King, Worth the Drive, Best Match, Heatwave and more. A clear weather map legend for road trips and van life." />
   <meta name="theme-color" content="#fbf7ef" />
   <link rel="canonical" href="https://sunnomad.app/weather-badges" />
-  <meta property="og:title" content="Every Badge Tells a Weather Story" />
-  <meta property="og:description" content="From Sun King to Why leave? — all SunNomad weather badges and what they mean for your next move." />
+  <meta property="og:title" content="Weather Badges Explained — Every Badge Tells a Weather Story" />
+  <meta property="og:description" content="A practical weather map legend: weather badge meanings for Sun King, Worth the Drive, Best Match and more." />
   <meta property="og:url" content="https://sunnomad.app/weather-badges" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://sunnomad.app/assets/sunnomad-logo.png?v=20261112" />
@@ -136,7 +136,78 @@
       .bd-grid{ grid-template-columns:1fr; gap:14px; }
       .bd-card{ padding:18px 16px; }
     }
+
+    .bd-faq{ margin:40px 0 28px; max-width:42em; }
+    .bd-faq h2{
+      font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+      color:rgba(15,27,45,.45); margin:0 0 14px; padding-bottom:10px;
+      border-bottom:1px solid rgba(15,27,45,.08);
+    }
+    .bd-faq details{
+      border:1px solid rgba(15,27,45,.08); border-radius:14px;
+      background:rgba(255,255,255,.82); margin:0 0 10px; padding:0;
+      box-shadow:0 8px 20px rgba(15,27,45,.04);
+    }
+    .bd-faq summary{
+      cursor:pointer; list-style:none; padding:14px 16px;
+      font-weight:700; font-size:15px; color:var(--ink);
+    }
+    .bd-faq summary::-webkit-details-marker{ display:none; }
+    .bd-faq details[open] summary{ border-bottom:1px solid rgba(15,27,45,.06); }
+    .bd-faq details p{
+      margin:0; padding:12px 16px 16px; font-size:14px; line-height:1.55;
+      color:rgba(15,27,45,.72);
+    }
+    .bd-faq details a{ color:var(--accent); font-weight:700; text-decoration:none; }
+    .bd-faq details a:hover{ text-decoration:underline; }
+    .bd-more{
+      margin:0 0 28px; max-width:42em; font-size:14px; line-height:1.55;
+      color:rgba(15,27,45,.7);
+    }
+    .bd-more a{ color:var(--accent); font-weight:700; text-decoration:none; }
+    .bd-more a:hover{ text-decoration:underline; }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are weather badges?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weather badges are decision labels on the SunNomad weather map. Each badge highlights a useful travel story in your chosen radius — best sun nearby, a drive that pays off, or a heatwave to avoid — instead of only showing temperature or cloud cover."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are weather badges different from normal weather icons?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Conventional weather app symbols describe conditions at one spot. SunNomad weather map badges compare places and trips: Is this warmer than home? Is the weather gain worth the kilometres? Should you stay put?"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do I see the weather map legend in the app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the weather map, set your radius and day, then tap a pin. Weather badges sit on the right of the pin; place badges on the left. The Weather Badges page explains every weather badge meaning."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do weather badges help me find better weather nearby?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Badges like Sun King, Worth the Drive and Budget Pick point to stronger weather within driving distance on the SunNomad weather radius map."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -150,8 +221,11 @@
 <main class="bd-page">
   <div class="bd-pill">☀️ Weather Badges</div>
   <h1>Every Badge Tells a Weather Story</h1>
-  <p class="bd-lead">From glorious sunshine to spectacularly bad luck.</p>
+  <p class="bd-lead">Weather badges on the SunNomad map — from glorious sunshine to spectacularly bad luck.</p>
 
+  <p class="bd-note" style="margin-bottom:16px;">
+    These weather map icons are not the usual forecast symbols. Each weather badge flags a travel decision in your radius: where it&rsquo;s sunnier, whether the drive is worth it, or when home already wins. Think of this page as the weather map legend.
+  </p>
   <p class="bd-note" style="margin-bottom:28px;">
     Place icons left of the pin — parks, UNESCO, watch-outs — live on the
     <a href="/destination-badges" style="color:var(--accent);font-weight:700;text-decoration:none;">Destination Badges</a> page.
@@ -163,10 +237,10 @@
   </div>
 
   <figure class="bd-hero">
-    <figcaption>Ever wondered what those little icons aka weather badges on the SunNomad map mean? Here&rsquo;s how to read them.</figcaption>
+    <figcaption>Ever wondered what those weather badges and weather map icons mean? Here&rsquo;s how to read the legend.</figcaption>
     <img
       src="/assets/badges/map-symbols.webp?v=20261112e"
-      alt="SunNomad map with weather badges on destinations — car, money bag, and rain cloud"
+      alt="SunNomad weather map legend — weather badges and app symbols on destination pins, including Worth the Drive, Budget Pick and Rainy Days"
       width="498"
       height="1024"
       loading="eager"
@@ -174,7 +248,7 @@
   </figure>
 
   <section class="bd-cat" aria-labelledby="cat-radius">
-    <h2 id="cat-radius">In your radius</h2>
+    <h2 id="cat-radius">Weather badges in your radius</h2>
     <div class="bd-grid">
       <article class="bd-card">
         <div class="bd-card__top">
@@ -441,6 +515,34 @@
     </div>
   </section>
 
+
+  <section class="bd-faq" aria-labelledby="wb-faq">
+    <h2 id="wb-faq">Weather badge FAQ</h2>
+    <details>
+      <summary>What are weather badges?</summary>
+      <p>Weather badges are decision labels on the SunNomad weather map. A weather badge highlights a useful travel story in your chosen radius — best sun nearby, a drive that pays off, a heatwave to avoid — instead of only showing temperature or cloud cover.</p>
+    </details>
+    <details>
+      <summary>How are weather badges different from normal weather icons?</summary>
+      <p>Conventional weather app symbols describe conditions at one spot (sun, rain, snow). SunNomad weather map badges compare places and trips: Is this warmer than home? Is the weather gain worth the kilometres? Should you stay put? Same map, different job.</p>
+    </details>
+    <details>
+      <summary>Where do I see the weather map legend in the app?</summary>
+      <p>Open the weather map, set your radius and day, then tap a pin. Weather badges sit on the right of the pin; place badges on the left. This page explains every weather badge meaning. For parks, UNESCO and watch-outs, see <a href="/destination-badges">Destination Badges</a>.</p>
+    </details>
+    <details>
+      <summary>Do weather badges help me find better weather nearby?</summary>
+      <p>Yes. Badges like Sun King, Worth the Drive and Budget Pick point to stronger weather within driving distance. For the broader how-to — radius, filters and Best Match — start with <a href="/road-trip-weather">Find better weather for your next road trip</a> or <a href="/#howto">How it works</a>.</p>
+    </details>
+  </section>
+
+  <p class="bd-more">
+    Also useful:
+    <a href="/features#feeling-lucky">Feeling Lucky</a> when you want a surprise destination,
+    <a href="/destination-badges">destination badges</a> for place quality,
+    and the <a href="/">SunNomad weather map</a> itself.
+  </p>
+
   <div class="bd-cta-row" style="margin-top:28px; margin-bottom:0;">
     <a class="bd-cta-btn" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_weather_badges&amp;mt=8">Download SunNomad on the App Store</a>
     <a class="bd-cta-link" href="/destination-badges">Destination badges explained →</a>
@@ -462,6 +564,7 @@
     <a href="/updates.html">Updates</a>
     <a href="/weather-badges">Weather Badges</a>
     <a href="/destination-badges">Destination Badges</a>
+    <a href="/road-trip-weather">Road Trip Weather</a>
     <a href="/terms">Terms</a>
     <a href="/privacy">Privacy</a>
     <a href="/support">Support</a>
