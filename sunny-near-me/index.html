@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Where Is It Sunny Near Me? Find Warmer Weather Nearby — SunNomad</title>
+  <meta name="description" content="Where is it sunny near me? SunNomad shows warmer, sunnier destinations within driving distance — set a radius, pick a day, and see better weather nearby on a road-trip map." />
+  <meta name="theme-color" content="#f4efe6" />
+  <link rel="canonical" href="https://sunnomad.app/sunny-near-me" />
+  <meta property="og:title" content="Where is it sunny near me? Find warmer weather nearby" />
+  <meta property="og:description" content="Set a radius. See sunnier and warmer destinations within driving distance. Better weather nearby — without checking town after town." />
+  <meta property="og:url" content="https://sunnomad.app/sunny-near-me" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sunnomad.app/assets/home-flow/01-map-overview.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261109e" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where is it sunny near me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open SunNomad, allow location (or set a base), choose a driving radius and a day up to +10. The weather map shows sunnier and warmer places within range — with badges like Sun King and Worth the Drive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find warmer weather nearby?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Filter for warmer or sunnier conditions on the SunNomad map. Compare destinations against home weather in one view instead of opening a forecast for each town."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SunNomad a weather app for road trips?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. SunNomad is a weather map for road trippers and van life: radius, day picker, landscape filters, weather badges, and place details with overnight notes. Free on iPhone."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work for this weekend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pick today or any day up to +10 and see which destinations in your radius look best for that window."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      --sn-cream:#f4efe6;
+      --sn-sand:#ebe3d4;
+      --sn-ink:#152033;
+      --sn-muted:rgba(21,32,51,.68);
+      --sn-orange:#c45a12;
+      --sn-max:1120px;
+      --sn-store:https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&ct=website_sunny_near_me&mt=8;
+    }
+    body.sn{ background:var(--sn-cream); color:var(--sn-ink); font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+    .sn-header.header{ max-width:var(--sn-max); padding:14px 20px 6px; }
+    .sn-wrap{ max-width:var(--sn-max); margin:0 auto; padding:0 20px; }
+    .sn-eyebrow{
+      margin:0 0 14px; font-size:11px; font-weight:800;
+      letter-spacing:.14em; text-transform:uppercase; color:var(--sn-orange);
+    }
+    .sn-cta{
+      display:inline-flex; align-items:center; gap:12px;
+      padding:16px 22px; border-radius:14px;
+      background:linear-gradient(135deg,#1a9e5c,#1a7f4b);
+      color:#fff !important; text-decoration:none !important; font-weight:800;
+      box-shadow:0 8px 28px rgba(26,127,75,.35); border:1px solid #1a7f4b;
+      transition:transform .15s ease, box-shadow .15s ease; max-width:100%;
+    }
+    .sn-cta:hover{ transform:translateY(-2px); box-shadow:0 12px 34px rgba(26,127,75,.45); }
+    .sn-cta__icon{ flex-shrink:0; line-height:0; }
+    .sn-cta__label{ font-size:16px; letter-spacing:-.01em; display:block; }
+    .sn-cta__sub{ font-size:12px; font-weight:600; opacity:.85; display:block; margin-top:2px; }
+    .sn-micro{ margin:10px 0 0; font-size:13px; font-weight:600; color:rgba(21,32,51,.55); }
+
+    .sn-phone{
+      --pw:320px; --pmh:680px; background:#111; border-radius:30px; padding:8px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.07) inset, 0 18px 48px rgba(15,27,45,.18);
+      overflow:hidden; width:min(var(--pw), calc(var(--pmh) * 9 / 19.5), 100%);
+      max-width:100%; aspect-ratio:9 / 19.5; height:auto; margin:0 auto;
+    }
+    .sn-phone img{
+      width:100%; height:100%; object-fit:cover; object-position:center top;
+      border-radius:22px; display:block;
+    }
+    .sn-phone--hero{ --pw:320px; --pmh:690px; }
+    .sn-phone--show{ --pw:300px; --pmh:640px; }
+    .sn-phone--support{ --pw:250px; --pmh:520px; }
+
+    .sn-hero{ padding:12px 0 40px; }
+    .sn-hero__stage{
+      display:grid; grid-template-columns:minmax(0,1.05fr) minmax(260px,.8fr);
+      gap:24px 36px; align-items:center;
+    }
+    .sn-hero h1{
+      margin:0 0 14px; font-size:clamp(34px,4.4vw,52px); font-weight:800;
+      letter-spacing:-.045em; line-height:1.02; color:var(--sn-ink);
+    }
+    .sn-hero__sub{
+      margin:0 0 22px; max-width:30em; font-size:clamp(15px,1.6vw,18px);
+      line-height:1.5; color:var(--sn-muted);
+    }
+    .sn-hero__visual{ position:relative; justify-self:end; width:100%; max-width:380px; }
+    .sn-hero__glow{
+      position:absolute; inset:-14% -10% auto -10%; height:65%;
+      background:radial-gradient(ellipse at center, rgba(196,90,18,.16), transparent 70%);
+      pointer-events:none; z-index:0;
+    }
+    .sn-hero__visual .sn-phone{ position:relative; z-index:1; }
+
+    .sn-idea{
+      padding:36px 0; border-top:1px solid rgba(21,32,51,.08);
+      border-bottom:1px solid rgba(21,32,51,.08); background:var(--sn-sand);
+    }
+    .sn-idea__inner{ max-width:720px; }
+    .sn-idea h2{
+      margin:0 0 12px; font-size:clamp(24px,3vw,34px); font-weight:800;
+      letter-spacing:-.04em; line-height:1.08;
+    }
+    .sn-idea p{ margin:0; font-size:clamp(16px,1.7vw,19px); line-height:1.5; color:var(--sn-muted); max-width:32em; }
+
+    .sn-steps{ padding:48px 0 28px; }
+    .sn-steps h2{
+      margin:0 0 22px; font-size:clamp(22px,2.7vw,30px); font-weight:800;
+      letter-spacing:-.035em; line-height:1.1;
+    }
+    .sn-steps__grid{
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;
+    }
+    .sn-step{
+      background:rgba(255,255,255,.78); border:1px solid rgba(21,32,51,.08);
+      border-radius:18px; padding:20px 18px; box-shadow:0 12px 32px rgba(15,27,45,.05);
+    }
+    .sn-step__n{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:28px; height:28px; border-radius:50%; margin-bottom:12px;
+      background:rgba(196,90,18,.12); color:var(--sn-orange);
+      font-size:13px; font-weight:800;
+    }
+    .sn-step h3{ margin:0 0 8px; font-size:17px; font-weight:800; letter-spacing:-.02em; }
+    .sn-step p{ margin:0; font-size:14px; line-height:1.5; color:var(--sn-muted); }
+
+    .sn-feature{ padding:44px 0; }
+    .sn-feature__grid{
+      display:grid; grid-template-columns:minmax(0,1.1fr) minmax(240px,.75fr);
+      gap:28px 36px; align-items:center;
+    }
+    .sn-feature--flip .sn-feature__grid{
+      grid-template-columns:minmax(240px,.75fr) minmax(0,1.1fr);
+    }
+    .sn-feature--flip .sn-feature__copy{ order:2; }
+    .sn-feature--flip .sn-feature__media{ order:1; }
+    .sn-feature h2{
+      margin:0 0 8px; font-size:clamp(22px,2.6vw,30px); font-weight:800;
+      letter-spacing:-.035em; line-height:1.1;
+    }
+    .sn-feature__lede{ margin:0 0 14px; font-size:17px; line-height:1.4; color:var(--sn-muted); max-width:28em; }
+    .sn-feature ul{ margin:0; padding:0; list-style:none; }
+    .sn-feature li{
+      position:relative; padding:0 0 8px 18px; font-size:15px; line-height:1.45; color:var(--sn-muted);
+    }
+    .sn-feature li::before{
+      content:""; position:absolute; left:0; top:.55em; width:7px; height:7px;
+      border-radius:50%; background:var(--sn-orange);
+    }
+    .sn-feature__note{ margin:12px 0 0; font-size:14px; line-height:1.5; color:var(--sn-muted); max-width:34em; }
+    .sn-feature__note a{ color:var(--sn-orange); font-weight:700; text-decoration:none; }
+    .sn-feature__note a:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+    .sn-badges{
+      padding:36px 0 44px; background:var(--sn-sand);
+      border-top:1px solid rgba(21,32,51,.06); border-bottom:1px solid rgba(21,32,51,.06);
+    }
+    .sn-badges h2{
+      margin:0 0 8px; font-size:clamp(22px,2.6vw,28px); font-weight:800; letter-spacing:-.035em;
+    }
+    .sn-badges__lede{ margin:0 0 20px; font-size:16px; line-height:1.45; color:var(--sn-muted); max-width:36em; }
+    .sn-badges__row{
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;
+    }
+    .sn-badge{
+      background:rgba(255,255,255,.85); border:1px solid rgba(21,32,51,.08);
+      border-radius:16px; padding:16px 14px; text-align:center;
+      box-shadow:0 10px 28px rgba(15,27,45,.05);
+    }
+    .sn-badge img{
+      width:52px; height:52px; border-radius:50%; display:block; margin:0 auto 10px;
+      box-shadow:0 0 0 1px rgba(15,27,45,.06) inset;
+    }
+    .sn-badge strong{ display:block; font-size:14px; font-weight:800; margin-bottom:4px; }
+    .sn-badge span{ display:block; font-size:13px; line-height:1.4; color:var(--sn-muted); }
+    .sn-badges__more{ margin:16px 0 0; font-size:14px; color:var(--sn-muted); }
+    .sn-badges__more a{ color:var(--sn-orange); font-weight:700; text-decoration:none; }
+    .sn-badges__more a:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+    .sn-lucky{
+      padding:48px 0;
+      background:
+        radial-gradient(640px 380px at 88% 18%, rgba(212,137,58,.2), transparent 60%),
+        linear-gradient(165deg, #2a1a10 0%, #3d2414 45%, #1f160f 100%);
+      color:#f7efe4;
+    }
+    .sn-lucky .sn-eyebrow{ color:#d4893a; }
+    .sn-lucky__grid{
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,.85fr);
+      gap:28px 40px; align-items:center;
+    }
+    .sn-lucky h2{
+      margin:0 0 8px; font-size:clamp(26px,3.4vw,38px); font-weight:800;
+      letter-spacing:-.04em; line-height:1.02; color:#fff;
+    }
+    .sn-lucky p{ margin:0 0 18px; font-size:16px; line-height:1.55; color:rgba(247,239,228,.74); max-width:28em; }
+    .sn-lucky .sn-cta{
+      background:linear-gradient(135deg,#e08a2e,#c45a12); border-color:#c45a12;
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    .sn-lucky .sn-micro{ color:rgba(247,239,228,.55); }
+    .sn-lucky a.sn-inline{ color:#f0c48a; font-weight:700; }
+
+    .sn-final{
+      padding:56px 0 28px; text-align:center;
+      background:radial-gradient(560px 280px at 50% 0%, rgba(196,90,18,.1), transparent 70%), var(--sn-cream);
+    }
+    .sn-final h2{
+      margin:0 0 10px; font-size:clamp(24px,3.1vw,34px); font-weight:800;
+      letter-spacing:-.04em; line-height:1.08;
+    }
+    .sn-final__sub{ margin:0 auto 22px; max-width:26em; font-size:17px; line-height:1.45; color:var(--sn-muted); }
+    .sn-final .sn-cta{ margin:0 auto; }
+
+    .sn-faq{ padding:0 0 64px; max-width:680px; margin:0 auto; }
+    .sn-faq h2{ margin:0 0 16px; font-size:20px; font-weight:800; }
+    .sn-faq details{
+      border:1px solid rgba(21,32,51,.1); border-radius:12px; background:rgba(255,255,255,.7);
+      padding:12px 16px; margin:0 0 10px;
+    }
+    .sn-faq summary{ cursor:pointer; font-weight:700; font-size:15px; }
+    .sn-faq details p{ margin:10px 0 2px; font-size:14px; line-height:1.5; color:var(--sn-muted); }
+    .sn-faq details a{ color:var(--sn-orange); font-weight:700; }
+
+    .sn-more{
+      margin:0 auto 48px; max-width:var(--sn-max); padding:0 20px;
+      font-size:14px; color:var(--sn-muted);
+    }
+    .sn-more a{ color:var(--sn-orange); font-weight:700; text-decoration:none; }
+    .sn-more a:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+    @media (max-width:860px){
+      .sn-hero__stage, .sn-feature__grid, .sn-lucky__grid{ grid-template-columns:1fr; gap:20px; }
+      .sn-hero__visual{ justify-self:center; max-width:280px; order:3; }
+      .sn-feature--flip .sn-feature__copy, .sn-feature--flip .sn-feature__media{ order:unset; }
+      .sn-steps__grid{ grid-template-columns:1fr; }
+      .sn-badges__row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .sn-phone--hero{ --pw:280px; --pmh:600px; }
+      .sn-phone--show{ --pw:280px; --pmh:600px; }
+    }
+    @media (max-width:420px){
+      .sn-hero h1{ font-size:32px; }
+      .sn-badges__row{ grid-template-columns:1fr 1fr; }
+      .sn-phone--hero, .sn-phone--show{ --pw:250px; --pmh:540px; }
+    }
+  </style>
+</head>
+<body class="sn">
+
+<header class="header sn-header">
+  <a class="brand" href="/" aria-label="SunNomad home">
+    <img class="brand__logo--hero" src="/assets/sunnomad-logo.png?v=20261112" alt="SunNomad logo" />
+  </a>
+  <a href="/" class="back-link">← Home</a>
+</header>
+
+<main>
+  <section class="sn-hero">
+    <div class="sn-wrap sn-hero__stage">
+      <div>
+        <p class="sn-eyebrow">Better weather within driving distance</p>
+        <h1>Where is it sunny near me?</h1>
+        <p class="sn-hero__sub">See warmer and sunnier destinations in your radius — compare forecasts on one map, pick a day up to +10, and go where the weather is actually worth the drive.</p>
+        <a class="sn-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_sunny_near_me&amp;mt=8">
+          <span class="sn-cta__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          </span>
+          <span>
+            <span class="sn-cta__label">Download on the App Store</span>
+            <span class="sn-cta__sub">SunNomad for iPhone</span>
+          </span>
+        </a>
+        <p class="sn-micro">For iPhone · No account needed to explore</p>
+      </div>
+      <div class="sn-hero__visual">
+        <div class="sn-hero__glow" aria-hidden="true"></div>
+        <div class="sn-phone sn-phone--hero">
+          <img
+            src="/assets/home-flow/01-map-overview.webp"
+            alt="SunNomad map showing sunny destinations near me within a driving radius"
+            width="592"
+            height="1280"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sn-idea">
+    <div class="sn-wrap sn-idea__inner">
+      <h2>Stop guessing. See better weather nearby.</h2>
+      <p>Most apps tell you the forecast where you already are. SunNomad answers the travel question: where is it warmer, sunnier, or less miserable within a drive you actually want to take?</p>
+    </div>
+  </section>
+
+  <section class="sn-steps">
+    <div class="sn-wrap">
+      <h2>How to find sunny weather near you</h2>
+      <div class="sn-steps__grid">
+        <article class="sn-step">
+          <div class="sn-step__n">1</div>
+          <h3>Set your radius</h3>
+          <p>Choose how far you&rsquo;re willing to drive. The map fills with places inside that circle — not the whole continent.</p>
+        </article>
+        <article class="sn-step">
+          <div class="sn-step__n">2</div>
+          <h3>Pick a day</h3>
+          <p>Today through +10. Weekend grey at home? Check Saturday and Sunday before you commit.</p>
+        </article>
+        <article class="sn-step">
+          <div class="sn-step__n">3</div>
+          <h3>Read the badges</h3>
+          <p>Sun King, Worth the Drive, Warm &amp; Dry and more flag the destinations that beat sitting still.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sn-feature">
+    <div class="sn-wrap sn-feature__grid">
+      <div class="sn-feature__copy">
+        <h2>Warmer near me — on one map</h2>
+        <p class="sn-feature__lede">Sunshine, temperature, rain chance and distance side by side</p>
+        <ul>
+          <li>Find warmer or sunnier spots without opening ten forecasts</li>
+          <li>Filter by landscape — coast, mountains, lakes</li>
+          <li>See which places are actually worth the kilometres</li>
+        </ul>
+        <p class="sn-feature__note">Want the full road-trip walkthrough? <a href="/road-trip-weather">Find better weather for your next road trip →</a></p>
+      </div>
+      <div class="sn-feature__media">
+        <div class="sn-phone sn-phone--show">
+          <img
+            src="/assets/road-trip-weather/01-weather-map.webp"
+            alt="SunNomad weather map filtered for better weather nearby"
+            width="853"
+            height="1844"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sn-badges">
+    <div class="sn-wrap">
+      <h2>Weather badges that answer &ldquo;near me&rdquo;</h2>
+      <p class="sn-badges__lede">Not generic sun/cloud icons — decision labels for where to go from here.</p>
+      <div class="sn-badges__row">
+        <div class="sn-badge">
+          <img src="/assets/badges/sunking.png" alt="" width="52" height="52" loading="lazy" />
+          <strong>Sun King</strong>
+          <span>Best sun in your radius</span>
+        </div>
+        <div class="sn-badge">
+          <img src="/assets/badges/warmanddry.png" alt="" width="52" height="52" loading="lazy" />
+          <strong>Warm &amp; Dry</strong>
+          <span>Warmer and less wet nearby</span>
+        </div>
+        <div class="sn-badge">
+          <img src="/assets/badges/bestmatch.png" alt="" width="52" height="52" loading="lazy" />
+          <strong>Best Match</strong>
+          <span>Top fit for your filters</span>
+        </div>
+        <div class="sn-badge">
+          <img src="/assets/badges/coldestnearby.png" alt="" width="52" height="52" loading="lazy" />
+          <strong>Coldest Nearby</strong>
+          <span>When you want cooler air</span>
+        </div>
+      </div>
+      <p class="sn-badges__more"><a href="/weather-badges">Every weather badge explained →</a></p>
+    </div>
+  </section>
+
+  <section class="sn-feature sn-feature--flip" style="background:rgba(235,227,212,.35);">
+    <div class="sn-wrap sn-feature__grid">
+      <div class="sn-feature__copy">
+        <h2>Open a place. Know if it&rsquo;s worth it.</h2>
+        <p class="sn-feature__lede">Forecast, distance and badges before you pack</p>
+        <ul>
+          <li>Worth the Drive when the weather gain pays for the kilometres</li>
+          <li>Place details with camping and overnight notes</li>
+          <li>Destination badges for parks, towns and watch-outs</li>
+        </ul>
+        <p class="sn-feature__note"><a href="/destination-badges">Destination badges →</a></p>
+      </div>
+      <div class="sn-feature__media">
+        <div class="sn-phone sn-phone--support">
+          <img
+            src="/assets/home-flow/03-best-match-detail.webp"
+            alt="SunNomad place detail with Best Match weather badge"
+            width="592"
+            height="1280"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sn-lucky">
+    <div class="sn-wrap sn-lucky__grid">
+      <div>
+        <p class="sn-eyebrow">No plan? Still go</p>
+        <h2>Feeling Lucky</h2>
+        <p>Pick a mood and a distance. SunNomad suggests a destination in range — for grey weekends when you just want sunnier somewhere nearby.</p>
+        <a class="sn-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_sunny_near_me&amp;mt=8">
+          <span>
+            <span class="sn-cta__label">Download on the App Store</span>
+            <span class="sn-cta__sub">Try Feeling Lucky on iPhone</span>
+          </span>
+        </a>
+        <p class="sn-micro"><a class="sn-inline" href="/features#feeling-lucky">How Feeling Lucky works →</a></p>
+      </div>
+      <div>
+        <div class="sn-phone sn-phone--show">
+          <img
+            src="/assets/features/feeling-lucky-map.webp"
+            alt="Feeling Lucky map suggesting a sunny escape within range"
+            width="720"
+            height="1280"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sn-final">
+    <div class="sn-wrap">
+      <h2>Find sunny weather near you</h2>
+      <p class="sn-final__sub">Radius. Day. Better weather nearby. Pack up and go.</p>
+      <a class="sn-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_sunny_near_me&amp;mt=8">
+        <span class="sn-cta__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        </span>
+        <span>
+          <span class="sn-cta__label">Download SunNomad</span>
+          <span class="sn-cta__sub">Available now for iPhone</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sn-wrap sn-faq" aria-labelledby="sn-faq-h">
+    <h2 id="sn-faq-h">FAQ</h2>
+    <details>
+      <summary>Where is it sunny near me?</summary>
+      <p>Open SunNomad, set a driving radius and a day. The weather map shows sunnier and warmer places within range — with badges like Sun King and Worth the Drive highlighting the strongest options.</p>
+    </details>
+    <details>
+      <summary>How do I find warmer weather nearby?</summary>
+      <p>Use the map filters for warmer or sunnier conditions and compare destinations against home in one view. No more checking one town after another.</p>
+    </details>
+    <details>
+      <summary>Does this work for the weekend?</summary>
+      <p>Yes. Pick today or any day up to +10 and see which destinations in your radius look best for that window.</p>
+    </details>
+    <details>
+      <summary>Is SunNomad free?</summary>
+      <p>Yes. Free to download on the App Store for iPhone. Map, filters and place details work as a guest.</p>
+    </details>
+    <details>
+      <summary>Where can I use it?</summary>
+      <p>United States, Canada, Mexico, Europe, Turkey and North Africa.</p>
+    </details>
+  </section>
+
+  <p class="sn-more">
+    Also useful:
+    <a href="/road-trip-weather">Road trip weather guide</a> ·
+    <a href="/weather-badges">Weather badges</a> ·
+    <a href="/destination-badges">Destination badges</a> ·
+    <a href="/features#feeling-lucky">Feeling Lucky</a>
+  </p>
+</main>
+
+<footer class="footer">
+  <div class="footer__left">
+    <div class="publisher">
+      <img class="publisher__logo" src="/assets/goldieapps.png" alt="GoldieApps" />
+      <div class="publisher__text">
+        <div class="publisher__line"><strong><a href="https://www.linkedin.com/company/goldieapps" target="_blank" rel="noopener noreferrer">GoldieApps</a></strong></div>
+        <div class="publisher__line" style="font-size:14px;color:rgba(15,27,45,.60);">© GoldieApps 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__right">
+    <a href="/">Home</a>
+    <a href="/updates.html">Updates</a>
+    <a href="/weather-badges">Weather Badges</a>
+    <a href="/destination-badges">Destination Badges</a>
+    <a href="/road-trip-weather">Road Trip Weather</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/support">Support</a>
+    <a href="mailto:hola@sunnomad.app">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
