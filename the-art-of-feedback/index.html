@@ -52,11 +52,11 @@
 
     .af-collage{
       position:relative;
-      height:min(520px,72vw);
+      width:100%;
       max-width:420px;
+      height:min(520px,72vw);
       margin:0 auto;
-      overflow:hidden;
-      padding:0 12px;
+      justify-self:end;
     }
     .af-collage figure{
       margin:0;
@@ -66,14 +66,15 @@
       overflow:hidden;
       box-shadow:0 18px 48px rgba(15,27,45,.22);
       background:#111;
+      line-height:0;
     }
     .af-collage img{
       width:100%;
-      height:100%;
+      height:auto;
+      aspect-ratio:9/16;
       object-fit:cover;
       object-position:center top;
       display:block;
-      aspect-ratio:9/16;
     }
     .af-collage figure:nth-child(1){ left:0; top:8%; z-index:1; transform:rotate(-4deg); }
     .af-collage figure:nth-child(2){ right:0; top:0; z-index:3; width:62%; transform:rotate(2.5deg); }
@@ -241,7 +242,7 @@
       .af-wrap{ padding-left:24px; padding-right:24px; }
       .lp-header.header{ padding-left:24px; padding-right:24px; }
       .af-hero__grid{ grid-template-columns:1fr; gap:28px; }
-      .af-collage{ order:-1; height:min(460px,88vw); }
+      .af-collage{ order:-1; height:min(460px,88vw); justify-self:center; max-width:340px; }
       .af-feature,
       .af-feature--flip{ grid-template-columns:1fr; gap:18px; }
       .af-feature--flip .af-feature__media,
