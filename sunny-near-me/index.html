@@ -11,7 +11,7 @@
   <meta property="og:description" content="Set a radius. See sunnier and warmer destinations within driving distance. Better weather nearby — without checking town after town." />
   <meta property="og:url" content="https://sunnomad.app/sunny-near-me" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://sunnomad.app/assets/home-flow/01-map-overview.webp" />
+  <meta property="og:image" content="https://sunnomad.app/assets/sunny-near-me/break-in-the-clouds.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/styles.css?v=20261210lp" />
@@ -132,6 +132,53 @@
     }
     .sn-idea p{ margin:0; font-size:clamp(16px,1.7vw,19px); line-height:1.5; color:var(--sn-muted); max-width:32em; }
 
+
+    .sn-mood{
+      padding:0;
+      background:#1a2230;
+      color:#f7efe4;
+    }
+    .sn-mood__grid{
+      max-width:var(--sn-max);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);
+      gap:0 40px;
+      align-items:center;
+      padding:0 20px;
+      min-height:520px;
+    }
+    .sn-mood__media{
+      margin:0;
+      align-self:stretch;
+      display:flex;
+    }
+    .sn-mood__media img{
+      width:100%;
+      max-width:420px;
+      height:100%;
+      min-height:480px;
+      object-fit:cover;
+      object-position:center 30%;
+      display:block;
+    }
+    .sn-mood__copy{ padding:40px 0; max-width:32em; }
+    .sn-mood .sn-eyebrow{ color:#d4893a; }
+    .sn-mood h2{
+      margin:0 0 12px;
+      font-size:clamp(24px,3vw,34px);
+      font-weight:800;
+      letter-spacing:-.04em;
+      line-height:1.08;
+      color:#fff;
+    }
+    .sn-mood p{
+      margin:0 0 12px;
+      font-size:clamp(15px,1.6vw,18px);
+      line-height:1.5;
+      color:rgba(247,239,228,.78);
+    }
+    .sn-mood p:last-child{ margin-bottom:0; }
     .sn-steps{ padding:48px 0 28px; }
     .sn-steps h2{
       margin:0 0 22px; font-size:clamp(22px,2.7vw,30px); font-weight:800;
@@ -265,6 +312,17 @@
       .sn-steps__grid{ grid-template-columns:1fr; }
       .sn-badges__row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
       .sn-phone--show{ --pw:280px; --pmh:600px; }
+      .sn-mood__grid{
+        grid-template-columns:1fr;
+        padding:0;
+        min-height:0;
+      }
+      .sn-mood__media img{
+        max-width:none;
+        min-height:420px;
+        max-height:560px;
+      }
+      .sn-mood__copy{ padding:28px 20px 36px; }
     }
     @media (max-width:420px){
       .sn-hero h1{ font-size:32px; }
@@ -319,6 +377,26 @@
     <div class="sn-wrap sn-idea__inner">
       <h2>Stop guessing. See better weather nearby.</h2>
       <p>Most apps tell you the forecast where you already are. SunNomad answers the travel question: where is it warmer, sunnier, or less miserable within a drive you actually want to take?</p>
+    </div>
+  </section>
+
+  <section class="sn-mood" aria-label="Find the break in the weather">
+    <div class="sn-mood__grid">
+      <figure class="sn-mood__media">
+        <img
+          src="/assets/sunny-near-me/break-in-the-clouds.webp"
+          alt="Traveller waiting out the rain on a stormy beach as a shaft of sunlight breaks through the clouds"
+          width="682"
+          height="1024"
+          loading="lazy"
+        />
+      </figure>
+      <div class="sn-mood__copy">
+        <p class="sn-eyebrow">When home is grey</p>
+        <h2>The break is closer than it looks</h2>
+        <p>Rain here doesn&rsquo;t mean rain everywhere in range. Set your radius, pick a day, and see where the cloud cover actually opens up.</p>
+        <p>SunNomad is for the drive you take because the weather somewhere nearby is worth it — not because the forecast at home told you to stay put.</p>
+      </div>
     </div>
   </section>
 
