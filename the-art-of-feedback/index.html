@@ -16,10 +16,10 @@
   <link rel="icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/styles.css?v=20261210lp" />
   <style>
-    body.af{ background:#f4efe6; color:var(--ink); }
+    body.af{ background:#f4efe6; color:var(--ink); overflow-x:hidden; }
     .af-wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
 
-    .af-hero{ padding:8px 0 48px; }
+    .af-hero{ padding:8px 0 48px; overflow-x:clip; }
     .af-hero__grid{
       display:grid;
       grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
@@ -55,6 +55,8 @@
       height:min(520px,72vw);
       max-width:420px;
       margin:0 auto;
+      overflow:hidden;
+      padding:0 12px;
     }
     .af-collage figure{
       margin:0;
@@ -236,6 +238,8 @@
     .af-close__links a:hover{ text-decoration:underline; text-underline-offset:2px; }
 
     @media (max-width:900px){
+      .af-wrap{ padding-left:24px; padding-right:24px; }
+      .lp-header.header{ padding-left:24px; padding-right:24px; }
       .af-hero__grid{ grid-template-columns:1fr; gap:28px; }
       .af-collage{ order:-1; height:min(460px,88vw); }
       .af-feature,
