@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Art of Feedback | SunNomad</title>
+  <meta name="description" content="Ten characters. One feedback form. Zero restraint. A behind-the-scenes look at the unusually elaborate feedback section of SunNomad." />
+  <meta name="theme-color" content="#f4efe6" />
+  <link rel="canonical" href="https://sunnomad.app/the-art-of-feedback" />
+  <meta property="og:title" content="The Art of Feedback | SunNomad" />
+  <meta property="og:description" content="Ten characters. One feedback form. Zero restraint. A behind-the-scenes look at SunNomad’s unusually elaborate feedback section." />
+  <meta property="og:url" content="https://sunnomad.app/the-art-of-feedback" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://sunnomad.app/assets/feedback/feedback_underlay_8.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261210lp" />
+  <style>
+    body.af{ background:#f4efe6; color:var(--ink); }
+    .af-wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+
+    .af-hero{ padding:8px 0 48px; }
+    .af-hero__grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
+      gap:28px 40px;
+      align-items:center;
+    }
+    .af-hero h1{
+      margin:0 0 12px;
+      font-size:clamp(36px,4.8vw,56px);
+      font-weight:800;
+      letter-spacing:-.045em;
+      line-height:1.02;
+    }
+    .af-hero__sub{
+      margin:0 0 18px;
+      font-size:clamp(17px,2vw,22px);
+      font-weight:700;
+      letter-spacing:-.02em;
+      color:rgba(21,32,51,.78);
+    }
+    .af-hero__intro{
+      margin:0;
+      max-width:34em;
+      font-size:16px;
+      line-height:1.55;
+      color:var(--muted);
+    }
+    .af-hero__intro p{ margin:0 0 10px; }
+    .af-hero__intro p:last-child{ margin-bottom:0; }
+
+    .af-collage{
+      position:relative;
+      height:min(520px,72vw);
+      max-width:420px;
+      margin:0 auto;
+    }
+    .af-collage figure{
+      margin:0;
+      position:absolute;
+      width:58%;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 18px 48px rgba(15,27,45,.22);
+      background:#111;
+    }
+    .af-collage img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center top;
+      display:block;
+      aspect-ratio:9/16;
+    }
+    .af-collage figure:nth-child(1){ left:0; top:8%; z-index:1; transform:rotate(-4deg); }
+    .af-collage figure:nth-child(2){ right:0; top:0; z-index:3; width:62%; transform:rotate(2.5deg); }
+    .af-collage figure:nth-child(3){ left:18%; bottom:0; z-index:2; width:55%; transform:rotate(-1.5deg); }
+
+    .af-chapter{
+      padding:28px 0 8px;
+      border-top:1px solid rgba(21,32,51,.08);
+    }
+    .af-chapter__label{
+      margin:0 0 8px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--accent);
+    }
+    .af-chapter h2{
+      margin:0 0 8px;
+      font-size:clamp(24px,3vw,34px);
+      font-weight:800;
+      letter-spacing:-.04em;
+      line-height:1.08;
+    }
+    .af-chapter__lede{
+      margin:0 0 36px;
+      max-width:36em;
+      font-size:16px;
+      line-height:1.5;
+      color:var(--muted);
+    }
+
+    .af-feature{
+      display:grid;
+      grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+      gap:28px 40px;
+      align-items:center;
+      padding:0 0 52px;
+    }
+    .af-feature--flip{ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); }
+    .af-feature--flip .af-feature__media{ order:2; }
+    .af-feature--flip .af-feature__copy{ order:1; }
+    .af-feature__media figure{ margin:0; }
+    .af-feature__media img{
+      width:100%;
+      max-width:420px;
+      margin:0 auto;
+      display:block;
+      border-radius:20px;
+      box-shadow:0 18px 48px rgba(15,27,45,.16);
+      cursor:zoom-in;
+    }
+    .af-num{
+      display:inline-block;
+      margin:0 0 10px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:rgba(21,32,51,.4);
+    }
+    .af-feature h3{
+      margin:0 0 12px;
+      font-size:clamp(22px,2.5vw,28px);
+      font-weight:800;
+      letter-spacing:-.03em;
+    }
+    .af-feature blockquote{
+      margin:0;
+      font-size:clamp(16px,1.7vw,18px);
+      line-height:1.55;
+      color:rgba(21,32,51,.78);
+      font-weight:500;
+      max-width:34em;
+    }
+
+    .af-cast{ padding:12px 0 56px; }
+    .af-cast h2{
+      margin:0 0 8px;
+      font-size:clamp(24px,3vw,32px);
+      font-weight:800;
+      letter-spacing:-.035em;
+    }
+    .af-cast__lede{
+      margin:0 0 24px;
+      font-size:15px;
+      line-height:1.5;
+      color:var(--muted);
+      max-width:36em;
+    }
+    .af-cast__grid{
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:14px;
+    }
+    .af-cast__item{
+      margin:0;
+      border-radius:14px;
+      overflow:hidden;
+      background:#111;
+      box-shadow:0 10px 28px rgba(15,27,45,.1);
+      cursor:zoom-in;
+    }
+    .af-cast__item img{
+      width:100%;
+      aspect-ratio:9/16;
+      object-fit:cover;
+      object-position:center top;
+      display:block;
+    }
+    .af-cast__item figcaption{
+      padding:8px 10px 10px;
+      background:rgba(244,239,230,.96);
+      font-size:12px;
+      font-weight:700;
+      color:rgba(21,32,51,.7);
+      text-align:center;
+    }
+
+    .af-close{
+      padding:56px 0 64px;
+      text-align:center;
+      background:
+        radial-gradient(560px 280px at 50% 0%, rgba(196,90,18,.12), transparent 70%),
+        linear-gradient(180deg,#ebe3d4 0%, #f4efe6 100%);
+      border-top:1px solid rgba(21,32,51,.06);
+    }
+    .af-close h2{
+      margin:0 0 10px;
+      font-size:clamp(26px,3.4vw,40px);
+      font-weight:800;
+      letter-spacing:-.04em;
+      line-height:1.08;
+    }
+    .af-close__punch{
+      margin:0 auto 8px;
+      max-width:22em;
+      font-size:clamp(18px,2.2vw,22px);
+      font-weight:700;
+      line-height:1.35;
+      color:rgba(21,32,51,.82);
+    }
+    .af-close__aside{
+      margin:0 auto 26px;
+      max-width:26em;
+      font-size:15px;
+      line-height:1.45;
+      color:rgba(21,32,51,.55);
+      font-weight:600;
+    }
+    .af-close .lp-cta{ margin:0 auto; }
+    .af-close__links{
+      margin:28px auto 0;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .af-close__links a{
+      color:var(--accent);
+      font-weight:700;
+      text-decoration:none;
+    }
+    .af-close__links a:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+    @media (max-width:900px){
+      .af-hero__grid{ grid-template-columns:1fr; gap:28px; }
+      .af-collage{ order:-1; height:min(460px,88vw); }
+      .af-feature,
+      .af-feature--flip{ grid-template-columns:1fr; gap:18px; }
+      .af-feature--flip .af-feature__media,
+      .af-feature--flip .af-feature__copy{ order:unset; }
+      .af-feature__media{ order:-1; }
+      .af-feature__media img{ max-width:320px; }
+      .af-cast__grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:420px){
+      .af-hero h1{ font-size:34px; }
+      .af-collage{ height:400px; }
+    }
+  </style>
+</head>
+<body class="af">
+
+<header class="header lp-header">
+  <a class="brand" href="/" aria-label="SunNomad home">
+    <img class="brand__logo--hero" src="/assets/sunnomad-logo.png?v=20261112" alt="SunNomad logo" />
+  </a>
+  <a href="/" class="back-link">← Home</a>
+</header>
+
+<main>
+  <section class="af-hero">
+    <div class="af-wrap af-hero__grid">
+      <div>
+        <p class="lp-eyebrow">Behind the App</p>
+        <h1>The Art of Feedback</h1>
+        <p class="af-hero__sub">Ten characters. One feedback form. Zero restraint.</p>
+        <div class="af-hero__intro">
+          <p>Bold claim: I built the best feedback section of all time. For a weather app.</p>
+          <p>An unreasonable amount of development time went into this feature. Several fictional personalities were involved. None contributed to the development costs.</p>
+        </div>
+      </div>
+      <div class="af-collage" aria-hidden="true">
+        <figure><img src="/assets/feedback/feedback_underlay_8.webp" alt="" width="681" height="1024" fetchpriority="high" /></figure>
+        <figure><img src="/assets/feedback/feedback_underlay_5.webp" alt="" width="576" height="1024" fetchpriority="high" /></figure>
+        <figure><img src="/assets/feedback/feedback_underlay_10.webp" alt="" width="576" height="1024" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-wrap af-chapter" aria-labelledby="af-dir">
+    <p class="af-chapter__label">Director&rsquo;s commentary</p>
+    <h2 id="af-dir">Selected highlights</h2>
+    <p class="af-chapter__lede">Five scenes from the feedback banner rotation. The rest of the cast waits below.</p>
+
+    <article class="af-feature">
+      <div class="af-feature__media">
+        <figure>
+          <img class="af-zoom" src="/assets/feedback/feedback_underlay_8.webp" alt="Ingrid on a fjord cliff filling out the SunNomad feedback form — asking for offline maps" width="681" height="1024" loading="lazy" />
+        </figure>
+      </div>
+      <div class="af-feature__copy">
+        <span class="af-num">01 — Ingrid</span>
+        <h3>Inception</h3>
+        <blockquote>Ingrid wants offline maps. She filled out the SunNomad feedback form, and you can see her submission in the picture at the top of that very same form. Inception, except somebody still has to build offline maps. Puss &amp; kram to you too, Ingrid.</blockquote>
+      </div>
+    </article>
+
+    <article class="af-feature af-feature--flip">
+      <div class="af-feature__media">
+        <figure>
+          <img class="af-zoom" src="/assets/feedback/feedback_underlay_5.webp" alt="Luca in a van holds a notebook filled with doodles and the words Non abbiate paura!" width="576" height="1024" loading="lazy" />
+        </figure>
+      </div>
+      <div class="af-feature__copy">
+        <span class="af-num">02 — Luca</span>
+        <h3>Have No Fear</h3>
+        <blockquote>Luca wrote “Non abbiate paura!” (“Have no fear!”). Brave words from a man who breaks out in a cold sweat at the sight of a job application.</blockquote>
+      </div>
+    </article>
+
+    <article class="af-feature">
+      <div class="af-feature__media">
+        <figure>
+          <img class="af-zoom" src="/assets/feedback/feedback_underlay_11.webp" alt="Alessandra at Passo Falzarego holding a notebook demanding elevation data" width="681" height="1024" loading="lazy" />
+        </figure>
+      </div>
+      <div class="af-feature__copy">
+        <span class="af-num">03 — Alessandra</span>
+        <h3>Mountains have altitude</h3>
+        <blockquote>Alessandra does not ride for kilometres. She rides for vertical metres. “No altitudes?!” — written at Passo Falzarego, 2105&nbsp;m. Hot / Cold modes get a pass for the idea and a ticket for the reliability. See you at the next mountain pass.</blockquote>
+      </div>
+    </article>
+
+    <article class="af-feature af-feature--flip">
+      <div class="af-feature__media">
+        <figure>
+          <img class="af-zoom" src="/assets/feedback/feedback_underlay_2.webp" alt="Tammy at a Route 66 diner writing SunNomad feedback with Roswell pamphlets on the table" width="576" height="1024" loading="lazy" />
+        </figure>
+      </div>
+      <div class="af-feature__copy">
+        <span class="af-num">04 — Tammy</span>
+        <h3>Route 66 / Roswell</h3>
+        <blockquote>Tammy’s feedback arrives via Route 66 diner debris: offline maps, weird roadside attractions, more Goldies, and a note that Roswell was fun. Area 51 next?</blockquote>
+      </div>
+    </article>
+
+    <article class="af-feature">
+      <div class="af-feature__media">
+        <figure>
+          <img class="af-zoom" src="/assets/feedback/feedback_underlay_10.webp" alt="Goldie the dog with a paw on a clipboard covered in muddy paw-print feedback" width="576" height="1024" loading="lazy" />
+        </figure>
+      </div>
+      <div class="af-feature__copy">
+        <span class="af-num">05 — Goldie</span>
+        <h3>Breaking the Fourth Wall</h3>
+        <blockquote>Briser le quatrième mur, as the French say. Too bad the only French she knows is wouf wouf.</blockquote>
+      </div>
+    </article>
+  </section>
+
+  <section class="af-wrap af-cast" aria-labelledby="af-cast">
+    <h2 id="af-cast">Meet the entire cast</h2>
+    <p class="af-cast__lede">The ten banners currently in rotation. Tap to enlarge. Diaz sits this one out.</p>
+    <div class="af-cast__grid">
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_1.webp" alt="Conrad writing meticulous bug-report feedback" width="576" height="1024" loading="lazy" /><figcaption>Conrad</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_11.webp" alt="Alessandra demanding elevation data" width="681" height="1024" loading="lazy" /><figcaption>Alessandra</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_2.webp" alt="Tammy with Route 66 and Roswell feedback" width="576" height="1024" loading="lazy" /><figcaption>Tammy</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_3.webp" alt="Tasha writing California-centric feedback" width="576" height="1024" loading="lazy" /><figcaption>Tasha</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_7.webp" alt="Maya reporting a wardrobe stuck on bikini" width="576" height="1024" loading="lazy" /><figcaption>Maya</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_12.webp" alt="Carabinieri verbale against SunNomad" width="681" height="1024" loading="lazy" /><figcaption>Carabinieri</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_8.webp" alt="Ingrid fjord feedback form" width="681" height="1024" loading="lazy" /><figcaption>Ingrid</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_5.webp" alt="Luca Non abbiate paura notebook" width="576" height="1024" loading="lazy" /><figcaption>Luca</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_4.webp" alt="Jade with Camaro and feedback clipboard" width="576" height="1024" loading="lazy" /><figcaption>Jade</figcaption></figure>
+      <figure class="af-cast__item"><img class="af-zoom" src="/assets/feedback/feedback_underlay_10.webp" alt="Goldie paw-print feedback" width="576" height="1024" loading="lazy" /><figcaption>Goldie</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="af-close">
+    <div class="af-wrap">
+      <h2>Seen a better feedback section?</h2>
+      <p class="af-close__punch">Prove me wrong. There&rsquo;s a form for that.</p>
+      <p class="af-close__aside">And for that, you&rsquo;ll need to download the app.</p>
+      <a class="lp-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_art_of_feedback&amp;mt=8">
+        <span class="lp-cta__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        </span>
+        <span>
+          <span class="lp-cta__label">Download on the App Store</span>
+          <span class="lp-cta__sub">SunNomad for iPhone</span>
+        </span>
+      </a>
+      <p class="af-close__links">
+        <a href="/updates.html">Updates</a>
+        ·
+        <a href="/features">Features</a>
+        ·
+        <a href="/">Home</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__left">
+    <div class="publisher">
+      <img class="publisher__logo" src="/assets/goldieapps.png" alt="GoldieApps" />
+      <div class="publisher__text">
+        <div class="publisher__line"><strong><a href="https://www.linkedin.com/company/goldieapps" target="_blank" rel="noopener noreferrer">GoldieApps</a></strong></div>
+        <div class="publisher__line" style="font-size:14px;color:rgba(15,27,45,.60);">© GoldieApps 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__right">
+    <a href="/">Home</a>
+    <a href="/updates.html">Updates</a>
+    <a href="/features">Features</a>
+    <a href="/the-art-of-feedback">The Art of Feedback</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/support">Support</a>
+    <a href="mailto:hola@sunnomad.app">Contact</a>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <img id="lightbox-img" alt="" />
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  function open(src, alt) {
+    img.src = src;
+    img.alt = alt || '';
+    box.classList.add('active');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    box.classList.remove('active');
+    box.setAttribute('aria-hidden', 'true');
+    img.src = '';
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.af-zoom').forEach(function (el) {
+    el.addEventListener('click', function () { open(el.src, el.alt); });
+  });
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+
+</body>
+</html>
