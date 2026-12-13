@@ -109,10 +109,27 @@
     }
     /* Hero: strong, slightly under the map showcase */
     .rt-phone--hero{ --pw:320px; --pmh:690px; }
-    /* Weather discovery: primary product showcase */
-    .rt-phone--showcase{ --pw:320px; --pmh:690px; }
     /* Feeling Lucky: highlight, not giant */
     .rt-phone--lucky{ --pw:320px; --pmh:690px; }
+
+    .rt-editorial{
+      margin:0;
+      width:min(100%,380px);
+      justify-self:end;
+    }
+    .rt-feature__media:has(.rt-editorial){
+      display:flex;
+      justify-content:flex-end;
+    }
+    .rt-editorial img{
+      display:block;
+      width:100%;
+      max-width:380px;
+      height:auto;
+      aspect-ratio:2 / 3;
+      border-radius:18px;
+      box-shadow:0 18px 40px rgba(15,27,45,.12);
+    }
     /* Supporting features — compact */
     .rt-phone--support{ --pw:260px; --pmh:540px; }
     .rt-phone--persona{ --pw:220px; --pmh:460px; }
@@ -224,6 +241,28 @@
       line-height:1.4;
       color:var(--rt-muted);
       max-width:28em;
+    }
+    .rt-stay-gag{
+      display:none;
+      margin:22px 0 0;
+      max-width:360px;
+    }
+    .rt-stay-gag img{
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:18px;
+      box-shadow:0 18px 40px rgba(15,27,45,.12);
+    }
+    .rt-stay-gag figcaption{
+      margin:10px 2px 0;
+      font-size:13px;
+      font-style:italic;
+      line-height:1.4;
+      color:rgba(21,32,51,.55);
+    }
+    @media (min-width:901px){
+      .rt-stay-gag{ display:block; }
     }
     .rt-feature__note{
       margin:0;
@@ -411,11 +450,16 @@
       .rt-lucky__media,
       .rt-persona__visual{ order:unset; }
       .rt-phone--hero{ --pw:280px; --pmh:600px; }
-      .rt-phone--showcase{ --pw:300px; --pmh:620px; }
       .rt-phone--lucky{ --pw:300px; --pmh:620px; }
       .rt-phone--support{ --pw:240px; --pmh:500px; }
       .rt-phone--persona{ --pw:210px; --pmh:440px; }
       .rt-phone--accent{ --pw:150px; --pmh:320px; }
+      .rt-feature__media:has(.rt-editorial){ justify-content:center; }
+      .rt-editorial{
+        width:min(100%,380px);
+        margin-inline:auto;
+        justify-self:center;
+      }
       .rt-feature,
       .rt-feature--showcase,
       .rt-feature--compact{ padding:36px 0; }
@@ -427,7 +471,6 @@
     @media (max-width:420px){
       .rt-hero h1{ font-size:34px; }
       .rt-phone--hero{ --pw:250px; --pmh:540px; }
-      .rt-phone--showcase,
       .rt-phone--lucky{ --pw:270px; --pmh:560px; }
       .rt-phone--support{ --pw:220px; --pmh:460px; }
     }
@@ -500,9 +543,16 @@
         </ul>
       </div>
       <div class="rt-feature__media">
-        <div class="rt-phone rt-phone--showcase">
-          <img src="/assets/road-trip-weather/01-weather-map.webp" alt="SunNomad map filtered by weather and distance" width="853" height="1844" loading="lazy" />
-        </div>
+        <figure class="rt-editorial">
+          <img
+            src="/assets/road-trip-weather/worth-the-drive.webp"
+            width="760"
+            height="1142"
+            alt="Goldie looking through a rain-speckled campervan windshield at a winding coastal road leading to a sunny beach."
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
     </div>
   </section>
@@ -564,6 +614,17 @@
         <p class="rt-feature__note">
           Selected destinations include practical overnight notes — camping options, alternatives and local rules
         </p>
+        <figure class="rt-stay-gag">
+          <img
+            src="/assets/road-trip-weather/one-bed-each.webp"
+            width="480"
+            height="320"
+            alt="Cat asleep in a large tartan dog bed while a dog sits in a tiny basket beside a lakeside camper"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>One bed each. In theory.</figcaption>
+        </figure>
       </div>
       <div class="rt-feature__media">
         <div class="rt-phone rt-phone--support">
