@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>It's Someday | Find Better Road-Trip Weather with SunNomad</title>
   <meta name="description" content="Remember all those places you said you'd visit someday? Discover better weather and unexpected destinations for your next road trip with SunNomad." />
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#f4efe6" />
   <link rel="canonical" href="https://sunnomad.app/someday/" />
   <link rel="alternate" hreflang="en" href="https://sunnomad.app/someday/" />
@@ -62,10 +61,7 @@
       padding:16px 22px 8px;
       color:#f7efe4;
     }
-    .sd-header .brand__logo--hero{
-      height:64px;
-      filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));
-    }
+    .sd-header__spacer{ display:block; width:1px; height:1px; }
     .sd-header .back-link{
       color:rgba(247,239,228,.86);
       text-shadow:0 1px 8px rgba(0,0,0,.35);
@@ -84,18 +80,18 @@
       gap:12px;
       padding:16px 22px;
       border-radius:14px;
-      background:linear-gradient(135deg,#1a9e5c,#1a7f4b);
+      background:linear-gradient(135deg,#e8a05a,#c45a12);
       color:#fff !important;
       text-decoration:none !important;
       font-weight:800;
-      box-shadow:0 8px 28px rgba(26,127,75,.35);
-      border:1px solid #1a7f4b;
+      box-shadow:0 8px 28px rgba(196,90,18,.32);
+      border:1px solid #b55310;
       transition:transform .15s ease, box-shadow .15s ease;
       max-width:100%;
     }
     .sd-cta:hover{
       transform:translateY(-2px);
-      box-shadow:0 12px 34px rgba(26,127,75,.45);
+      box-shadow:0 12px 34px rgba(196,90,18,.42);
     }
     .sd-cta__icon{ flex-shrink:0; line-height:0; }
     .sd-cta__label{ font-size:16px; letter-spacing:-.01em; display:block; }
@@ -492,12 +488,28 @@
       display:block;
     }
     .sd-sig{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
       margin:0;
+      padding:12px 8px;
+      min-height:44px;
       font-size:13px;
       font-weight:800;
       letter-spacing:.14em;
       text-transform:uppercase;
       color:var(--sd-orange);
+      text-decoration:none;
+      border-radius:8px;
+      transition:color .15s ease, opacity .15s ease, background-color .15s ease;
+    }
+    .sd-sig:hover{
+      color:#9a450e;
+      opacity:.92;
+    }
+    .sd-sig:focus-visible{
+      outline:2px solid var(--sd-orange);
+      outline-offset:3px;
     }
 
     body.sd .footer{
@@ -515,7 +527,6 @@
       }
       .sd-hero__inner{ padding:100px 20px 48px; }
       .sd-header.header{ padding:14px 16px 8px; }
-      .sd-header .brand__logo--hero{ height:52px; }
       .sd-split,
       .sd-weather,
       .sd-product{ padding:64px 0; }
@@ -558,9 +569,7 @@
   <!-- 1 Hero -->
   <section class="sd-hero" aria-label="It's someday">
     <header class="header lp-header sd-header">
-      <a class="brand" href="/" aria-label="SunNomad home">
-        <img class="brand__logo--hero" src="/assets/sunnomad-logo.png?v=20261112" alt="SunNomad logo" width="220" height="64" />
-      </a>
+      <span class="sd-header__spacer" aria-hidden="true"></span>
       <a href="/" class="back-link">← Home</a>
     </header>
     <div class="sd-hero__media" aria-hidden="true">
@@ -773,7 +782,12 @@
         />
       </figure>
       <p class="sd-close__beat">Congratulations. Your patience has paid off.</p>
-      <p class="sd-sig">Find better weather.</p>
+      <a
+        class="sd-sig"
+        data-sd-event="close_sig_cta"
+        data-sd-placement="close"
+        href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_someday&amp;mt=8"
+      >Find better weather.</a>
     </div>
   </section>
 </main>
