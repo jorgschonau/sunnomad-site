@@ -280,7 +280,7 @@
     }
     .sd-dogs__copy{
       max-width:40em;
-      margin:0 auto 36px;
+      margin:0 auto 28px;
       text-align:center;
     }
     .sd-dogs h2{
@@ -297,13 +297,10 @@
       line-height:1.55;
       color:var(--sd-muted);
     }
-    .sd-dogs .sd-punch{
-      margin:28px 0 0;
-      font-size:clamp(18px,1.9vw,22px);
-      font-weight:700;
-      letter-spacing:-.02em;
-      color:var(--sd-ink);
+    .sd-dogs .sd-body p{
+      margin:0 0 10px;
     }
+    .sd-dogs .sd-body p:last-child{ margin-bottom:0; }
     .sd-dogs figure{
       margin:0;
       max-width:980px;
@@ -313,10 +310,21 @@
       width:100%;
       height:auto;
       aspect-ratio:3 / 2;
-      object-fit:cover;
-      object-position:center 40%;
+      object-fit:contain;
+      object-position:center;
       border-radius:4px;
       box-shadow:0 24px 60px rgba(15,27,45,.14);
+      display:block;
+      background:transparent;
+    }
+    .sd-dogs .sd-punch{
+      margin:28px auto 0;
+      max-width:40em;
+      text-align:center;
+      font-size:clamp(18px,1.9vw,22px);
+      font-weight:700;
+      letter-spacing:-.02em;
+      color:var(--sd-ink);
     }
 
     /* —— Weather navy —— */
@@ -656,28 +664,27 @@
     </div>
   </section>
 
-  <!-- 4 The dogs -->
+  <!-- 4 Better equipped -->
   <section class="sd-dogs" aria-labelledby="sd-dogs-h">
     <div class="sd-wrap">
       <div class="sd-dogs__copy">
         <h2 id="sd-dogs-h">A little older.<br />Considerably better equipped.</h2>
         <div class="sd-body">
-          <p>You used to sleep in a tent that leaked.</p>
-          <p>Now you've got a fridge, a proper mattress and three dogs who still insist on sleeping in your bed.</p>
-          <p class="sd-body__beat">The board shorts, however, are exactly the same.</p>
-          <p class="sd-punch">Progress is a beautiful thing.</p>
+          <p>You used to sleep in a leaking tent.</p>
+          <p>Now you've got a fridge, running water, a proper mattress and three dogs who leave you roughly six inches of it.</p>
         </div>
       </div>
       <figure>
         <img
-          src="/assets/someday/about.webp"
-          width="1536"
-          height="1024"
-          alt="Three dogs looking out from a campervan toward the Mediterranean"
+          src="/assets/someday/someday-better-equipped.webp"
+          width="1024"
+          height="682"
+          alt="A man curled up on the edge of a campervan bed while three dogs enjoy the rest of the mattress overlooking the North Sea."
           loading="lazy"
           decoding="async"
         />
       </figure>
+      <p class="sd-punch">Progress is a beautiful thing.</p>
     </div>
   </section>
 
