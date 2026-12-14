@@ -13,7 +13,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://sunnomad.app/assets/update-v122-the-good-the-bad-the-mediocre-home.gif?v=20261205" />
   <link rel="icon" href="assets/logo.png" />
-  <link rel="stylesheet" href="styles.css?v=20261213sd" />
+  <link rel="stylesheet" href="styles.css?v=20261214sd" />
+  <script src="/assets/someday/someday-region.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -292,10 +293,25 @@
     </section>
 
     <section class="section section--tight" aria-label="It's Someday">
-      <a class="home-someday" href="/someday/">
+      <a class="home-someday" href="/someday/" data-sd-home-event="homepage_campaign_teaser_click">
         <div class="home-someday__media" aria-hidden="true">
-          <picture>
-            <source media="(max-width:720px)" srcset="/assets/someday/someday-hero-mobile.webp" width="1024" height="1536" />
+          <script>
+            (function () {
+              var ed = (window.SunNomadSomeday && SunNomadSomeday.resolveEdition()) || 'eu';
+              var us = ed === 'us';
+              var src = us
+                ? '/assets/someday/someday-us-hero-volvo.webp'
+                : '/assets/someday/someday-hero-desktop.webp';
+              var w = us ? 1024 : 1672;
+              var h = us ? 640 : 941;
+              document.write(
+                '<img src="' + src + '" width="' + w + '" height="' + h +
+                '" alt="" loading="lazy" decoding="async" style="object-position:' +
+                (us ? '68% 45%' : '62% 42%') + '">'
+              );
+            })();
+          </script>
+          <noscript>
             <img
               src="/assets/someday/someday-hero-desktop.webp"
               width="1672"
@@ -304,7 +320,7 @@
               loading="lazy"
               decoding="async"
             />
-          </picture>
+          </noscript>
         </div>
         <div class="home-someday__shade" aria-hidden="true"></div>
         <div class="home-someday__copy">
@@ -369,7 +385,7 @@
     <a href="/destination-badges">Destination Badges</a>
     <a href="/sunny-near-me">Sunny Near Me</a>
     <a href="/the-art-of-feedback">The Art of Feedback</a>
-    <a href="/someday/">It's Someday</a>
+    <a href="/someday/" data-sd-home-event="homepage_campaign_footer_click">It's Someday</a>
     <a href="/terms">Terms</a>
     <a href="/privacy">Privacy</a>
     <a href="/support">Support</a>
@@ -438,6 +454,16 @@
     }
 
     modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    document.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('[data-sd-home-event]') : null;
+      if (!el || !window.SunNomadSomeday) return;
+      SunNomadSomeday.track(el.getAttribute('data-sd-home-event'), {
+        edition: SunNomadSomeday.resolveEdition(),
+        href: el.getAttribute('href') || null,
+        placement: 'homepage'
+      });
+    }, true);
   </script>
 </body>
 </html>

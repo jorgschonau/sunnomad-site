@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>It's Someday | Find Better Road-Trip Weather with SunNomad</title>
+  <meta name="description" content="Remember all those places you said you'd visit someday? Discover better weather and unexpected destinations for your next road trip with SunNomad." />
+  <meta name="theme-color" content="#f4efe6" />
+  <link rel="canonical" href="https://sunnomad.app/someday-eu/" />
+  <link rel="alternate" hreflang="en-GB" href="https://sunnomad.app/someday-eu/" />
+  <link rel="alternate" hreflang="en" href="https://sunnomad.app/someday-eu/" />
+  <link rel="alternate" hreflang="en-US" href="https://sunnomad.app/someday-us/" />
+  <link rel="alternate" hreflang="en-CA" href="https://sunnomad.app/someday-us/" />
+  <link rel="alternate" hreflang="x-default" href="https://sunnomad.app/someday/" />
+  <meta property="og:title" content="It's Someday | Find Better Road-Trip Weather with SunNomad" />
+  <meta property="og:description" content="Remember all those places you said you'd visit someday? Discover better weather and unexpected destinations for your next road trip with SunNomad." />
+  <meta property="og:url" content="https://sunnomad.app/someday-eu/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sunnomad.app/assets/someday/someday-og.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="It's Someday | SunNomad" />
+  <meta name="twitter:description" content="Remember all those places you said you'd visit someday? Find better weather for wherever comes next." />
+  <meta name="twitter:image" content="https://sunnomad.app/assets/someday/someday-og.webp" />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261210lp" />
+  <style>
+    :root{
+      --sd-cream:#f4efe6;
+      --sd-sand:#ebe3d4;
+      --sd-ink:#152033;
+      --sd-navy:#1a2740;
+      --sd-muted:rgba(21,32,51,.72);
+      --sd-soft:rgba(21,32,51,.58);
+      --sd-orange:#c45a12;
+      --sd-max:1120px;
+      --sd-read:38em;
+      --sd-store:https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&ct=website_someday_eu&mt=8;
+    }
+
+    /* Override site height:100% so the page scrolls on the document, not a clipped body. */
+    html:has(body.sd){
+      height:auto;
+      min-height:100%;
+      overflow-x:hidden;
+      overflow-y:auto;
+    }
+    body.sd{
+      height:auto;
+      min-height:100%;
+      overflow-x:hidden;
+      background:var(--sd-cream);
+      color:var(--sd-ink);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    .sd-header.header{
+      position:absolute;
+      top:0; left:0; right:0;
+      z-index:5;
+      max-width:none;
+      width:100%;
+      padding:16px 22px 8px;
+      color:#f7efe4;
+    }
+    .sd-header__spacer{ display:block; width:1px; height:1px; }
+    .sd-header .back-link{
+      color:rgba(247,239,228,.86);
+      text-shadow:0 1px 8px rgba(0,0,0,.35);
+    }
+    .sd-header .back-link:hover{ color:#fff; }
+
+    .sd-wrap{
+      max-width:var(--sd-max);
+      margin:0 auto;
+      padding:0 22px;
+    }
+
+    .sd-cta{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      padding:16px 22px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#e8a05a,#c45a12);
+      color:#fff !important;
+      text-decoration:none !important;
+      font-weight:800;
+      box-shadow:0 8px 28px rgba(196,90,18,.32);
+      border:1px solid #b55310;
+      transition:transform .15s ease, box-shadow .15s ease;
+      max-width:100%;
+    }
+    .sd-cta:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 34px rgba(196,90,18,.42);
+    }
+    .sd-cta__icon{ flex-shrink:0; line-height:0; }
+    .sd-cta__label{ font-size:16px; letter-spacing:-.01em; display:block; }
+    .sd-cta__sub{ font-size:12px; font-weight:600; opacity:.85; display:block; margin-top:2px; }
+    .sd-cta--light{
+      background:linear-gradient(135deg,#e8a05a,#c45a12);
+      border-color:#b55310;
+      box-shadow:0 8px 28px rgba(196,90,18,.32);
+    }
+    .sd-cta--light:hover{ box-shadow:0 12px 34px rgba(196,90,18,.42); }
+
+    .sd-link{
+      color:inherit;
+      font-weight:700;
+      text-decoration:underline;
+      text-decoration-thickness:1px;
+      text-underline-offset:3px;
+      text-decoration-color:rgba(196,90,18,.45);
+    }
+    .sd-link:hover{ text-decoration-color:var(--sd-orange); color:var(--sd-orange); }
+
+    .sd-scenic{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:18px;
+      color:rgba(247,239,228,.88);
+      font-size:14px;
+      font-weight:600;
+      text-decoration:none;
+      letter-spacing:.01em;
+    }
+    .sd-scenic:hover{ color:#fff; }
+
+    .sd-desc{
+      margin:14px 0 0;
+      font-size:13px;
+      font-weight:600;
+      letter-spacing:.02em;
+      color:rgba(247,239,228,.72);
+    }
+
+    /* —— Hero —— */
+    .sd-hero{
+      position:relative;
+      min-height:90svh;
+      display:flex;
+      align-items:flex-end;
+      color:#f7efe4;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .sd-hero__media{
+      position:absolute;
+      inset:0;
+      z-index:0;
+    }
+    .sd-hero__media picture,
+    .sd-hero__media img{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+    .sd-hero__media img{
+      object-fit:cover;
+      object-position:42% 55%;
+    }
+    .sd-hero__shade{
+      position:absolute;
+      inset:0;
+      z-index:1;
+      background:
+        linear-gradient(90deg, rgba(12,18,30,.72) 0%, rgba(12,18,30,.42) 42%, rgba(12,18,30,.12) 72%, rgba(12,18,30,.18) 100%),
+        linear-gradient(180deg, rgba(12,18,30,.28) 0%, rgba(12,18,30,.08) 28%, rgba(12,18,30,.55) 100%);
+      pointer-events:none;
+    }
+    .sd-hero__inner{
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:var(--sd-max);
+      margin:0 auto;
+      padding:110px 22px 56px;
+    }
+    .sd-hero__open{
+      margin:0 0 14px;
+      max-width:18em;
+      font-size:clamp(17px,2.1vw,22px);
+      line-height:1.35;
+      font-weight:600;
+      color:rgba(247,239,228,.9);
+      text-wrap:pretty;
+    }
+    .sd-hero h1{
+      margin:0 0 18px;
+      font-size:clamp(52px,9vw,96px);
+      line-height:.95;
+      letter-spacing:-.05em;
+      font-weight:800;
+      text-wrap:balance;
+    }
+    .sd-hero__support{
+      margin:0 0 26px;
+      max-width:24em;
+      font-size:clamp(16px,1.8vw,19px);
+      line-height:1.5;
+      color:rgba(247,239,228,.86);
+      text-wrap:pretty;
+    }
+
+    /* —— Editorial split —— */
+    .sd-split{
+      padding:88px 0;
+      background:var(--sd-cream);
+    }
+    .sd-split__grid{
+      display:grid;
+      grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+      gap:40px 56px;
+      align-items:center;
+    }
+    .sd-split--flip .sd-split__grid{
+      grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    }
+    .sd-split--flip .sd-split__copy{ order:2; }
+    .sd-split--flip .sd-split__media{ order:1; }
+    .sd-split figure{ margin:0; }
+    .sd-split img{
+      width:100%;
+      height:auto;
+      border-radius:4px;
+      box-shadow:0 24px 60px rgba(15,27,45,.12);
+    }
+    .sd-split--portrait img{
+      aspect-ratio:2 / 3;
+      object-fit:cover;
+      object-position:center 55%;
+      max-height:min(78vh,820px);
+    }
+    .sd-split--square img{
+      aspect-ratio:1 / 1;
+      object-fit:cover;
+      object-position:center;
+      max-height:min(72vh,640px);
+    }
+    .sd-split--landscape img{
+      aspect-ratio:3 / 2;
+      object-fit:cover;
+      object-position:center 45%;
+    }
+    .sd-split h2{
+      margin:0 0 18px;
+      font-size:clamp(30px,4.2vw,48px);
+      line-height:1.05;
+      letter-spacing:-.045em;
+      font-weight:800;
+      text-wrap:balance;
+    }
+    .sd-split .sd-body{
+      max-width:var(--sd-read);
+      font-size:clamp(17px,1.7vw,19px);
+      line-height:1.55;
+      color:var(--sd-muted);
+    }
+    .sd-body p{ margin:0 0 14px; text-wrap:pretty; }
+    .sd-body p:last-child{ margin-bottom:0; }
+    .sd-body__beat{ margin-top:28px !important; }
+    .sd-body__beat + .sd-body__beat{ margin-top:18px !important; }
+    .sd-emphasize{
+      margin-top:28px;
+      font-size:clamp(18px,1.9vw,22px);
+      font-weight:700;
+      letter-spacing:-.02em;
+      color:var(--sd-ink);
+      line-height:1.35;
+    }
+
+    /* —— Dogs —— */
+    .sd-dogs{
+      padding:72px 0 88px;
+      background:var(--sd-sand);
+    }
+    .sd-dogs__copy{
+      max-width:40em;
+      margin:0 auto 28px;
+      text-align:center;
+    }
+    .sd-dogs h2{
+      margin:0 0 16px;
+      font-size:clamp(30px,4.2vw,46px);
+      line-height:1.05;
+      letter-spacing:-.045em;
+      font-weight:800;
+      text-wrap:balance;
+    }
+    .sd-dogs .sd-body{
+      margin:0 auto;
+      font-size:clamp(17px,1.7vw,19px);
+      line-height:1.55;
+      color:var(--sd-muted);
+    }
+    .sd-dogs .sd-body p{
+      margin:0 0 10px;
+    }
+    .sd-dogs .sd-body p:last-child{ margin-bottom:0; }
+    .sd-dogs figure{
+      margin:0;
+      max-width:980px;
+      margin-inline:auto;
+    }
+    .sd-dogs img{
+      width:100%;
+      height:auto;
+      aspect-ratio:3 / 2;
+      object-fit:contain;
+      object-position:center;
+      border-radius:4px;
+      box-shadow:0 24px 60px rgba(15,27,45,.14);
+      display:block;
+      background:transparent;
+    }
+    .sd-dogs .sd-punch{
+      margin:28px auto 0;
+      max-width:40em;
+      text-align:center;
+      font-size:clamp(18px,1.9vw,22px);
+      font-weight:700;
+      letter-spacing:-.02em;
+      color:var(--sd-ink);
+    }
+
+    /* —— Weather navy —— */
+    .sd-weather{
+      background:var(--sd-navy);
+      color:#f7efe4;
+      padding:88px 0;
+    }
+    .sd-weather__grid{
+      display:grid;
+      grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+      gap:40px 56px;
+      align-items:center;
+    }
+    .sd-weather h2{
+      margin:0 0 18px;
+      font-size:clamp(30px,4.2vw,46px);
+      line-height:1.05;
+      letter-spacing:-.045em;
+      font-weight:800;
+      text-wrap:balance;
+    }
+    .sd-weather .sd-body{
+      max-width:var(--sd-read);
+      font-size:clamp(17px,1.7vw,19px);
+      line-height:1.55;
+      color:rgba(247,239,228,.78);
+    }
+    .sd-weather figure{ margin:0; }
+    .sd-weather img{
+      width:100%;
+      height:auto;
+      aspect-ratio:2 / 3;
+      object-fit:cover;
+      object-position:center calc(72% + 20px);
+      max-height:min(78vh,820px);
+      border-radius:4px;
+      box-shadow:0 28px 70px rgba(0,0,0,.35);
+    }
+
+    /* —— Product —— */
+    .sd-product{
+      padding:88px 0;
+      background:var(--sd-cream);
+    }
+    .sd-product__grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(240px,.75fr);
+      gap:36px 48px;
+      align-items:center;
+    }
+    .sd-claim{
+      margin:0 0 22px;
+      max-width:18em;
+    }
+    .sd-claim__line{
+      display:block;
+      font-size:clamp(26px,3.6vw,40px);
+      line-height:1.08;
+      letter-spacing:-.04em;
+      font-weight:800;
+      text-wrap:balance;
+      color:var(--sd-ink);
+    }
+    .sd-claim__line--accent{
+      margin-top:4px;
+      color:var(--sd-orange);
+    }
+    .sd-product h2{
+      margin:0 0 16px;
+      font-size:clamp(32px,4.4vw,48px);
+      line-height:1.05;
+      letter-spacing:-.045em;
+      font-weight:800;
+    }
+    .sd-product .sd-body{
+      max-width:32em;
+      font-size:clamp(16px,1.6vw,18px);
+      line-height:1.55;
+      color:var(--sd-muted);
+      margin:0 0 24px;
+    }
+    .sd-product__actions{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:16px 22px;
+    }
+    .sd-product__secondary{
+      font-size:15px;
+      font-weight:700;
+      color:var(--sd-soft);
+      text-decoration:none;
+    }
+    .sd-product__secondary:hover{ color:var(--sd-orange); }
+    .sd-phone{
+      --pw:300px;
+      --pmh:640px;
+      background:#111;
+      border-radius:30px;
+      padding:8px;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.07) inset,
+        0 18px 48px rgba(15,27,45,.18);
+      overflow:hidden;
+      width:min(var(--pw), calc(var(--pmh) * 9 / 19.5), 100%);
+      max-width:100%;
+      aspect-ratio:9 / 19.5;
+      height:auto;
+      margin:0 auto;
+    }
+    .sd-phone img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center top;
+      border-radius:22px;
+      display:block;
+    }
+
+    /* —— Closing —— */
+    .sd-close{
+      padding:96px 0 72px;
+      text-align:center;
+      background:
+        radial-gradient(700px 360px at 50% 0%, rgba(196,90,18,.10), transparent 70%),
+        var(--sd-sand);
+    }
+    .sd-close h2{
+      margin:0 0 14px;
+      font-size:clamp(32px,5vw,52px);
+      letter-spacing:-.045em;
+      line-height:1.05;
+      font-weight:800;
+      text-wrap:balance;
+    }
+    .sd-close__sub{
+      margin:0 auto 12px;
+      max-width:24em;
+      font-size:clamp(17px,1.8vw,20px);
+      line-height:1.45;
+      color:var(--sd-muted);
+      text-wrap:pretty;
+    }
+    .sd-close__beat{
+      margin:0 auto 28px;
+      max-width:24em;
+      font-size:clamp(17px,1.8vw,20px);
+      line-height:1.45;
+      color:var(--sd-muted);
+      text-wrap:pretty;
+    }
+    .sd-close figure{
+      margin:28px auto 32px;
+      max-width:720px;
+    }
+    .sd-close img{
+      width:100%;
+      height:auto;
+      aspect-ratio:3 / 2;
+      object-fit:cover;
+      object-position:center 35%;
+      border-radius:4px;
+      box-shadow:0 24px 60px rgba(15,27,45,.14);
+      display:block;
+    }
+    .sd-sig{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin:0;
+      padding:12px 8px;
+      min-height:44px;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--sd-orange);
+      text-decoration:none;
+      border-radius:8px;
+      transition:color .15s ease, opacity .15s ease, background-color .15s ease;
+    }
+    .sd-sig:hover{
+      color:#9a450e;
+      opacity:.92;
+    }
+    .sd-sig:focus-visible{
+      outline:2px solid var(--sd-orange);
+      outline-offset:3px;
+    }
+
+
+    .sd-editions{
+      margin-top:10px;
+      font-size:13px;
+      line-height:1.4;
+      color:rgba(21,32,51,.55);
+    }
+    .sd-editions a{
+      color:inherit;
+      text-decoration:none;
+    }
+    .sd-editions a:hover{ color:var(--sd-orange); }
+    .sd-editions__current{
+      font-weight:700;
+      color:var(--sd-ink);
+    }
+    .sd-editions__sep{ margin:0 6px; opacity:.55; }
+
+    body.sd .footer{
+      background:var(--sd-cream);
+      border-top:1px solid rgba(21,32,51,.08);
+    }
+
+    @media (max-width:900px){
+      .sd-hero{ min-height:92svh; align-items:flex-end; }
+      .sd-hero__media img{ object-position:58% 42%; }
+      .sd-hero__shade{
+        background:
+          linear-gradient(180deg, rgba(12,18,30,.42) 0%, rgba(12,18,30,.18) 34%, rgba(12,18,30,.72) 100%),
+          linear-gradient(90deg, rgba(12,18,30,.35), rgba(12,18,30,.18));
+      }
+      .sd-hero__inner{ padding:100px 20px 48px; }
+      .sd-header.header{ padding:14px 16px 8px; }
+      .sd-split,
+      .sd-weather,
+      .sd-product{ padding:64px 0; }
+      .sd-dogs{ padding:56px 0 64px; }
+      .sd-split__grid,
+      .sd-split--flip .sd-split__grid,
+      .sd-weather__grid,
+      .sd-product__grid{
+        grid-template-columns:1fr;
+        gap:28px;
+      }
+      .sd-split--flip .sd-split__copy,
+      .sd-split--flip .sd-split__media{ order:unset; }
+      .sd-split--portrait img,
+      .sd-weather img{
+        max-height:none;
+        aspect-ratio:3 / 4;
+      }
+      .sd-dogs__copy{ text-align:left; margin-bottom:28px; }
+      .sd-phone{ --pw:260px; --pmh:560px; }
+      .sd-close{ padding:72px 0 56px; }
+    }
+
+    @media (max-width:430px){
+      .sd-hero h1{ font-size:48px; }
+      .sd-hero__open{ font-size:16px; }
+      .sd-cta{ width:100%; justify-content:center; }
+      .sd-phone{ --pw:230px; --pmh:500px; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .sd-cta{ transition:none; }
+      .sd-cta:hover{ transform:none; }
+    }
+  </style>
+</head>
+<body class="sd">
+
+<main>
+  <!-- 1 Hero -->
+  <section class="sd-hero" aria-label="It's someday">
+    <header class="header lp-header sd-header">
+      <span class="sd-header__spacer" aria-hidden="true"></span>
+      <a href="/" class="back-link">← Home</a>
+    </header>
+    <div class="sd-hero__media" aria-hidden="true">
+      <picture>
+        <source
+          media="(max-width: 767px)"
+          srcset="/assets/someday/someday-hero-mobile.webp"
+          width="1024"
+          height="1536"
+        />
+        <source
+          media="(min-width: 768px)"
+          srcset="/assets/someday/someday-hero-desktop.webp"
+          width="1672"
+          height="941"
+        />
+        <img
+          src="/assets/someday/someday-hero-desktop.webp"
+          alt=""
+          width="1672"
+          height="941"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    <div class="sd-hero__shade" aria-hidden="true"></div>
+    <div class="sd-hero__inner">
+      <p class="sd-hero__open">Remember all those places you said you'd visit someday?</p>
+      <h1>It's someday.</h1>
+      <p class="sd-hero__support">You've spent enough time waiting for the right moment. Let's at least find you the right weather.</p>
+      <a
+        class="sd-cta sd-cta--light"
+        data-sd-event="hero_download_cta"
+        data-sd-placement="hero"
+        href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_someday_eu&amp;mt=8"
+      >
+        <span class="sd-cta__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        </span>
+        <span>
+          <span class="sd-cta__label">Find better weather</span>
+          <span class="sd-cta__sub">Download on the App Store</span>
+        </span>
+      </a>
+      <p class="sd-desc">Road-trip weather for wherever comes next.</p>
+      <a class="sd-scenic" href="#somewhere" data-sd-event="scenic_route_click" data-sd-placement="hero">Take the scenic route ↓</a>
+    </div>
+  </section>
+
+  <!-- 2 Somewhere, it's still the summer of '99 -->
+  <section class="sd-split sd-split--square" id="somewhere">
+    <div class="sd-wrap sd-split__grid">
+      <div class="sd-split__media">
+        <figure>
+          <img
+            src="/assets/someday/someday-summer99.webp"
+            width="1024"
+            height="1024"
+            alt="Back-seat view of a coastal sunset drive — passenger holds a cassette as the road winds toward a sunlit bay"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+      <div class="sd-split__copy">
+        <h2>Somewhere, it's still the summer of '99.</h2>
+        <div class="sd-body">
+          <p>The radio is playing something you haven't heard in nearly thirty years. The beer is cold. Nobody knows where you're going tomorrow.</p>
+          <p class="sd-body__beat">Neither do you.</p>
+          <p class="sd-body__beat">And somehow, that feels just about right.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 The road -->
+  <section class="sd-split sd-split--landscape sd-split--flip">
+    <div class="sd-wrap sd-split__grid">
+      <div class="sd-split__copy">
+        <h2>You've changed.<br />The road hasn't.</h2>
+        <div class="sd-body">
+          <p>Back then, you had all the time in the world and barely enough money for petrol.</p>
+          <p>These days, it might be the other way around.</p>
+          <p>There are still little coastal towns to discover, mountain roads to get lost on and cafés where nobody seems particularly concerned about the time.</p>
+          <p class="sd-emphasize">Some things are worth going back for.</p>
+        </div>
+      </div>
+      <div class="sd-split__media">
+        <figure>
+          <img
+            src="/assets/someday/someday-youve-changed.webp"
+            width="1024"
+            height="682"
+            alt="Man holds a 1999 photo of himself against the same coastal bay and village — then and now lined up"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Better equipped -->
+  <section class="sd-dogs" aria-labelledby="sd-dogs-h">
+    <div class="sd-wrap">
+      <div class="sd-dogs__copy">
+        <h2 id="sd-dogs-h">A little older.<br />Considerably better equipped.</h2>
+        <div class="sd-body">
+          <p>You used to sleep in a leaking tent.</p>
+          <p>Now you've got a fridge, running water, a proper mattress and three dogs who leave you roughly six inches of it.</p>
+        </div>
+      </div>
+      <figure>
+        <img
+          src="/assets/someday/someday-better-equipped.webp"
+          width="1024"
+          height="682"
+          alt="A man curled up on the edge of a campervan bed while three dogs enjoy the rest of the mattress overlooking the North Sea."
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <p class="sd-punch">Progress is a beautiful thing.</p>
+    </div>
+  </section>
+
+  <!-- 5 The weather -->
+  <section class="sd-weather">
+    <div class="sd-wrap sd-weather__grid">
+      <div>
+        <h2>The world can wait.<br />The weather won't.</h2>
+        <div class="sd-body">
+          <p>It's raining where you are.</p>
+          <p>Two hours down the road, there's a little town by the sea, a sunny afternoon and an excellent excuse to change your plans.</p>
+          <p>Wouldn't it be nice to know about it?</p>
+        </div>
+      </div>
+      <figure>
+        <img
+          src="/assets/someday/worth-the-drive.webp"
+          width="1024"
+          height="1536"
+          alt="Goldie looking through a rain-covered windscreen toward a sunny coastal bay"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6 Product -->
+  <section class="sd-product" id="product" data-sd-section="product">
+    <div class="sd-wrap sd-product__grid">
+      <div>
+        <p class="sd-claim">
+          <span class="sd-claim__line">Travel like it's 1999.</span>
+          <span class="sd-claim__line sd-claim__line--accent">Plan like it's 2027.</span>
+        </p>
+        <h2>Find better weather.</h2>
+        <div class="sd-body">
+          <p>SunNomad helps you discover destinations with better weather within driving distance.</p>
+          <p>Compare forecasts, explore interesting places and decide whether the journey is worth it.</p>
+          <p>More sunshine. Less rain. Maybe even somewhere you've never heard of.</p>
+        </div>
+        <div class="sd-product__actions">
+          <a
+            class="sd-cta"
+            data-sd-event="final_download_cta"
+            data-sd-placement="product"
+            href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_someday_eu&amp;mt=8"
+          >
+            <span class="sd-cta__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            </span>
+            <span>
+              <span class="sd-cta__label">Download SunNomad</span>
+              <span class="sd-cta__sub">Available now for iPhone</span>
+            </span>
+          </a>
+          <a class="sd-product__secondary" href="/features" data-sd-event="features_link_click" data-sd-placement="product">Explore the features →</a>
+        </div>
+      </div>
+      <div class="sd-phone" aria-hidden="false">
+        <img
+          src="/assets/someday/someday-eu-app-map.webp"
+          width="853"
+          height="1844"
+          alt="SunNomad app screenshot showing the weather map, destinations and forecasts"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Closing -->
+  <section class="sd-close" aria-labelledby="sd-close-h">
+    <div class="sd-wrap">
+      <h2 id="sd-close-h">Fashion came full circle.<br />You stayed put.</h2>
+      <p class="sd-close__sub">Apparently, those board shorts are cool again.</p>
+      <figure>
+        <img
+          src="/assets/someday/someday-fashion.webp?v=20261213b"
+          width="1024"
+          height="682"
+          alt="Same hibiscus board shorts on two generations — older traveller on the pier, younger surfer walking past"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <p class="sd-close__beat">Congratulations. Your patience has paid off.</p>
+      <a
+        class="sd-sig"
+        data-sd-event="close_sig_cta"
+        data-sd-placement="close"
+        href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_someday_eu&amp;mt=8"
+      >Find better weather.</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__left">
+    <div class="publisher">
+      <img class="publisher__logo" src="/assets/goldieapps.png" alt="GoldieApps" width="88" height="88" />
+      <div class="publisher__text">
+        <div class="publisher__line"><strong><a href="https://www.linkedin.com/company/goldieapps" target="_blank" rel="noopener noreferrer">GoldieApps</a></strong></div>
+        <div class="publisher__line" style="font-size:14px;color:rgba(15,27,45,.60);">© GoldieApps 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__right">
+    <a href="/">Home</a>
+    <a href="/updates.html">Updates</a>
+    <a href="/features">Features</a>
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/support">Support</a>
+    <a href="mailto:hola@sunnomad.app">Contact</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var CAMPAIGN = 'someday';
+  var LANG = document.documentElement.lang || 'en';
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ttclid'];
+
+  function paramsFromLocation() {
+    try { return new URLSearchParams(window.location.search); }
+    catch (e) { return new URLSearchParams(); }
+  }
+
+  function track(eventName, props) {
+    var payload = Object.assign({
+      campaign: CAMPAIGN,
+      language: LANG,
+      path: window.location.pathname
+    }, props || {});
+
+    // Existing site has no third-party web analytics yet.
+    // Prefer dataLayer / gtag if a consent-gated layer is added later.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: eventName }, payload));
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, payload);
+    }
+
+    try {
+      window.dispatchEvent(new CustomEvent('sunnomad:analytics', {
+        detail: { name: eventName, props: payload }
+      }));
+    } catch (e) {}
+  }
+
+  function appendAttribution(anchor) {
+    if (!anchor || !anchor.href) return;
+    try {
+      var url = new URL(anchor.href, window.location.origin);
+      if (url.hostname.indexOf('apps.apple.com') === -1) return;
+      var incoming = paramsFromLocation();
+      UTM_KEYS.forEach(function (key) {
+        var value = incoming.get(key);
+        if (value && !url.searchParams.get(key)) url.searchParams.set(key, value);
+      });
+      if (!url.searchParams.get('ct')) url.searchParams.set('ct', 'website_someday_eu');
+      anchor.href = url.toString();
+    } catch (e) {}
+  }
+
+  document.querySelectorAll('a[href*="apps.apple.com"]').forEach(appendAttribution);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-sd-event]') : null;
+    if (!el) return;
+    track(el.getAttribute('data-sd-event'), {
+      placement: el.getAttribute('data-sd-placement') || null,
+      href: el.getAttribute('href') || null,
+      edition: 'eu'
+    });
+  }, true);
+
+  track('campaign_edition_viewed', { placement: 'page', edition: 'eu' });
+  if (window.SunNomadSomeday) SunNomadSomeday.bindEditionSwitcher('eu');
+
+  var product = document.getElementById('product');
+  if (product && 'IntersectionObserver' in window) {
+    var seen = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (seen || !entry.isIntersecting) return;
+        seen = true;
+        track('product_section_reached', { placement: 'product' });
+        io.disconnect();
+      });
+    }, { threshold: 0.35 });
+    io.observe(product);
+  }
+})();
+</script>
+
+<script src="/assets/someday/someday-region.js"></script>
+</body>
+</html>
