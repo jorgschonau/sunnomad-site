@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy / Datenschutz – SunNomad</title>
   <link rel="icon" href="assets/logo.png" />
-  <link rel="stylesheet" href="styles.css?v=20261109e" />
+  <link rel="stylesheet" href="styles.css?v=20261214footer" />
   <style>
     .container{max-width:720px;margin:0 auto;padding:56px 20px 96px;}
     .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(197,106,26,.12);color:var(--accent);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px;}
@@ -210,19 +210,51 @@
   </section>
 </div>
 
-<footer class="footer">
-  <div class="footer__left">
-    <span style="font-size:14px;color:rgba(15,27,45,.60);">© GoldieApps 2026</span>
-  </div>
-  <div class="footer__right">
-    <a href="/">Home</a>
-    <a href="/updates.html">Updates</a>
-    <a href="/terms">Terms</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/support">Support</a>
-    <a href="mailto:hola@sunnomad.app">Contact</a>
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="/assets/goldieapps.png" alt="GoldieApps" width="76" height="76" />
+        <div class="footer__brand-text">
+          <div class="footer__brand-name">GoldieApps</div>
+          <p class="footer__tagline">Built for van life. Inspired by dog life.</p>
+        </div>
+      </div>
+      <nav class="footer__col" aria-labelledby="footer-heading-sunnomad">
+        <h2 class="footer__col-title" id="footer-heading-sunnomad">SunNomad</h2>
+        <ul class="footer__links">
+          <li><a href="/features">Features</a></li>
+          <li><a href="/updates.html">Updates</a></li>
+          <li><a href="/weather-badges">Weather Badges</a></li>
+          <li><a href="/destination-badges">Destination Badges</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="footer-heading-discover">
+        <h2 class="footer__col-title" id="footer-heading-discover">Discover</h2>
+        <ul class="footer__links">
+          <li><a href="/sunny-near-me">Sunny Near Me</a></li>
+          <li><a href="/the-art-of-feedback">The Art of Feedback</a></li>
+          <li><a href="/someday/">It's Someday</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col footer__col--contact" aria-labelledby="footer-heading-contact">
+        <h2 class="footer__col-title" id="footer-heading-contact">Get in touch</h2>
+        <ul class="footer__links">
+          <li><a href="/support">Support</a></li>
+          <li><a href="mailto:hola@sunnomad.app">Contact</a></li>
+          <li><a href="https://www.linkedin.com/company/goldieapps" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copy">© <span class="footer__year">2026</span> GoldieApps</div>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="/privacy">Privacy</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="/terms">Terms</a>
+      </nav>
+    </div>
   </div>
 </footer>
+<script>(function(){var y=document.querySelectorAll(".footer__year"),n=new Date().getFullYear();for(var i=0;i<y.length;i++)y[i].textContent=n;})();</script>
 
 </body>
 </html>
