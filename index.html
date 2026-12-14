@@ -295,23 +295,16 @@
           <script>
             (function () {
               var ed = (window.SunNomadSomeday && SunNomadSomeday.resolveEdition()) || 'eu';
-              var src, w, h, pos;
-              if (ed === 'us') {
-                src = '/assets/someday/someday-us-hero-volvo.webp';
-                w = 1024; h = 640; pos = '68% 45%';
-              } else if (ed === 'cee') {
-                src = '/assets/someday/someday-cee-hero-skoda.webp';
-                w = 1024; h = 640; pos = '72% 55%';
-              } else if (ed === 'de') {
-                src = '/assets/someday/someday-de-hero-passat.webp';
-                w = 1024; h = 682; pos = '68% 52%';
-              } else {
-                src = '/assets/someday/someday-hero-desktop.webp';
-                w = 1672; h = 941; pos = '62% 42%';
-              }
+              var us = ed === 'us';
+              var src = us
+                ? '/assets/someday/someday-us-hero-volvo.webp'
+                : '/assets/someday/someday-hero-desktop.webp';
+              var w = us ? 1024 : 1672;
+              var h = us ? 640 : 941;
               document.write(
                 '<img src="' + src + '" width="' + w + '" height="' + h +
-                '" alt="" loading="lazy" decoding="async" style="object-position:' + pos + '">'
+                '" alt="" loading="lazy" decoding="async" style="object-position:' +
+                (us ? '68% 45%' : '62% 42%') + '">'
               );
             })();
           </script>
