@@ -106,6 +106,26 @@ img{ display:block; max-width:100%; height:auto; }
   margin:0 0 18px;
 }
 
+/* Homepage hero: SEO landings after download CTAs — readable, secondary */
+.hero__seo-links{
+  margin:20px 0 0;
+  max-width:52ch;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--muted);
+}
+.hero__seo-links a{
+  color:var(--accent);
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.hero__seo-links a:hover{
+  color:var(--ink);
+}
+.hero__seo-links + .featureRow{
+  margin-top:18px;
+}
+
 /* ================= BUTTONS ================= */
 
 .cta{
