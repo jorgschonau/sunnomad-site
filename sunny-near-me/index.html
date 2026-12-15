@@ -277,6 +277,43 @@
     .sn-lucky .sn-micro{ color:rgba(247,239,228,.55); }
     .sn-lucky a.sn-inline{ color:#f0c48a; font-weight:700; }
 
+
+    .sn-reward{
+      padding:0 0 8px;
+      background:#1a2230;
+      color:#f7efe4;
+    }
+    .sn-reward__media{ margin:0; display:block; }
+    .sn-reward__media img{
+      display:block;
+      width:100%;
+      height:auto;
+      aspect-ratio:1537 / 1023;
+      object-fit:cover;
+      object-position:center 55%;
+    }
+    .sn-reward__copy{
+      max-width:var(--sn-max);
+      margin:0 auto;
+      padding:32px 20px 44px;
+    }
+    .sn-reward .sn-eyebrow{ color:#d4893a; margin-bottom:10px; }
+    .sn-reward h2{
+      margin:0 0 12px;
+      font-size:clamp(26px,3.4vw,38px);
+      font-weight:800;
+      letter-spacing:-.04em;
+      line-height:1.06;
+      color:#fff;
+    }
+    .sn-reward p{
+      margin:0;
+      max-width:36em;
+      font-size:clamp(15px,1.6vw,18px);
+      line-height:1.5;
+      color:rgba(247,239,228,.78);
+    }
+
     .sn-final{
       padding:56px 0 28px; text-align:center;
       background:radial-gradient(560px 280px at 50% 0%, rgba(196,90,18,.1), transparent 70%), var(--sn-cream);
@@ -323,6 +360,7 @@
         max-height:560px;
       }
       .sn-mood__copy{ padding:28px 20px 36px; }
+      .sn-reward__copy{ padding:24px 20px 36px; }
     }
     @media (max-width:420px){
       .sn-hero h1{ font-size:32px; }
@@ -533,6 +571,25 @@
     </div>
   </section>
 
+
+  <section class="sn-reward" aria-labelledby="sn-reward-h">
+    <figure class="sn-reward__media">
+      <img
+        src="/assets/sunny-near-me/coastal-campfire-dogs.webp"
+        width="1537"
+        height="1023"
+        alt="Dogs around a coastal campfire beside a SunNomad campervan at sunset — good weather and better company"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <div class="sn-reward__copy">
+      <p class="sn-eyebrow">When you actually go</p>
+      <h2 id="sn-reward-h">Good weather. Better company.</h2>
+      <p>Finding sunnier weather nearby is only half the story. The payoff is somewhere worth staying — fire going, dogs settled, van doors open to the coast. That is what better weather within driving distance is for.</p>
+    </div>
+  </section>
+
   <section class="sn-final">
     <div class="sn-wrap">
       <h2>Find sunny weather near you</h2>
@@ -608,6 +665,7 @@
         <ul class="footer__links">
           <li><a href="/find-better-weather/">Find Better Weather</a></li>
           <li><a href="/sunny-near-me">Sunny Near Me</a></li>
+          <li><a href="/road-trip-weather">Road Trip Weather</a></li>
           <li><a href="/the-art-of-feedback">The Art of Feedback</a></li>
           <li><a href="/someday/">It's Someday</a></li>
         </ul>

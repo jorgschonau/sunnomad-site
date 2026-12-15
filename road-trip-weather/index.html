@@ -11,11 +11,11 @@
   <meta property="og:description" content="Traditional route weather tells you conditions along a path you already chose. SunNomad’s road trip weather planner helps you pick the destination first." />
   <meta property="og:url" content="https://sunnomad.app/road-trip-weather" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://sunnomad.app/assets/road-trip-weather/road-trip-weather-amalfi.webp" />
+  <meta property="og:image" content="https://sunnomad.app/assets/road-trip-weather/amalfi-road.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Road Trip Weather App &amp; Planner — SunNomad" />
   <meta name="twitter:description" content="Decide where to go with radius search, a weather map and Worth the Drive — not another forecast for a route you already locked in." />
-  <meta name="twitter:image" content="https://sunnomad.app/assets/road-trip-weather/road-trip-weather-amalfi.webp" />
+  <meta name="twitter:image" content="https://sunnomad.app/assets/road-trip-weather/amalfi-road.webp" />
   <link rel="icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/styles.css?v=20261215lp" />
   <script type="application/ld+json">
@@ -384,10 +384,11 @@
     .rt-mood--wide .rt-mood__media img{
       width:100%;
       max-width:none;
-      height:clamp(260px,42vw,520px);
+      height:auto;
       min-height:0;
+      aspect-ratio:1672 / 941;
       object-fit:cover;
-      object-position:center 42%;
+      object-position:center 48%;
       display:block;
     }
     .rt-mood--wide .rt-mood__copy{
@@ -753,7 +754,7 @@
       .rt-badges__row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
       .rt-photos__grid{ grid-template-columns:1fr; }
       .rt-photos img{ height:220px; }
-      .rt-mood--wide .rt-mood__media img{ height:240px; }
+      .rt-mood--wide .rt-mood__media img{ height:auto; }
       .rt-feature,
       .rt-feature--showcase,
       .rt-feature--compact{ padding:36px 0; }
@@ -821,6 +822,28 @@
     </div>
   </section>
 
+  <section class="rt-mood rt-mood--wide" aria-labelledby="rt-mood-h">
+    <div class="rt-mood__grid">
+      <figure class="rt-mood__media">
+        <img
+          src="/assets/road-trip-weather/amalfi-road.webp"
+          width="1672"
+          height="941"
+          alt="Driver’s view of the Amalfi coast at sunset with a SunNomad campervan parked above the bay — weather worth the drive"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="rt-mood__copy">
+        <p class="rt-eyebrow">Coastal roads &amp; clear skies</p>
+        <h2 id="rt-mood-h">Make it worth the drive.</h2>
+        <p>You are free to choose the destination by the weather — not stuck with a pin you set last week. Point the van toward the coast, the clear band, the overlook that actually improves the day.</p>
+        <p>SunNomad maps sunshine, temperature and rain chance against distance so the miles earn their keep. Prefer the short nearby answer? <a class="rt-inline" href="/sunny-near-me">Where is it sunny near me?</a></p>
+      </div>
+    </div>
+  </section>
+
+
   <section class="rt-compare" aria-labelledby="rt-compare-h">
     <div class="rt-wrap">
       <h2 id="rt-compare-h">Route weather vs destination discovery</h2>
@@ -869,27 +892,6 @@
           <h3>Follow Worth the Drive</h3>
           <p>Badges flag weather gain that pays for the kilometres — then open the place for forecast detail and overnight notes.</p>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="rt-mood rt-mood--wide" aria-labelledby="rt-mood-h">
-    <div class="rt-mood__grid">
-      <figure class="rt-mood__media">
-        <img
-          src="/assets/road-trip-weather/road-trip-weather-amalfi.webp"
-          width="1672"
-          height="941"
-          alt="Driver’s view of a coastal road trip at golden hour with a SunNomad van parked above a Mediterranean bay"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-      <div class="rt-mood__copy">
-        <p class="rt-eyebrow">Coastal roads &amp; clear skies</p>
-        <h2 id="rt-mood-h">The right stop isn’t always the one on your pin</h2>
-        <p>A road trip weather planner should show which coastal pull-off, desert overlook or lake town actually improves the day — before you burn fuel on a polyline you already committed to.</p>
-        <p>SunNomad maps sunshine, temperature and rain chance against distance. Escaping grey weather is a destination decision. Prefer the short nearby answer? <a class="rt-inline" href="/sunny-near-me">Where is it sunny near me?</a></p>
       </div>
     </div>
   </section>
@@ -1174,8 +1176,9 @@
       <nav class="footer__col" aria-labelledby="footer-heading-discover">
         <h2 class="footer__col-title" id="footer-heading-discover">Discover</h2>
         <ul class="footer__links">
-          <li><a href="/road-trip-weather">Road Trip Weather</a></li>
+          <li><a href="/find-better-weather/">Find Better Weather</a></li>
           <li><a href="/sunny-near-me">Sunny Near Me</a></li>
+          <li><a href="/road-trip-weather">Road Trip Weather</a></li>
           <li><a href="/the-art-of-feedback">The Art of Feedback</a></li>
           <li><a href="/someday/">It's Someday</a></li>
         </ul>
