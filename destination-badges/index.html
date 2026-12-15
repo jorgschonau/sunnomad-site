@@ -116,7 +116,27 @@
       .bd-card{ padding:18px 16px; }
     }
 
-  </style>
+  
+    .bd-editorial{
+      max-width:1120px; margin:0 auto 28px; padding:0 20px;
+    }
+    .bd-editorial__inner{
+      display:grid; grid-template-columns:minmax(200px,.75fr) minmax(0,1.15fr);
+      gap:24px 32px; align-items:center;
+      background:rgba(255,255,255,.72); border:1px solid rgba(21,32,51,.08);
+      border-radius:20px; padding:18px; box-shadow:0 12px 32px rgba(15,27,45,.05);
+    }
+    .bd-editorial__media{ margin:0; }
+    .bd-editorial__media img{
+      display:block; width:100%; max-width:320px; height:auto; aspect-ratio:2/3;
+      object-fit:cover; border-radius:14px; margin:0 auto;
+    }
+    .bd-editorial--outdoor{ margin-top:0; margin-bottom:28px; }
+    .bd-editorial__inner--flip{ grid-template-columns:minmax(0,1.15fr) minmax(200px,.75fr); }
+    @media (max-width:800px){
+      .bd-editorial__inner, .bd-editorial__inner--flip{ grid-template-columns:1fr; }
+    }
+</style>
 </head>
 <body class="bd-landing">
 
@@ -155,6 +175,46 @@
           />
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="bd-editorial" aria-label="Places with character">
+    <div class="bd-editorial__inner">
+      <figure class="bd-editorial__media">
+        <img
+          src="/assets/destination-badges/marseille-pebble-archivist-by-the-sea.webp"
+          alt="Traveller collecting pebbles by the Marseille seafront — quirky destination character"
+          width="1024"
+          height="1536"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="bd-editorial__copy">
+        <p class="bd-pill" style="display:inline-flex;margin-bottom:12px;">Destination character</p>
+        <h2 style="margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.1;">Not every place is a postcard — some are better</h2>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(21,32,51,.68);max-width:34em;">Destination badges flag parks, towns, quirks and watch-outs so you know what kind of stop you are driving toward — before the weather story takes over.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-editorial bd-editorial--outdoor" aria-label="Outdoor destinations">
+    <div class="bd-editorial__inner bd-editorial__inner--flip">
+      <div class="bd-editorial__copy">
+        <p class="bd-pill" style="display:inline-flex;margin-bottom:12px;">Outdoors</p>
+        <h2 style="margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.1;">Parks and lakes that earn the drive</h2>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(21,32,51,.68);max-width:34em;">National parks, nature scenery and water days sit alongside towns and landmarks — so destination badges help you filter for the kind of stop you actually want.</p>
+      </div>
+      <figure class="bd-editorial__media">
+        <img
+          src="/assets/destination-badges/garibaldi-lake-kayak-entry.webp"
+          alt="Kayak entry on a turquoise alpine lake — outdoor destination day"
+          width="1024"
+          height="1536"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 

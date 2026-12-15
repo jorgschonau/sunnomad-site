@@ -11,7 +11,7 @@
   <meta property="og:description" content="Set a radius. See sunnier and warmer destinations within driving distance. Better weather nearby — without checking town after town." />
   <meta property="og:url" content="https://sunnomad.app/sunny-near-me" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://sunnomad.app/assets/sunny-near-me/break-in-the-clouds.webp" />
+  <meta property="og:image" content="https://sunnomad.app/assets/sunny-near-me/vintage-caravan-scene-by-stormy-cliffs.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/styles.css?v=20261210lp" />
@@ -179,6 +179,41 @@
       color:rgba(247,239,228,.78);
     }
     .sn-mood p:last-child{ margin-bottom:0; }
+
+    .sn-mood--wide .sn-mood__grid{
+      max-width:none; margin:0; display:block; padding:0; min-height:0;
+    }
+    .sn-mood--wide .sn-mood__media{ display:block; align-self:auto; }
+    .sn-mood--wide .sn-mood__media img{
+      max-width:none; width:100%; height:auto; min-height:0;
+      aspect-ratio:1536 / 1024; object-fit:cover; object-position:center 42%;
+    }
+    .sn-mood--wide .sn-mood__copy{
+      max-width:var(--sn-max); margin:0 auto; padding:36px 20px 44px;
+    }
+    .sn-sunshine{ padding:48px 0; }
+    .sn-sunshine__grid{
+      display:grid; grid-template-columns:minmax(0,1.05fr) minmax(240px,.85fr);
+      gap:28px 36px; align-items:center;
+    }
+    .sn-sunshine h2{
+      margin:0 0 8px; font-size:clamp(22px,2.6vw,30px); font-weight:800;
+      letter-spacing:-.035em; line-height:1.1;
+    }
+    .sn-sunshine p{ margin:0 0 12px; font-size:16px; line-height:1.5; color:var(--sn-muted); max-width:34em; }
+    .sn-sunshine p:last-child{ margin-bottom:0; }
+    .sn-sunshine__media{ margin:0; }
+    .sn-sunshine__media img{
+      display:block; width:100%; max-width:380px; height:auto;
+      aspect-ratio:2/3; object-fit:cover; border-radius:18px;
+      box-shadow:0 18px 40px rgba(15,27,45,.12); margin-inline:auto;
+    }
+    @media (max-width:860px){
+      .sn-mood--wide .sn-mood__media img{ height:auto; max-height:none; min-height:0; }
+      .sn-mood--wide .sn-mood__copy{ padding:28px 20px 36px; }
+      .sn-sunshine__grid{ grid-template-columns:1fr; }
+    }
+
     .sn-steps{ padding:48px 0 28px; }
     .sn-steps h2{
       margin:0 0 22px; font-size:clamp(22px,2.7vw,30px); font-weight:800;
@@ -380,15 +415,16 @@
     </div>
   </section>
 
-  <section class="sn-mood" aria-label="Find the break in the weather">
+  <section class="sn-mood sn-mood--wide" aria-label="Find the break in the weather">
     <div class="sn-mood__grid">
       <figure class="sn-mood__media">
         <img
-          src="/assets/sunny-near-me/break-in-the-clouds.webp"
-          alt="Traveller waiting out the rain on a stormy beach as a shaft of sunlight breaks through the clouds"
-          width="682"
+          src="/assets/sunny-near-me/vintage-caravan-scene-by-stormy-cliffs.webp"
+          alt="Traveller reading in a deckchair by a vintage caravan while a storm and lightning approach over chalk cliffs — sunny near me humour"
+          width="1536"
           height="1024"
           loading="lazy"
+          decoding="async"
         />
       </figure>
       <div class="sn-mood__copy">
@@ -476,6 +512,28 @@
         </div>
       </div>
       <p class="sn-badges__more"><a href="/weather-badges">Every weather badge explained →</a></p>
+    </div>
+  </section>
+
+
+  <section class="sn-sunshine" aria-labelledby="sn-sunshine-h">
+    <div class="sn-wrap sn-sunshine__grid">
+      <div>
+        <p class="sn-eyebrow">The sunny side of the radius</p>
+        <h2 id="sn-sunshine-h">Sometimes the better weather is the whole point</h2>
+        <p>Once the map shows a clearer, warmer or sunnier stop in range, the trip stops being a forecast debate — and becomes a place you actually want to stand in.</p>
+        <p>That is what &ldquo;sunny near me&rdquo; is for: not another icon for home, but a destination that earns the kilometres.</p>
+      </div>
+      <figure class="sn-sunshine__media">
+        <img
+          src="/assets/sunny-near-me/milos-and-the-endless-greek-towel.webp"
+          alt="Traveller on Milos white volcanic rock with an endless blue-and-white towel stretching toward a Greek flag"
+          width="1024"
+          height="1536"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 

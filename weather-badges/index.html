@@ -143,7 +143,27 @@
     }
     .bd-more a{ color:var(--accent); font-weight:700; text-decoration:none; }
     .bd-more a:hover{ text-decoration:underline; }
-  </style>
+  
+    .bd-editorial{
+      max-width:1120px; margin:0 auto 28px; padding:0 20px;
+    }
+    .bd-editorial__inner{
+      display:grid; grid-template-columns:minmax(200px,.75fr) minmax(0,1.15fr);
+      gap:24px 32px; align-items:center;
+      background:rgba(255,255,255,.72); border:1px solid rgba(21,32,51,.08);
+      border-radius:20px; padding:18px; box-shadow:0 12px 32px rgba(15,27,45,.05);
+    }
+    .bd-editorial__media{ margin:0; }
+    .bd-editorial__media img{
+      display:block; width:100%; max-width:320px; height:auto; aspect-ratio:2/3;
+      object-fit:cover; border-radius:14px; margin:0 auto;
+    }
+    .bd-editorial--rain{ margin-top:0; margin-bottom:28px; }
+    .bd-editorial__inner--flip{ grid-template-columns:minmax(0,1.15fr) minmax(200px,.75fr); }
+    @media (max-width:800px){
+      .bd-editorial__inner, .bd-editorial__inner--flip{ grid-template-columns:1fr; }
+    }
+</style>
 
   <script type="application/ld+json">
   {
@@ -223,6 +243,46 @@
           />
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="bd-editorial" aria-label="Weather has a sense of humour">
+    <div class="bd-editorial__inner">
+      <figure class="bd-editorial__media">
+        <img
+          src="/assets/weather-badges/laughing-in-the-white-sands-storm.webp"
+          alt="Traveller laughing while pouring white sand from a hiking boot under a stormy desert sky"
+          width="1024"
+          height="1536"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="bd-editorial__copy">
+        <p class="bd-pill" style="display:inline-flex;margin-bottom:12px;">Weather stories</p>
+        <h2 style="margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.1;">Badges exist because weather is rarely polite</h2>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(21,32,51,.68);max-width:34em;">Sun King, Rainy Days, Better than nothing — the labels are for decisions in your radius, including the days when the desert decides to empty your boots.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-editorial bd-editorial--rain" aria-label="Localized weather humour">
+    <div class="bd-editorial__inner bd-editorial__inner--flip">
+      <div class="bd-editorial__copy">
+        <p class="bd-pill" style="display:inline-flex;margin-bottom:12px;">Localized rain</p>
+        <h2 style="margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.1;">A cloud over you is not a cloud over the coast</h2>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:rgba(21,32,51,.68);max-width:34em;">Weather badges exist for that gap — Rainy Days at home, Warm &amp; Dry or Sun King a few hours away. Same map, different story.</p>
+      </div>
+      <figure class="bd-editorial__media">
+        <img
+          src="/assets/weather-badges/adriatic-reading-beneath-a-tiny-raincloud.webp"
+          alt="Traveller reading under a tiny raincloud on an otherwise sunny Adriatic shore"
+          width="1024"
+          height="1536"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 
