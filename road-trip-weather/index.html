@@ -3,17 +3,77 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Find Better Weather for Your Next Road Trip — SunNomad</title>
-  <meta name="description" content="Discover sunnier destinations within driving distance. Compare forecasts, find places worth the drive, and turn better weather into your next adventure with SunNomad." />
+  <title>Road Trip Weather App &amp; Planner — Find Where to Go | SunNomad</title>
+  <meta name="description" content="SunNomad is a road trip weather app and planner that helps you decide where to go — not just what the forecast is along a fixed route. Set a radius, read the weather map, and chase Worth the Drive destinations." />
   <meta name="theme-color" content="#f4efe6" />
   <link rel="canonical" href="https://sunnomad.app/road-trip-weather" />
-  <meta property="og:title" content="Find better weather for your next road trip" />
-  <meta property="og:description" content="Discover sunnier destinations within driving distance. Compare forecasts, find places worth the drive, and turn better weather into your next adventure." />
+  <meta property="og:title" content="Road Trip Weather App &amp; Planner — Find Where to Go | SunNomad" />
+  <meta property="og:description" content="Traditional route weather tells you conditions along a path you already chose. SunNomad’s road trip weather planner helps you pick the destination first." />
   <meta property="og:url" content="https://sunnomad.app/road-trip-weather" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://sunnomad.app/assets/road-trip-weather/01-weather-map.webp" />
+  <meta property="og:image" content="https://sunnomad.app/assets/road-trip-weather/road-trip-weather-amalfi.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Road Trip Weather App &amp; Planner — SunNomad" />
+  <meta name="twitter:description" content="Decide where to go with radius search, a weather map and Worth the Drive — not another forecast for a route you already locked in." />
+  <meta name="twitter:image" content="https://sunnomad.app/assets/road-trip-weather/road-trip-weather-amalfi.webp" />
   <link rel="icon" href="/assets/logo.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261210lp" />
+  <link rel="stylesheet" href="/styles.css?v=20261215lp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a road trip weather app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A road trip weather app helps you plan travel around conditions within driving distance. SunNomad is built for destination discovery: set a radius, pick a day up to +10, and see which places beat staying put — before you lock a route."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is SunNomad different from route-based weather apps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Route weather apps forecast conditions along a path you already chose. SunNomad helps you decide where to go first: compare destinations on a weather map, then drive. Traditional tools answer what the weather will be; SunNomad answers where the weather is worth the drive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the road trip weather planner work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the map, set how far you will drive, pick a day, and scan destinations in that radius. Badges like Worth the Drive, Sun King and Best Match flag stronger options. Open a place for forecast detail, overnight notes and fuel context."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Worth the Drive mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Worth the Drive marks a destination where the weather upgrade clearly pays for the kilometres. It is a decision badge for road trips — not a generic sun/cloud icon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SunNomad free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. SunNomad is free to download on the App Store for iPhone. Map, filters and place details work as a guest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I use SunNomad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "United States, Canada, Mexico, Europe, Turkey and North Africa."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root{
       --rt-cream:#f4efe6;
@@ -81,6 +141,12 @@
       font-weight:600;
       color:rgba(21,32,51,.55);
     }
+    .rt-inline{
+      color:var(--rt-orange);
+      font-weight:700;
+      text-decoration:none;
+    }
+    .rt-inline:hover{ text-decoration:underline; text-underline-offset:2px; }
 
     .rt-phone{
       --pw:320px;
@@ -92,7 +158,6 @@
         0 0 0 1px rgba(255,255,255,.07) inset,
         0 18px 48px rgba(15,27,45,.18);
       overflow:hidden;
-      /* Width capped by --pw and by height budget so aspect stays true */
       width:min(var(--pw), calc(var(--pmh) * 9 / 19.5), 100%);
       max-width:100%;
       aspect-ratio:9 / 19.5;
@@ -107,35 +172,12 @@
       border-radius:22px;
       display:block;
     }
-    /* Hero: strong, slightly under the map showcase */
-    .rt-phone--hero{ --pw:320px; --pmh:690px; }
-    /* Feeling Lucky: highlight, not giant */
     .rt-phone--lucky{ --pw:320px; --pmh:690px; }
-
-    .rt-editorial{
-      margin:0;
-      width:min(100%,380px);
-      justify-self:end;
-    }
-    .rt-feature__media:has(.rt-editorial){
-      display:flex;
-      justify-content:flex-end;
-    }
-    .rt-editorial img{
-      display:block;
-      width:100%;
-      max-width:380px;
-      height:auto;
-      aspect-ratio:2 / 3;
-      border-radius:18px;
-      box-shadow:0 18px 40px rgba(15,27,45,.12);
-    }
-    /* Supporting features — compact */
     .rt-phone--support{ --pw:260px; --pmh:540px; }
     .rt-phone--persona{ --pw:220px; --pmh:460px; }
     .rt-phone--accent{ --pw:150px; --pmh:320px; }
+    .rt-phone--show{ --pw:300px; --pmh:620px; }
 
-    /* —— 1 Hero —— */
     .rt-hero{
       padding:12px 0 40px;
       position:relative;
@@ -148,16 +190,15 @@
     }
     .rt-hero h1{
       margin:0 0 14px;
-      font-size:clamp(36px,4.5vw,56px);
+      font-size:clamp(34px,4.4vw,54px);
       font-weight:800;
       letter-spacing:-.045em;
       line-height:1.02;
       color:var(--rt-ink);
     }
-    .rt-hero h1 span{ display:block; }
     .rt-hero__sub{
       margin:0 0 22px;
-      max-width:30em;
+      max-width:34em;
       font-size:clamp(15px,1.6vw,18px);
       line-height:1.5;
       color:var(--rt-muted);
@@ -176,16 +217,16 @@
       pointer-events:none;
       z-index:0;
     }
-    .rt-hero__visual .rt-phone{ position:relative; z-index:1; }
+    .rt-hero__visual .rt-phone,
+    .rt-hero__visual .lp-phone{ position:relative; z-index:1; }
 
-    /* —— 2 Central idea —— */
     .rt-idea{
       padding:36px 0;
       border-top:1px solid rgba(21,32,51,.08);
       border-bottom:1px solid rgba(21,32,51,.08);
       background:var(--rt-sand);
     }
-    .rt-idea__inner{ max-width:720px; }
+    .rt-idea__inner{ max-width:760px; }
     .rt-idea h2{
       margin:0 0 12px;
       font-size:clamp(24px,3vw,34px);
@@ -200,13 +241,180 @@
       font-size:clamp(16px,1.7vw,19px);
       line-height:1.5;
       color:var(--rt-muted);
-      max-width:28em;
+      max-width:36em;
     }
 
-    /* —— Shared feature rows —— */
-    .rt-feature{
-      padding:48px 0;
+    .rt-compare{ padding:48px 0 28px; }
+    .rt-compare h2{
+      margin:0 0 8px;
+      font-size:clamp(22px,2.7vw,30px);
+      font-weight:800;
+      letter-spacing:-.035em;
+      line-height:1.1;
     }
+    .rt-compare__lede{
+      margin:0 0 22px;
+      font-size:16px;
+      line-height:1.5;
+      color:var(--rt-muted);
+      max-width:40em;
+    }
+    .rt-compare__grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+    .rt-compare__card{
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(21,32,51,.08);
+      border-radius:18px;
+      padding:22px 20px;
+      box-shadow:0 12px 32px rgba(15,27,45,.05);
+    }
+    .rt-compare__card--focus{
+      border-color:rgba(196,90,18,.28);
+      background:linear-gradient(165deg, rgba(255,255,255,.92), rgba(255,248,238,.95));
+      box-shadow:0 14px 36px rgba(196,90,18,.1);
+    }
+    .rt-compare__label{
+      margin:0 0 8px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:rgba(21,32,51,.45);
+    }
+    .rt-compare__card--focus .rt-compare__label{ color:var(--rt-orange); }
+    .rt-compare__card h3{
+      margin:0 0 10px;
+      font-size:18px;
+      font-weight:800;
+      letter-spacing:-.02em;
+      line-height:1.2;
+    }
+    .rt-compare__card p{
+      margin:0;
+      font-size:15px;
+      line-height:1.5;
+      color:var(--rt-muted);
+    }
+    .rt-compare__card ul{
+      margin:12px 0 0;
+      padding:0;
+      list-style:none;
+    }
+    .rt-compare__card li{
+      position:relative;
+      padding:0 0 8px 16px;
+      font-size:14px;
+      line-height:1.45;
+      color:var(--rt-muted);
+    }
+    .rt-compare__card li::before{
+      content:"";
+      position:absolute;
+      left:0; top:.55em;
+      width:6px; height:6px;
+      border-radius:50%;
+      background:rgba(21,32,51,.25);
+    }
+    .rt-compare__card--focus li::before{ background:var(--rt-orange); }
+
+    .rt-steps{ padding:28px 0 40px; }
+    .rt-steps h2{
+      margin:0 0 22px;
+      font-size:clamp(22px,2.7vw,30px);
+      font-weight:800;
+      letter-spacing:-.035em;
+      line-height:1.1;
+    }
+    .rt-steps__grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+    }
+    .rt-step{
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(21,32,51,.08);
+      border-radius:18px;
+      padding:20px 18px;
+      box-shadow:0 12px 32px rgba(15,27,45,.05);
+    }
+    .rt-step__n{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:28px; height:28px;
+      border-radius:50%;
+      margin-bottom:12px;
+      background:rgba(196,90,18,.12);
+      color:var(--rt-orange);
+      font-size:13px;
+      font-weight:800;
+    }
+    .rt-step h3{
+      margin:0 0 8px;
+      font-size:17px;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+    .rt-step p{
+      margin:0;
+      font-size:14px;
+      line-height:1.5;
+      color:var(--rt-muted);
+    }
+
+    .rt-mood{
+      padding:0;
+      background:#1a2230;
+      color:#f7efe4;
+    }
+    .rt-mood--wide .rt-mood__grid{
+      max-width:none;
+      margin:0;
+      display:block;
+      padding:0;
+      min-height:0;
+    }
+    .rt-mood--wide .rt-mood__media{
+      margin:0;
+      display:block;
+    }
+    .rt-mood--wide .rt-mood__media img{
+      width:100%;
+      max-width:none;
+      height:clamp(260px,42vw,520px);
+      min-height:0;
+      object-fit:cover;
+      object-position:center 42%;
+      display:block;
+    }
+    .rt-mood--wide .rt-mood__copy{
+      max-width:var(--rt-max);
+      margin:0 auto;
+      padding:36px 20px 44px;
+    }
+    .rt-mood .rt-eyebrow{ color:var(--rt-amber); }
+    .rt-mood h2{
+      margin:0 0 12px;
+      font-size:clamp(24px,3vw,34px);
+      font-weight:800;
+      letter-spacing:-.04em;
+      line-height:1.08;
+      color:#fff;
+    }
+    .rt-mood p{
+      margin:0 0 12px;
+      font-size:clamp(15px,1.6vw,18px);
+      line-height:1.5;
+      color:rgba(247,239,228,.78);
+      max-width:40em;
+    }
+    .rt-mood p:last-child{ margin-bottom:0; }
+    .rt-mood a.rt-inline{ color:#f0b37a; }
+
+    .rt-feature{ padding:48px 0; }
     .rt-feature--compact{ padding:40px 0; }
     .rt-feature--showcase{ padding:52px 0; }
     .rt-feature__grid{
@@ -243,11 +451,11 @@
       max-width:28em;
     }
     .rt-feature__note{
-      margin:0;
+      margin:12px 0 0;
       font-size:15px;
       line-height:1.5;
       color:var(--rt-muted);
-      max-width:30em;
+      max-width:34em;
     }
     .rt-feature ul{
       margin:0;
@@ -270,7 +478,104 @@
       background:var(--rt-orange);
     }
 
-    /* —— Feeling Lucky —— */
+    .rt-badges{
+      padding:36px 0 44px;
+      background:var(--rt-sand);
+      border-top:1px solid rgba(21,32,51,.06);
+      border-bottom:1px solid rgba(21,32,51,.06);
+    }
+    .rt-badges h2{
+      margin:0 0 8px;
+      font-size:clamp(22px,2.6vw,28px);
+      font-weight:800;
+      letter-spacing:-.035em;
+    }
+    .rt-badges__lede{
+      margin:0 0 20px;
+      font-size:16px;
+      line-height:1.45;
+      color:var(--rt-muted);
+      max-width:40em;
+    }
+    .rt-badges__row{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;
+    }
+    .rt-badge{
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(21,32,51,.08);
+      border-radius:16px;
+      padding:16px 14px;
+      text-align:center;
+      box-shadow:0 10px 28px rgba(15,27,45,.05);
+    }
+    .rt-badge--hero{
+      border-color:rgba(196,90,18,.3);
+      box-shadow:0 12px 30px rgba(196,90,18,.12);
+    }
+    .rt-badge img{
+      width:52px; height:52px;
+      border-radius:50%;
+      display:block;
+      margin:0 auto 10px;
+      box-shadow:0 0 0 1px rgba(15,27,45,.06) inset;
+    }
+    .rt-badge__emoji{
+      width:52px; height:52px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 10px;
+      font-size:26px;
+      background:#FFD700;
+      box-shadow:0 0 0 1px rgba(15,27,45,.06) inset;
+    }
+    .rt-badge strong{ display:block; font-size:14px; font-weight:800; margin-bottom:4px; }
+    .rt-badge span{ display:block; font-size:13px; line-height:1.4; color:var(--rt-muted); }
+    .rt-badges__more{ margin:16px 0 0; font-size:14px; color:var(--rt-muted); }
+
+    .rt-photos{ padding:44px 0; }
+    .rt-photos h2{
+      margin:0 0 8px;
+      font-size:clamp(22px,2.6vw,28px);
+      font-weight:800;
+      letter-spacing:-.035em;
+    }
+    .rt-photos__lede{
+      margin:0 0 20px;
+      font-size:16px;
+      line-height:1.45;
+      color:var(--rt-muted);
+      max-width:38em;
+    }
+    .rt-photos__grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+    .rt-photos figure{
+      margin:0;
+      border-radius:18px;
+      overflow:hidden;
+      background:#111;
+      box-shadow:0 14px 34px rgba(15,27,45,.1);
+    }
+    .rt-photos img{
+      display:block;
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+    .rt-photos figcaption{
+      padding:12px 14px 14px;
+      font-size:13px;
+      line-height:1.4;
+      color:rgba(247,239,228,.82);
+      background:#1a2230;
+    }
+
     .rt-lucky{
       padding:52px 0;
       background:
@@ -317,8 +622,8 @@
         0 0 0 1px rgba(255,255,255,.1) inset,
         0 28px 70px rgba(0,0,0,.4);
     }
+    .rt-lucky a.rt-inline{ color:#f0b37a; }
 
-    /* —— Personality —— */
     .rt-persona{
       padding:44px 0;
       background:var(--rt-sand);
@@ -341,7 +646,7 @@
       font-size:16px;
       line-height:1.55;
       color:var(--rt-muted);
-      max-width:28em;
+      max-width:32em;
     }
     .rt-persona__visual{
       display:flex;
@@ -350,7 +655,6 @@
       gap:12px;
     }
 
-    /* —— Final CTA —— */
     .rt-final{
       padding:56px 0;
       text-align:center;
@@ -367,17 +671,15 @@
     }
     .rt-final__sub{
       margin:0 auto 22px;
-      max-width:24em;
+      max-width:28em;
       font-size:17px;
       line-height:1.45;
       color:var(--rt-muted);
     }
     .rt-final .rt-cta{ margin:0 auto; }
-    .rt-final .rt-micro{ margin-top:10px; }
 
-    /* —— FAQ —— */
     .rt-faq{
-      padding:0 0 64px;
+      padding:0 0 40px;
       max-width:680px;
       margin:0 auto;
     }
@@ -405,6 +707,21 @@
       line-height:1.55;
       color:var(--rt-muted);
     }
+    .rt-faq a{ color:var(--rt-orange); font-weight:700; text-decoration:none; }
+    .rt-faq a:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+    .rt-more{
+      text-align:center;
+      padding:0 20px 56px;
+      font-size:14px;
+      color:var(--rt-muted);
+    }
+    .rt-more a{
+      color:var(--rt-orange);
+      font-weight:700;
+      text-decoration:none;
+    }
+    .rt-more a:hover{ text-decoration:underline; text-underline-offset:2px; }
 
     @media (max-width:900px){
       .rt-hero__stage,
@@ -423,21 +740,20 @@
       }
       .rt-feature--flip .rt-feature__copy,
       .rt-feature--flip .rt-feature__media{ order:unset; }
-      /* Copy first on mobile — then screenshot */
       .rt-feature__media,
       .rt-lucky__media,
       .rt-persona__visual{ order:unset; }
-      .rt-phone--hero{ --pw:280px; --pmh:600px; }
       .rt-phone--lucky{ --pw:300px; --pmh:620px; }
       .rt-phone--support{ --pw:240px; --pmh:500px; }
       .rt-phone--persona{ --pw:210px; --pmh:440px; }
       .rt-phone--accent{ --pw:150px; --pmh:320px; }
-      .rt-feature__media:has(.rt-editorial){ justify-content:center; }
-      .rt-editorial{
-        width:min(100%,380px);
-        margin-inline:auto;
-        justify-self:center;
-      }
+      .rt-phone--show{ --pw:280px; --pmh:580px; }
+      .rt-compare__grid,
+      .rt-steps__grid{ grid-template-columns:1fr; }
+      .rt-badges__row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .rt-photos__grid{ grid-template-columns:1fr; }
+      .rt-photos img{ height:220px; }
+      .rt-mood--wide .rt-mood__media img{ height:240px; }
       .rt-feature,
       .rt-feature--showcase,
       .rt-feature--compact{ padding:36px 0; }
@@ -447,8 +763,7 @@
     }
 
     @media (max-width:420px){
-      .rt-hero h1{ font-size:34px; }
-      .rt-phone--hero{ --pw:250px; --pmh:540px; }
+      .rt-hero h1{ font-size:32px; }
       .rt-phone--lucky{ --pw:270px; --pmh:560px; }
       .rt-phone--support{ --pw:220px; --pmh:460px; }
     }
@@ -464,14 +779,13 @@
 </header>
 
 <main>
-  <!-- 1 Hero -->
   <section class="rt-hero lp-hero">
     <div class="rt-wrap lp-wrap lp-hero__stage rt-hero__stage">
       <div>
-        <p class="rt-eyebrow">The road looks better from here</p>
+        <p class="rt-eyebrow">Road trip weather app &amp; planner</p>
         <h1>Find better weather for your next road trip</h1>
-        <p class="rt-hero__sub">Discover sunnier destinations within driving distance. Compare forecasts, find places worth the drive, and turn better weather into your next adventure</p>
-        <a class="rt-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&ct=website_road_trip_weather&mt=8">
+        <p class="rt-hero__sub">SunNomad is the road trip weather planner that helps you decide <em>where</em> to go — set a driving radius, read the weather map, and chase destinations worth the drive. Not another forecast for a route you already locked in.</p>
+        <a class="rt-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_road_trip_weather&amp;mt=8">
           <span class="rt-cta__icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           </span>
@@ -487,7 +801,7 @@
         <div class="lp-phone lp-phone--hero">
           <img
             src="/assets/road-trip-weather/01-weather-map.webp"
-            alt="SunNomad weather map with destinations within driving distance"
+            alt="SunNomad road trip weather map with destinations inside a driving radius"
             width="853"
             height="1844"
             fetchpriority="high"
@@ -497,67 +811,261 @@
     </div>
   </section>
 
-  <!-- 2 Central idea -->
   <section class="rt-idea">
     <div class="rt-wrap rt-idea__inner">
       <h2>
         <span>Don't just check the weather</span>
         <span>Go where the miles are worth it</span>
       </h2>
-      <p>Most weather apps tell you what to expect where you are. SunNomad helps you discover where you could be instead — including a focused answer to <a href="/sunny-near-me" style="color:var(--rt-orange);font-weight:700;text-decoration:none;">where is it sunny near me?</a></p>
+      <p>Most weather apps tell you what to expect where you are — or along a route you already picked. SunNomad helps you discover where you could be instead, including a focused answer to <a class="rt-inline" href="/sunny-near-me">where is it sunny near me?</a></p>
     </div>
   </section>
 
-  <!-- 3 Weather discovery (primary showcase) -->
-  <section class="rt-feature rt-feature--showcase">
+  <section class="rt-compare" aria-labelledby="rt-compare-h">
+    <div class="rt-wrap">
+      <h2 id="rt-compare-h">Route weather vs destination discovery</h2>
+      <p class="rt-compare__lede">Same forecasts. Different job. Conventional road-trip weather tools assume the destination is fixed. SunNomad starts earlier — with the decision of where to point the van.</p>
+      <div class="rt-compare__grid">
+        <article class="rt-compare__card">
+          <p class="rt-compare__label">Traditional apps</p>
+          <h3>Weather along your route</h3>
+          <p>You already chose A → B. The app tells you rain, wind and temperatures on the way.</p>
+          <ul>
+            <li>Best when the trip is locked</li>
+            <li>Answers: what will it be like?</li>
+            <li>Doesn’t help you pick a better stop</li>
+          </ul>
+        </article>
+        <article class="rt-compare__card rt-compare__card--focus">
+          <p class="rt-compare__label">SunNomad</p>
+          <h3>Where should you go?</h3>
+          <p>Set a radius, scan the weather map, and find destinations that beat staying put — then open the place and go.</p>
+          <ul>
+            <li>Built for destination discovery</li>
+            <li>Answers: where is the weather worth the drive?</li>
+            <li>Badges flag the strongest options nearby</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-steps" aria-labelledby="rt-steps-h">
+    <div class="rt-wrap">
+      <h2 id="rt-steps-h">How the road trip weather planner works</h2>
+      <div class="rt-steps__grid">
+        <article class="rt-step">
+          <div class="rt-step__n">1</div>
+          <h3>Set your radius</h3>
+          <p>Choose how far you’re willing to drive. The map fills with places inside that circle — not the whole continent.</p>
+        </article>
+        <article class="rt-step">
+          <div class="rt-step__n">2</div>
+          <h3>Read the weather map</h3>
+          <p>Pick a day up to +10. Compare sunshine, temperature and rain across destinations without opening ten forecasts.</p>
+        </article>
+        <article class="rt-step">
+          <div class="rt-step__n">3</div>
+          <h3>Follow Worth the Drive</h3>
+          <p>Badges flag weather gain that pays for the kilometres — then open the place for forecast detail and overnight notes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-mood rt-mood--wide" aria-labelledby="rt-mood-h">
+    <div class="rt-mood__grid">
+      <figure class="rt-mood__media">
+        <img
+          src="/assets/road-trip-weather/road-trip-weather-amalfi.webp"
+          width="1672"
+          height="941"
+          alt="Driver’s view of a coastal road trip at golden hour with a SunNomad van parked above a Mediterranean bay"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="rt-mood__copy">
+        <p class="rt-eyebrow">Coastal roads &amp; clear skies</p>
+        <h2 id="rt-mood-h">The right stop isn’t always the one on your pin</h2>
+        <p>A road trip weather planner should show which coastal pull-off, desert overlook or lake town actually improves the day — before you burn fuel on a polyline you already committed to.</p>
+        <p>SunNomad maps sunshine, temperature and rain chance against distance. Escaping grey weather is a destination decision. Prefer the short nearby answer? <a class="rt-inline" href="/sunny-near-me">Where is it sunny near me?</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-feature rt-feature--showcase" id="find-better-weather">
     <div class="rt-wrap rt-feature__grid">
       <div class="rt-feature__copy">
-        <h2>See what's worth the drive</h2>
-        <p class="rt-feature__lede">Sunshine, temperature, rain and driving distance — all on one map</p>
+        <h2>Radius search on one weather map</h2>
+        <p class="rt-feature__lede">Sunshine, temperature, rain and driving distance — side by side</p>
         <ul>
-          <li>Find warmer, cooler or sunnier destinations</li>
-          <li>Choose how far you're willing to drive</li>
-          <li>Compare the weather without checking one town after another</li>
+          <li>Find warmer, cooler or sunnier destinations within range</li>
+          <li>Choose how far you’re willing to drive today or this weekend</li>
+          <li>Compare without checking one town after another</li>
         </ul>
+        <p class="rt-feature__note">Badges like Worth the Drive, Sun King and Best Match flag the stronger options — <a class="rt-inline" href="/weather-badges">weather badges explained</a>.</p>
       </div>
       <div class="rt-feature__media">
-        <figure class="rt-editorial">
+        <div class="rt-phone rt-phone--show">
+          <img
+            src="/assets/home-flow/02-best-match-tip.webp"
+            alt="SunNomad map highlighting Best Match within driving distance"
+            width="592"
+            height="1280"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-badges" aria-labelledby="rt-badges-h">
+    <div class="rt-wrap">
+      <h2 id="rt-badges-h">Worth the Drive and other decision badges</h2>
+      <p class="rt-badges__lede">Not generic sun/cloud icons — labels that answer whether a place is worth leaving for.</p>
+      <div class="rt-badges__row">
+        <div class="rt-badge rt-badge--hero">
+          <div class="rt-badge__emoji" aria-hidden="true">🚗</div>
+          <strong>Worth the Drive</strong>
+          <span>Weather gain that pays for the km</span>
+        </div>
+        <div class="rt-badge">
+          <img src="/assets/badges/sunking.png" alt="" width="52" height="52" loading="lazy" />
+          <strong>Sun King</strong>
+          <span>Best sun in your radius</span>
+        </div>
+        <div class="rt-badge">
+          <img src="/assets/badges/bestmatch.png" alt="" width="52" height="52" loading="lazy" />
+          <strong>Best Match</strong>
+          <span>Strongest fit for your filters</span>
+        </div>
+        <div class="rt-badge">
+          <img src="/assets/badges/warmanddry.png" alt="" width="52" height="52" loading="lazy" />
+          <strong>Warm &amp; Dry</strong>
+          <span>Warmer with better conditions</span>
+        </div>
+      </div>
+      <p class="rt-badges__more"><a class="rt-inline" href="/weather-badges">Every weather badge explained →</a></p>
+    </div>
+  </section>
+
+  <section class="rt-feature rt-feature--compact rt-feature--flip" style="background:rgba(235,227,212,.4);">
+    <div class="rt-wrap rt-feature__grid">
+      <div class="rt-feature__copy">
+        <h2>Know before you go</h2>
+        <p class="rt-feature__lede">A better forecast is just the beginning</p>
+        <ul>
+          <li>Open a place for weather vs home, sunshine hours and distance</li>
+          <li>Read Worth the Drive and Sunny Streak before you pack</li>
+          <li>Filter by coast, mountains or lakes when the landscape matters</li>
+        </ul>
+        <p class="rt-feature__note"><a class="rt-inline" href="/destination-badges">Destination badges</a> add parks, towns and watch-outs when you are still deciding where to stop.</p>
+      </div>
+      <div class="rt-feature__media">
+        <div class="rt-phone rt-phone--support">
+          <img
+            src="/assets/road-trip-weather/02-worth-the-drive.webp"
+            alt="SunNomad destination detail with Worth the Drive weather badge"
+            width="853"
+            height="1844"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-feature rt-feature--compact" id="stop-stay">
+    <div class="rt-wrap rt-feature__grid">
+      <div class="rt-feature__copy">
+        <h2>Stop &amp; Stay — overnight notes</h2>
+        <p class="rt-feature__lede">Because a good weather window still needs somewhere to sleep</p>
+        <ul>
+          <li>Best overnight option and an alternative on selected destinations</li>
+          <li>Camping and overnight parking context where it helps</li>
+          <li>Local wild-camping or parking rules when they change the plan</li>
+        </ul>
+        <p class="rt-feature__note">Weather and stay notes stay together — so the next stop doesn’t require five apps. More on the <a class="rt-inline" href="/#features">homepage feature overview</a>.</p>
+      </div>
+      <div class="rt-feature__media">
+        <div class="rt-phone rt-phone--support">
+          <img
+            src="/assets/road-trip-weather/03-stop-and-stay.webp"
+            alt="SunNomad Stop and Stay overnight information"
+            width="853"
+            height="1844"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-photos" aria-labelledby="rt-photos-h">
+    <div class="rt-wrap">
+      <h2 id="rt-photos-h">Coast, desert, open sky</h2>
+      <p class="rt-photos__lede">Road-trip weather is about finding the break — coastal pull-offs, desert highways and clear evenings worth the drive.</p>
+      <div class="rt-photos__grid">
+        <figure>
+          <img
+            src="/assets/road-trip-weather/find-better-weather-sunset.webp"
+            width="1402"
+            height="1122"
+            alt="SunNomad camper van parked on a coastal dirt road at sunset overlooking the ocean"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Clear evening miles — the break you drove for</figcaption>
+        </figure>
+        <figure>
           <img
             src="/assets/road-trip-weather/worth-the-drive.webp"
             width="760"
             height="1142"
-            alt="Goldie looking through a rain-speckled campervan windshield at a winding coastal road leading to a sunny beach."
+            alt="Goldie looking through a rain-speckled windshield toward a sunlit coastal bay"
             loading="lazy"
             decoding="async"
           />
+          <figcaption>Rain here. Better weather down the road</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/assets/monument_valley_goldie.webp"
+            width="1170"
+            height="2532"
+            alt="Goldie on a US desert highway overlook under open sky"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>US desert highway — open sky, open options</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 4 Feeling Lucky (visual highlight) -->
   <section class="rt-lucky">
     <div class="rt-wrap rt-lucky__grid">
       <div>
         <p class="rt-eyebrow">The unexpected detour</p>
         <h2>Feeling Lucky?</h2>
         <p class="rt-lucky__sub">No destination? No problem</p>
-        <p class="rt-lucky__body">Pick your mood, choose your distance, and let SunNomad surprise you</p>
-        <a class="rt-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&ct=website_road_trip_weather&mt=8">
+        <p class="rt-lucky__body">Pick your mood, choose your distance, and let SunNomad surprise you with a stop in range — when the plan is “better weather somewhere.”</p>
+        <a class="rt-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_road_trip_weather&amp;mt=8">
           <span>
             <span class="rt-cta__label">Download on the App Store</span>
             <span class="rt-cta__sub">Try Feeling Lucky on iPhone</span>
           </span>
         </a>
-        <p class="rt-micro">Available for iPhone</p>
+        <p class="rt-micro"><a class="rt-inline" href="/features#feeling-lucky">How Feeling Lucky works →</a></p>
       </div>
       <div class="rt-lucky__media">
         <div class="rt-phone rt-phone--lucky">
           <img
-            src="/assets/road-trip-weather/06-feeling-lucky-auto-sales.webp"
-            alt="Feeling Lucky screen with Djordje and Goldie at Djordje's Auto Sales"
-            width="946"
-            height="2048"
+            src="/assets/features/feeling-lucky-map.webp"
+            alt="Feeling Lucky map suggesting a destination within driving distance"
+            width="720"
+            height="1280"
             loading="lazy"
           />
         </div>
@@ -565,52 +1073,15 @@
     </div>
   </section>
 
-  <!-- 5 Destination / Worth the Drive (supporting) -->
-  <section class="rt-feature rt-feature--compact rt-feature--flip" style="background:rgba(235,227,212,.4);">
-    <div class="rt-wrap rt-feature__grid">
-      <div class="rt-feature__copy">
-        <h2>Know before you go</h2>
-        <p class="rt-feature__lede">A better forecast is just the beginning</p>
-        <p class="rt-feature__note">
-          Open a destination to see weather, sunshine, distance and badges like Worth the Drive and Sunny Streak
-        </p>
-      </div>
-      <div class="rt-feature__media">
-        <div class="rt-phone rt-phone--support">
-          <img src="/assets/road-trip-weather/02-worth-the-drive.webp" alt="SunNomad destination with Worth the Drive and weather badges" width="853" height="1844" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 Stop & Stay (supporting) -->
-  <section class="rt-feature rt-feature--compact">
-    <div class="rt-wrap rt-feature__grid">
-      <div class="rt-feature__copy">
-        <h2>Find your place to stay</h2>
-        <p class="rt-feature__lede">Because a good destination deserves a good place to stop</p>
-        <p class="rt-feature__note">
-          Selected destinations include practical overnight notes — camping options, alternatives and local rules
-        </p>
-      </div>
-      <div class="rt-feature__media">
-        <div class="rt-phone rt-phone--support">
-          <img src="/assets/road-trip-weather/03-stop-and-stay.webp" alt="SunNomad Stop and Stay overnight information" width="853" height="1844" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 Personality -->
   <section class="rt-persona">
     <div class="rt-wrap rt-persona__grid">
       <div>
         <h2>Made for the unexpected</h2>
-        <p>For spontaneous weekends, scenic detours, chasing sunshine and finding somewhere you hadn't thought of going</p>
+        <p>For spontaneous weekends, scenic coastal roads, desert detours and chasing sunshine — with road trip weather that starts at the destination, not the polyline.</p>
       </div>
       <div class="rt-persona__visual">
         <div class="rt-phone rt-phone--persona">
-          <img src="/assets/road-trip-weather/04-road-trip.webp" alt="SunNomad road trip destination view" width="853" height="1844" loading="lazy" />
+          <img src="/assets/pacific_coast_highway.webp" alt="Pacific Coast Highway road trip destination in SunNomad" width="940" height="2035" loading="lazy" />
         </div>
         <div class="rt-phone rt-phone--accent">
           <img src="/assets/road-trip-weather/05-goldie.webp" alt="Goldie, SunNomad travel companion" width="853" height="1844" loading="lazy" />
@@ -619,12 +1090,11 @@
     </div>
   </section>
 
-  <!-- 8 Final CTA -->
   <section class="rt-final">
     <div class="rt-wrap">
       <h2>Your next escape starts here</h2>
-      <p class="rt-final__sub">Find better weather. Discover somewhere new. Hit the road</p>
-      <a class="rt-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&ct=website_road_trip_weather&mt=8">
+      <p class="rt-final__sub">Download the road trip weather app. Discover somewhere new. Hit the road.</p>
+      <a class="rt-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_road_trip_weather&amp;mt=8">
         <span class="rt-cta__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         </span>
@@ -636,26 +1106,50 @@
     </div>
   </section>
 
-  <!-- 9 FAQ -->
   <section class="rt-wrap rt-faq" aria-labelledby="rt-faq-h">
     <h2 id="rt-faq-h">FAQ</h2>
     <details>
+      <summary>What is a road trip weather app?</summary>
+      <p>A road trip weather app helps you plan travel around conditions within driving distance. SunNomad is built for destination discovery: set a radius, pick a day up to +10, and see which places beat staying put — before you lock a route.</p>
+    </details>
+    <details>
+      <summary>How is SunNomad different from route-based weather apps?</summary>
+      <p>Route weather apps forecast conditions along a path you already chose. SunNomad helps you decide where to go first: compare destinations on a weather map, then drive. Traditional tools answer what the weather will be; SunNomad answers where the weather is worth the drive.</p>
+    </details>
+    <details>
+      <summary>How does the road trip weather planner work?</summary>
+      <p>Open the map, set how far you’ll drive, pick a day, and scan destinations in that radius. Badges like Worth the Drive, Sun King and Best Match flag stronger options. Open a place for forecast detail, overnight notes and fuel context.</p>
+    </details>
+    <details>
+      <summary>What does Worth the Drive mean?</summary>
+      <p>Worth the Drive marks a destination where the weather upgrade clearly pays for the kilometres. See the full <a href="/weather-badges">weather badge legend</a>.</p>
+    </details>
+    <details>
       <summary>Is SunNomad free?</summary>
-      <p>Yes. SunNomad is free to download on the App Store for iPhone</p>
+      <p>Yes. Free to download on the App Store for iPhone. Map, filters and place details work as a guest.</p>
     </details>
     <details>
       <summary>Do I need an account?</summary>
-      <p>No. Map, filters and place details work as a guest. An account is only needed for favourites and sync</p>
+      <p>No. Map, filters and place details work as a guest. An account is only needed for favourites and sync.</p>
     </details>
     <details>
       <summary>Where can I use SunNomad?</summary>
-      <p>United States, Canada, Mexico, Europe, Turkey and North Africa</p>
+      <p>United States, Canada, Mexico, Europe, Turkey and North Africa.</p>
     </details>
     <details>
       <summary>Is SunNomad available on Android?</summary>
-      <p>SunNomad is currently available for iPhone. Android is not available yet</p>
+      <p>SunNomad is currently available for iPhone. Android is not available yet.</p>
     </details>
   </section>
+
+  <p class="rt-more">
+    Also useful:
+    <a href="/sunny-near-me">Sunny near me</a> ·
+    <a href="/weather-badges">Weather badges</a> ·
+    <a href="/destination-badges">Destination badges</a> ·
+    <a href="/features">Features</a> ·
+    <a href="/features#feeling-lucky">Feeling Lucky</a>
+  </p>
 </main>
 
 <footer class="footer" role="contentinfo">
@@ -680,6 +1174,7 @@
       <nav class="footer__col" aria-labelledby="footer-heading-discover">
         <h2 class="footer__col-title" id="footer-heading-discover">Discover</h2>
         <ul class="footer__links">
+          <li><a href="/road-trip-weather">Road Trip Weather</a></li>
           <li><a href="/sunny-near-me">Sunny Near Me</a></li>
           <li><a href="/the-art-of-feedback">The Art of Feedback</a></li>
           <li><a href="/someday/">It's Someday</a></li>
