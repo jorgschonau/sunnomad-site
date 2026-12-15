@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campervan, Vanlife &amp; RV Weather App — Find Better Weather | SunNomad</title>
+  <meta name="description" content="SunNomad is a campervan, vanlife, motorhome, RV and camping weather app. Find better weather within driving distance, escape rain, cold or heat, compare destinations, and check Stop &amp; Stay overnight notes before you roll." />
+  <meta name="theme-color" content="#f4efe6" />
+  <link rel="canonical" href="https://sunnomad.app/find-better-weather/" />
+  <meta property="og:title" content="Campervan, vanlife &amp; RV weather app — find better weather" />
+  <meta property="og:description" content="Find better weather within driving distance. Escape rain, cold or heat. Compare destinations and check campsites before your next stop — free on iPhone." />
+  <meta property="og:url" content="https://sunnomad.app/find-better-weather/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sunnomad.app/assets/find-better-weather/find-better-weather-sunset.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Campervan, vanlife &amp; RV weather app — SunNomad" />
+  <meta name="twitter:description" content="Find better weather within driving distance. Escape rain, cold or heat. Compare destinations and check overnight notes before you commit." />
+  <meta name="twitter:image" content="https://sunnomad.app/assets/find-better-weather/find-better-weather-sunset.webp" />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261210lp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is SunNomad a campervan or vanlife weather app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. SunNomad is built for flexible travellers in a campervan, motorhome or RV — and for camping trips where the next stop still depends on the weather. Set a radius, pick a day, compare destinations, then open Stop & Stay for overnight notes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find better weather near me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open SunNomad, set a driving radius and pick a day up to +10. The map compares destinations in range so you can see where it is warmer, sunnier or drier than home — not only the forecast for your current location."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I escape rain, cold or heat with SunNomad?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Compare destinations against home weather on one map. Chase sun after prolonged rain, find cooler air in a heatwave, or move toward milder nights — without checking town after town."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does SunNomad show campsites and overnight parking?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Selected destinations include Stop & Stay notes: a best overnight option, an alternative, and local wild-camping or parking rules where relevant — so weather and where to sleep stay in one place."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where should I go for sunshine this weekend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pick Saturday or Sunday on the day picker (up to +10). Compare places in your radius and look for badges like Sun King or Worth the Drive when the weather gain pays for the kilometres."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is SunNomad just another weather forecast app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Most apps answer what the weather is where you already are. SunNomad answers where the weather is better within driving distance, and whether that improvement is worth the drive."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      --fb-cream:#f4efe6;
+      --fb-sand:#ebe3d4;
+      --fb-ink:#152033;
+      --fb-muted:rgba(21,32,51,.68);
+      --fb-orange:#c45a12;
+      --fb-amber:#d4893a;
+      --fb-max:1120px;
+      --fb-store:https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&ct=website_find_better_weather&mt=8;
+    }
+    body.fb{
+      background:var(--fb-cream);
+      color:var(--fb-ink);
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+    .fb-header.header{ max-width:var(--fb-max); padding:14px 20px 6px; }
+    .fb-wrap{ max-width:var(--fb-max); margin:0 auto; padding:0 20px; }
+    .fb-eyebrow{
+      margin:0 0 14px; font-size:11px; font-weight:800;
+      letter-spacing:.14em; text-transform:uppercase; color:var(--fb-orange);
+    }
+    .fb-cta{
+      display:inline-flex; align-items:center; gap:12px;
+      padding:16px 22px; border-radius:14px;
+      background:linear-gradient(135deg,#1a9e5c,#1a7f4b);
+      color:#fff !important; text-decoration:none !important; font-weight:800;
+      box-shadow:0 8px 28px rgba(26,127,75,.35); border:1px solid #1a7f4b;
+      transition:transform .15s ease, box-shadow .15s ease; max-width:100%;
+    }
+    .fb-cta:hover{ transform:translateY(-2px); box-shadow:0 12px 34px rgba(26,127,75,.45); }
+    .fb-cta__icon{ flex-shrink:0; line-height:0; }
+    .fb-cta__label{ font-size:16px; letter-spacing:-.01em; display:block; }
+    .fb-cta__sub{ font-size:12px; font-weight:600; opacity:.85; display:block; margin-top:2px; }
+    .fb-micro{ margin:10px 0 0; font-size:13px; font-weight:600; color:rgba(21,32,51,.55); }
+    .fb-inline{ color:var(--fb-orange); font-weight:700; text-decoration:none; }
+    .fb-inline:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+    .fb-phone{
+      --pw:320px; --pmh:680px; background:#111; border-radius:30px; padding:8px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.07) inset, 0 18px 48px rgba(15,27,45,.18);
+      overflow:hidden; width:min(var(--pw), calc(var(--pmh) * 9 / 19.5), 100%);
+      max-width:100%; aspect-ratio:9 / 19.5; height:auto; margin:0 auto;
+    }
+    .fb-phone img{
+      width:100%; height:100%; object-fit:cover; object-position:center top;
+      border-radius:22px; display:block;
+    }
+    .fb-phone--show{ --pw:300px; --pmh:620px; }
+    .fb-phone--support{ --pw:260px; --pmh:540px; }
+
+    .fb-hero{ padding:12px 0 40px; }
+    .fb-hero__stage{
+      display:grid; grid-template-columns:minmax(0,1.05fr) minmax(260px,.8fr);
+      gap:24px 36px; align-items:center;
+    }
+    .fb-hero h1{
+      margin:0 0 14px; font-size:clamp(32px,4.2vw,50px); font-weight:800;
+      letter-spacing:-.045em; line-height:1.02; color:var(--fb-ink);
+    }
+    .fb-hero__sub{
+      margin:0 0 22px; max-width:32em; font-size:clamp(15px,1.6vw,18px);
+      line-height:1.5; color:var(--fb-muted);
+    }
+    .fb-hero__visual{ position:relative; justify-self:end; width:100%; max-width:380px; }
+    .fb-hero__glow{
+      position:absolute; inset:-14% -10% auto -10%; height:65%;
+      background:radial-gradient(ellipse at center, rgba(196,90,18,.16), transparent 70%);
+      pointer-events:none; z-index:0;
+    }
+    .fb-hero__visual .lp-phone{ position:relative; z-index:1; }
+
+    .fb-idea{
+      padding:36px 0; border-top:1px solid rgba(21,32,51,.08);
+      border-bottom:1px solid rgba(21,32,51,.08); background:var(--fb-sand);
+    }
+    .fb-idea__inner{ max-width:740px; }
+    .fb-idea h2{
+      margin:0 0 12px; font-size:clamp(24px,3vw,34px); font-weight:800;
+      letter-spacing:-.04em; line-height:1.08;
+    }
+    .fb-idea p{ margin:0; font-size:clamp(16px,1.7vw,19px); line-height:1.5; color:var(--fb-muted); max-width:34em; }
+
+    .fb-contrast{
+      padding:0; background:#1a2230; color:#f7efe4;
+    }
+    .fb-contrast__grid{
+      max-width:var(--fb-max); margin:0 auto;
+      display:grid; grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr);
+      gap:0 40px; align-items:center; padding:0 20px; min-height:540px;
+    }
+    .fb-contrast__media{ margin:0; align-self:stretch; display:flex; }
+    .fb-contrast__media img{
+      width:100%; max-width:440px; height:100%; min-height:500px;
+      object-fit:cover; object-position:center 40%; display:block;
+    }
+    .fb-contrast__copy{ padding:44px 0; max-width:34em; }
+    .fb-contrast .fb-eyebrow{ color:var(--fb-amber); }
+    .fb-contrast h2{
+      margin:0 0 12px; font-size:clamp(24px,3vw,34px); font-weight:800;
+      letter-spacing:-.04em; line-height:1.08; color:#fff;
+    }
+    .fb-contrast p{
+      margin:0 0 12px; font-size:clamp(15px,1.6vw,18px); line-height:1.5;
+      color:rgba(247,239,228,.78);
+    }
+    .fb-contrast p:last-child{ margin-bottom:0; }
+
+    .fb-caps{ padding:48px 0 28px; }
+    .fb-caps h2{
+      margin:0 0 10px; font-size:clamp(22px,2.7vw,30px); font-weight:800;
+      letter-spacing:-.035em; line-height:1.1;
+    }
+    .fb-caps__lede{ margin:0 0 22px; font-size:16px; line-height:1.5; color:var(--fb-muted); max-width:36em; }
+    .fb-caps__grid{
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px;
+    }
+    .fb-cap{
+      background:rgba(255,255,255,.78); border:1px solid rgba(21,32,51,.08);
+      border-radius:18px; padding:20px 18px; box-shadow:0 12px 32px rgba(15,27,45,.05);
+    }
+    .fb-cap__n{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:28px; height:28px; border-radius:50%; margin-bottom:12px;
+      background:rgba(196,90,18,.12); color:var(--fb-orange);
+      font-size:13px; font-weight:800;
+    }
+    .fb-cap h3{ margin:0 0 8px; font-size:17px; font-weight:800; letter-spacing:-.02em; }
+    .fb-cap p{ margin:0; font-size:14px; line-height:1.5; color:var(--fb-muted); }
+    .fb-caps__span{ grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+    .fb-feature{ padding:44px 0; }
+    .fb-feature__grid{
+      display:grid; grid-template-columns:minmax(0,1.1fr) minmax(240px,.75fr);
+      gap:28px 36px; align-items:center;
+    }
+    .fb-feature--flip .fb-feature__grid{
+      grid-template-columns:minmax(240px,.75fr) minmax(0,1.1fr);
+    }
+    .fb-feature--flip .fb-feature__copy{ order:2; }
+    .fb-feature--flip .fb-feature__media{ order:1; }
+    .fb-feature h2{
+      margin:0 0 8px; font-size:clamp(22px,2.6vw,30px); font-weight:800;
+      letter-spacing:-.035em; line-height:1.1;
+    }
+    .fb-feature__lede{ margin:0 0 14px; font-size:17px; line-height:1.4; color:var(--fb-muted); max-width:28em; }
+    .fb-feature ul{ margin:0; padding:0; list-style:none; }
+    .fb-feature li{
+      position:relative; padding:0 0 8px 18px; font-size:15px; line-height:1.45; color:var(--fb-muted);
+    }
+    .fb-feature li::before{
+      content:""; position:absolute; left:0; top:.55em; width:7px; height:7px;
+      border-radius:50%; background:var(--fb-orange);
+    }
+    .fb-feature__note{ margin:12px 0 0; font-size:14px; line-height:1.5; color:var(--fb-muted); max-width:34em; }
+
+    .fb-editorial{
+      margin:0; width:min(100%,400px); justify-self:end;
+    }
+    .fb-feature__media:has(.fb-editorial){ display:flex; justify-content:flex-end; }
+    .fb-editorial img{
+      display:block; width:100%; max-width:400px; height:auto;
+      aspect-ratio:2 / 3; object-fit:cover; border-radius:18px;
+      box-shadow:0 18px 40px rgba(15,27,45,.12);
+    }
+
+    .fb-arrive{
+      padding:48px 0;
+      background:rgba(235,227,212,.45);
+      border-top:1px solid rgba(21,32,51,.06);
+      border-bottom:1px solid rgba(21,32,51,.06);
+    }
+    .fb-arrive__grid{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+      gap:28px 36px;
+      align-items:center;
+    }
+    .fb-arrive h2{
+      margin:0 0 8px; font-size:clamp(22px,2.6vw,30px); font-weight:800;
+      letter-spacing:-.035em; line-height:1.1;
+    }
+    .fb-arrive__lede{
+      margin:0 0 14px; font-size:17px; line-height:1.4; color:var(--fb-muted); max-width:28em;
+    }
+    .fb-arrive ul{ margin:0; padding:0; list-style:none; }
+    .fb-arrive li{
+      position:relative; padding:0 0 8px 18px; font-size:15px; line-height:1.45; color:var(--fb-muted);
+    }
+    .fb-arrive li::before{
+      content:""; position:absolute; left:0; top:.55em; width:7px; height:7px;
+      border-radius:50%; background:var(--fb-orange);
+    }
+    .fb-arrive__note{ margin:12px 0 0; font-size:14px; line-height:1.5; color:var(--fb-muted); max-width:34em; }
+    .fb-arrive__media{ margin:0; }
+    .fb-arrive__media img{
+      display:block; width:100%; height:auto; max-height:420px;
+      object-fit:cover; object-position:center 45%;
+      border-radius:18px; box-shadow:0 18px 40px rgba(15,27,45,.12);
+      aspect-ratio:5 / 4;
+    }
+
+    .fb-scenarios{
+      padding:48px 0; background:var(--fb-sand);
+      border-top:1px solid rgba(21,32,51,.06); border-bottom:1px solid rgba(21,32,51,.06);
+    }
+    .fb-scenarios h2{
+      margin:0 0 8px; font-size:clamp(22px,2.7vw,30px); font-weight:800; letter-spacing:-.035em;
+    }
+    .fb-scenarios__lede{ margin:0 0 24px; font-size:16px; line-height:1.5; color:var(--fb-muted); max-width:36em; }
+    .fb-scenarios__grid{
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;
+    }
+    .fb-scene{
+      background:rgba(255,255,255,.88); border:1px solid rgba(21,32,51,.08);
+      border-radius:18px; overflow:hidden; box-shadow:0 12px 32px rgba(15,27,45,.05);
+      display:flex; flex-direction:column;
+    }
+    .fb-scene__img{
+      margin:0; aspect-ratio:4 / 3; overflow:hidden; background:#1a2230;
+    }
+    .fb-scene__img img{
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+    .fb-scene__body{ padding:18px 16px 20px; }
+    .fb-scene__label{
+      margin:0 0 8px; font-size:11px; font-weight:800; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--fb-orange);
+    }
+    .fb-scene h3{ margin:0 0 8px; font-size:18px; font-weight:800; letter-spacing:-.02em; }
+    .fb-scene p{ margin:0; font-size:14px; line-height:1.5; color:var(--fb-muted); }
+
+    .fb-final{
+      padding:56px 0 28px; text-align:center;
+      background:radial-gradient(560px 280px at 50% 0%, rgba(196,90,18,.1), transparent 70%), var(--fb-cream);
+    }
+    .fb-final h2{
+      margin:0 0 10px; font-size:clamp(24px,3.1vw,34px); font-weight:800;
+      letter-spacing:-.04em; line-height:1.08;
+    }
+    .fb-final__sub{ margin:0 auto 22px; max-width:28em; font-size:17px; line-height:1.45; color:var(--fb-muted); }
+    .fb-final .fb-cta{ margin:0 auto; }
+
+    .fb-faq{ padding:0 0 64px; max-width:680px; margin:0 auto; }
+    .fb-faq h2{ margin:0 0 16px; font-size:20px; font-weight:800; }
+    .fb-faq details{
+      border:1px solid rgba(21,32,51,.1); border-radius:12px; background:rgba(255,255,255,.7);
+      padding:12px 16px; margin:0 0 10px;
+    }
+    .fb-faq summary{ cursor:pointer; font-weight:700; font-size:15px; }
+    .fb-faq details p{ margin:10px 0 2px; font-size:14px; line-height:1.5; color:var(--fb-muted); }
+    .fb-faq details a{ color:var(--fb-orange); font-weight:700; }
+
+    .fb-more{
+      margin:0 auto 48px; max-width:var(--fb-max); padding:0 20px;
+      font-size:14px; color:var(--fb-muted);
+    }
+    .fb-more a{ color:var(--fb-orange); font-weight:700; text-decoration:none; }
+    .fb-more a:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+
+    .fb-audience{ padding:44px 0 24px; }
+    .fb-audience h2{
+      margin:0 0 10px; font-size:clamp(22px,2.7vw,30px); font-weight:800;
+      letter-spacing:-.035em; line-height:1.1;
+    }
+    .fb-audience__lede{ margin:0 0 20px; font-size:16px; line-height:1.5; color:var(--fb-muted); max-width:40em; }
+    .fb-audience__grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .fb-card{
+      background:rgba(255,255,255,.78); border:1px solid rgba(21,32,51,.08);
+      border-radius:18px; padding:20px 18px; box-shadow:0 12px 32px rgba(15,27,45,.05);
+    }
+    .fb-card h3{ margin:0 0 8px; font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.25; }
+    .fb-card p{ margin:0; font-size:14px; line-height:1.5; color:var(--fb-muted); }
+
+    .fb-photos{ padding:44px 0; background:var(--fb-sand); border-top:1px solid rgba(21,32,51,.06); border-bottom:1px solid rgba(21,32,51,.06); }
+    .fb-photos h2{ margin:0 0 8px; font-size:clamp(22px,2.6vw,28px); font-weight:800; letter-spacing:-.035em; }
+    .fb-photos__lede{ margin:0 0 20px; font-size:16px; line-height:1.45; color:var(--fb-muted); max-width:38em; }
+    .fb-photos__grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .fb-photos figure{ margin:0; border-radius:18px; overflow:hidden; background:#111; box-shadow:0 14px 34px rgba(15,27,45,.1); }
+    .fb-photos img{ display:block; width:100%; height:260px; object-fit:cover; }
+    .fb-photos figcaption{ padding:12px 14px 14px; font-size:13px; line-height:1.4; color:rgba(247,239,228,.82); background:#1a2230; }
+
+    @media (max-width:900px){
+      .fb-hero__stage, .fb-feature__grid, .fb-arrive__grid, .fb-audience__grid, .fb-photos__grid{ grid-template-columns:1fr; gap:20px; }
+      .fb-hero__visual{ justify-self:center; max-width:280px; order:3; }
+      .fb-feature--flip .fb-feature__copy, .fb-feature--flip .fb-feature__media{ order:unset; }
+      .fb-caps__grid{ grid-template-columns:1fr; }
+      .fb-caps__span{ grid-column:auto; grid-template-columns:1fr; }
+      .fb-scenarios__grid{ grid-template-columns:1fr; }
+      .fb-contrast__grid{ grid-template-columns:1fr; padding:0; min-height:0; }
+      .fb-contrast__media img{ max-width:none; min-height:420px; max-height:560px; }
+      .fb-contrast__copy{ padding:28px 20px 36px; }
+      .fb-feature__media:has(.fb-editorial){ justify-content:center; }
+      .fb-editorial{ margin-inline:auto; }
+      .fb-arrive__media img{ max-height:360px; }
+      .fb-photos img{ height:220px; }
+      .fb-phone--show{ --pw:280px; --pmh:600px; }
+    }
+    @media (max-width:420px){
+      .fb-hero h1{ font-size:30px; }
+      .fb-phone--show{ --pw:250px; --pmh:540px; }
+    }
+  </style>
+</head>
+<body class="fb">
+
+<header class="header lp-header fb-header">
+  <a class="brand" href="/" aria-label="SunNomad home">
+    <img class="brand__logo--hero" src="/assets/sunnomad-logo.png?v=20261112" alt="SunNomad logo" />
+  </a>
+  <a href="/" class="back-link">← Home</a>
+</header>
+
+<main>
+  <section class="fb-hero lp-hero">
+    <div class="fb-wrap lp-wrap lp-hero__stage fb-hero__stage">
+      <div>
+        <p class="fb-eyebrow">Campervan · Vanlife · Motorhome · RV · Camping</p>
+        <h1>Find Better Weather Within Driving Distance</h1>
+        <p class="fb-hero__sub">SunNomad is a weather map for campervan, vanlife, motorhome, RV and camping travellers. You don&rsquo;t need another forecast for where you already are — you need better weather within driving distance, and a clear call on whether the next stop is worth the miles.</p>
+        <a class="fb-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_find_better_weather&amp;mt=8">
+          <span class="fb-cta__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          </span>
+          <span>
+            <span class="fb-cta__label">Download on the App Store</span>
+            <span class="fb-cta__sub">SunNomad for iPhone</span>
+          </span>
+        </a>
+        <p class="fb-micro">For iPhone · No account needed to explore</p>
+      </div>
+      <div class="fb-hero__visual lp-hero__visual">
+        <div class="fb-hero__glow lp-hero__glow" aria-hidden="true"></div>
+        <div class="lp-phone lp-phone--hero">
+          <img
+            src="/assets/home-flow/01-map-overview.webp"
+            alt="SunNomad map comparing destination weather within a driving radius"
+            width="592"
+            height="1280"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-idea">
+    <div class="fb-wrap fb-idea__inner">
+      <h2>Local forecasts answer the wrong question</h2>
+      <p>When home is grey, wet or freezing, checking the same town again won&rsquo;t help. Flexible travellers can still move. SunNomad shows warmer, sunnier and drier places nearby — so you can decide where the van, motorhome or camping weekend goes next, not just what umbrella to carry.</p>
+    </div>
+  </section>
+
+  <section class="fb-audience" aria-labelledby="fb-audience-h">
+    <div class="fb-wrap">
+      <h2 id="fb-audience-h">Built for travellers who can still move</h2>
+      <p class="fb-audience__lede">If the plan can change with the forecast, the app should help you choose the next stop — not leave you refreshing one city forecast.</p>
+      <div class="fb-audience__grid">
+        <article class="fb-card">
+          <h3>Better weather within driving distance</h3>
+          <p>Set a radius and a day. See which places are sunnier, warmer or cooler before you burn fuel on a guess.</p>
+        </article>
+        <article class="fb-card">
+          <h3>Escape rain, cold or heat</h3>
+          <p>Prolonged grey? Heatwave? Move toward the break in the clouds — or the cooler stretch — without checking town after town.</p>
+        </article>
+        <article class="fb-card">
+          <h3>Campsites &amp; overnight parking</h3>
+          <p>Open <a class="fb-inline" href="#stop-stay">Stop &amp; Stay</a> for camping options, alternatives and local overnight notes on selected destinations.</p>
+        </article>
+        <article class="fb-card">
+          <h3>Practical destination notes</h3>
+          <p>Forecast, distance, weather badges and place context — so the next stop is more than a pretty pin. <a class="fb-inline" href="/destination-badges">Destination badges →</a></p>
+        </article>
+        <article class="fb-card">
+          <h3>Compare before you commit</h3>
+          <p>Side-by-side conditions and badges like Worth the Drive help you pick the stop that actually pays for the kilometres.</p>
+        </article>
+        <article class="fb-card">
+          <h3>Campervan to camping weekenders</h3>
+          <p>Same workflow whether you live in a van, tour in a motorhome or RV, or chase better weather for a camping weekend. Full walkthrough: <a class="fb-inline" href="/road-trip-weather">Road trip weather →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-contrast" aria-label="Gloomy start, sunny destination">
+    <div class="fb-contrast__grid">
+      <figure class="fb-contrast__media">
+        <img
+          src="/assets/road-trip-weather/worth-the-drive.webp"
+          alt="Looking through a rain-speckled windshield toward a sunny Mediterranean coastal beach at the end of the road"
+          width="760"
+          height="1142"
+          loading="lazy"
+        />
+      </figure>
+      <div class="fb-contrast__copy">
+        <p class="fb-eyebrow">Grey here. Clear over there</p>
+        <h2>The weather that matters is a drive away</h2>
+        <p>Rain on your street doesn&rsquo;t mean rain in every town in range. A cold front at home can sit next to a warmer, drier pocket a few hours down the road.</p>
+        <p>SunNomad exists for that gap — the difference between staying put and finding better weather within driving distance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-caps">
+    <div class="fb-wrap">
+      <h2>How SunNomad finds better weather near you</h2>
+      <p class="fb-caps__lede">Five moves that replace opening forecast after forecast for towns you might never visit.</p>
+      <div class="fb-caps__grid">
+        <article class="fb-cap">
+          <div class="fb-cap__n">1</div>
+          <h3>Compare destinations</h3>
+          <p>See sunshine, temperature and rain chance across places on one map — not a single-city readout.</p>
+        </article>
+        <article class="fb-cap">
+          <div class="fb-cap__n">2</div>
+          <h3>Set your travel radius</h3>
+          <p>Choose how far you&rsquo;re willing to drive. The map fills with destinations inside that circle only.</p>
+        </article>
+        <article class="fb-cap">
+          <div class="fb-cap__n">3</div>
+          <h3>Filter warmer, sunnier, drier</h3>
+          <p>Hunt for the break in the clouds: more sun, higher temps, or less rain than where you started.</p>
+        </article>
+        <div class="fb-caps__span">
+          <article class="fb-cap">
+            <div class="fb-cap__n">4</div>
+            <h3>Decide if it&rsquo;s worth the drive</h3>
+            <p>Distance sits next to the forecast. Badges like Worth the Drive flag when the weather gain pays for the kilometres.</p>
+          </article>
+          <article class="fb-cap">
+            <div class="fb-cap__n">5</div>
+            <h3>Discover places you hadn&rsquo;t considered</h3>
+            <p>Small towns, coastal pockets and inland escapes show up because the weather is better — not because they topped a tourist list.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-feature">
+    <div class="fb-wrap fb-feature__grid">
+      <div class="fb-feature__copy">
+        <h2>Real destination comparisons on the map</h2>
+        <p class="fb-feature__lede">Pick a day. Scan your radius. Spot the upgrade.</p>
+        <ul>
+          <li>Today through +10 for weekend planning</li>
+          <li>Landscape filters for coast, mountains and lakes</li>
+          <li>Weather badges that answer &ldquo;better than home?&rdquo;</li>
+        </ul>
+        <p class="fb-feature__note">Looking for the classic &ldquo;where is it sunny near me&rdquo; angle? <a class="fb-inline" href="/sunny-near-me">Sunny Near Me →</a></p>
+      </div>
+      <div class="fb-feature__media">
+        <div class="fb-phone fb-phone--show">
+          <img
+            src="/assets/home-flow/02-best-match-tip.webp"
+            alt="SunNomad weather map highlighting Best Match within driving distance"
+            width="592"
+            height="1280"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-arrive" aria-label="Sunny destination within driving distance">
+    <div class="fb-wrap fb-arrive__grid">
+      <div>
+        <p class="fb-eyebrow">You made it</p>
+        <h2>Better weather is often a coastal overlook, not a flight</h2>
+        <p class="fb-arrive__lede">When inland is stuck under cloud, sunnier stretches sit within a drive you can actually take.</p>
+        <ul>
+          <li>Compare drive time against the forecast gain before you pack</li>
+          <li>Chase Mediterranean light when home is grey</li>
+          <li>Open <a class="fb-inline" href="#stop-stay">Stop &amp; Stay</a> for campsites and overnight notes when you decide to stay</li>
+        </ul>
+        <p class="fb-arrive__note">Planning a longer run? <a class="fb-inline" href="/road-trip-weather">Road trip weather guide →</a></p>
+      </div>
+      <figure class="fb-arrive__media">
+        <img
+          src="/assets/find-better-weather/find-better-weather-sunset.webp"
+          alt="SunNomad camper van parked on a sunny coastal overlook at sunset — better weather within driving distance"
+          width="1402"
+          height="1122"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+
+  <section class="fb-feature" id="stop-stay">
+    <div class="fb-wrap fb-feature__grid">
+      <div class="fb-feature__copy">
+        <h2>Stop &amp; Stay — campsites and overnight notes</h2>
+        <p class="fb-feature__lede">A better weather window still needs somewhere to sleep</p>
+        <ul>
+          <li>Best overnight option and an alternative on selected destinations</li>
+          <li>Campsite, motorhome stopover and overnight parking context where it helps</li>
+          <li>Local wild-camping or parking rules when they change the plan</li>
+        </ul>
+        <p class="fb-feature__note">Weather and stay notes stay together — so campervan, RV and camping travellers can decide the next stop without juggling five apps. <a class="fb-inline" href="/road-trip-weather#stop-stay">More on Stop &amp; Stay →</a></p>
+      </div>
+      <div class="fb-feature__media">
+        <div class="fb-phone fb-phone--support">
+          <img
+            src="/assets/moab_stopstay.webp"
+            alt="SunNomad Stop and Stay overnight options for Moab"
+            width="853"
+            height="1844"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-scenarios" aria-labelledby="fb-scenarios-h">
+    <div class="fb-wrap">
+      <h2 id="fb-scenarios-h">Three escapes the forecast at home won&rsquo;t suggest</h2>
+      <p class="fb-scenarios__lede">Same question, different season: where is the weather better within a drive I can actually take?</p>
+      <div class="fb-scenarios__grid">
+        <article class="fb-scene">
+          <figure class="fb-scene__img">
+            <img
+              src="/assets/someday/someday-de-hero-passat.webp"
+              alt="Loaded station wagon on a sunny Mediterranean coastal road"
+              width="1170"
+              height="1755"
+              loading="lazy"
+            />
+          </figure>
+          <div class="fb-scene__body">
+            <p class="fb-scene__label">Weekend escape</p>
+            <h3>Sunshine this weekend</h3>
+            <p>Grey Friday at home? Flip to Saturday and Sunday, tighten the radius to a realistic drive, and find sunny places nearby before the weekend is wasted indoors.</p>
+          </div>
+        </article>
+        <article class="fb-scene">
+          <figure class="fb-scene__img">
+            <img
+              src="/assets/update-v110-escape-november.webp"
+              alt="Warm coastal cafe escape from cold November weather"
+              width="540"
+              height="720"
+              loading="lazy"
+            />
+          </figure>
+          <div class="fb-scene__body">
+            <p class="fb-scene__label">Winter escape</p>
+            <h3>Warmer near me when it&rsquo;s cold</h3>
+            <p>Short days and cold snaps still leave warmer pockets in range. Filter for temperature, check the drive, and decide if a short winter escape beats another week under the same forecast.</p>
+          </div>
+        </article>
+        <article class="fb-scene">
+          <figure class="fb-scene__img">
+            <img
+              src="/assets/sunny-near-me/break-in-the-clouds.webp"
+              alt="Break of sunlight on a stormy beach next to a travel trailer"
+              width="682"
+              height="1024"
+              loading="lazy"
+            />
+          </figure>
+          <div class="fb-scene__body">
+            <p class="fb-scene__label">Rainy-day escape</p>
+            <h3>Drier weather within driving distance</h3>
+            <p>When rain is locked over your town, look for drier or sunnier destinations in the same radius. The break in the clouds is often closer than another day of local forecasts suggests.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-feature">
+    <div class="fb-wrap fb-feature__grid">
+      <div class="fb-feature__copy">
+        <h2>Is better weather worth the drive?</h2>
+        <p class="fb-feature__lede">The last step is a decision, not another icon</p>
+        <ul>
+          <li>See distance next to the forecast for every destination</li>
+          <li>Worth the Drive when the weather gain justifies the kilometres</li>
+          <li>Open the place for badges, details and overnight notes</li>
+        </ul>
+        <p class="fb-feature__note"><a class="fb-inline" href="/weather-badges">Every weather badge explained →</a></p>
+      </div>
+      <div class="fb-feature__media">
+        <div class="fb-phone fb-phone--support">
+          <img
+            src="/assets/road-trip-weather/02-worth-the-drive.webp"
+            alt="SunNomad destination detail showing Worth the Drive and weather comparison"
+            width="853"
+            height="1844"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="fb-photos" aria-labelledby="fb-photos-h">
+    <div class="fb-wrap">
+      <h2 id="fb-photos-h">From the road — not stock filler</h2>
+      <p class="fb-photos__lede">Campervan mornings, coastal roads and dog travel from the SunNomad / Someday collection — the same world the app is built for.</p>
+      <div class="fb-photos__grid">
+        <figure>
+          <img src="/assets/about-three-dogs.webp" width="990" height="660" alt="Three dogs looking out from a campervan toward sunlit mountains" loading="lazy" decoding="async" />
+          <figcaption>Dog travel, mountain light — waiting for the break in the weather</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/someday/someday-adriatic.webp" width="1200" height="800" alt="Driving a coastal Adriatic road from a campervan at golden hour" loading="lazy" decoding="async" />
+          <figcaption>Coastal road miles — map on the dash, sun on the water</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/someday/someday-better-equipped.webp" width="1200" height="800" alt="Traveller and three dogs asleep in a campervan with open doors to dunes and sea" loading="lazy" decoding="async" />
+          <figcaption>Wake up where the overnight stop actually works</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="fb-final">
+    <div class="fb-wrap">
+      <h2>Find better weather near me</h2>
+      <p class="fb-final__sub">Set your radius. Compare destinations. Check Stop &amp; Stay. Go where the weather is actually better.</p>
+      <a class="fb-cta" href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website_find_better_weather&amp;mt=8">
+        <span class="fb-cta__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        </span>
+        <span>
+          <span class="fb-cta__label">Download SunNomad</span>
+          <span class="fb-cta__sub">Available now for iPhone</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="fb-wrap fb-faq" aria-labelledby="fb-faq-h">
+    <h2 id="fb-faq-h">FAQ</h2>
+    <details>
+      <summary>Is SunNomad a campervan or vanlife weather app?</summary>
+      <p>Yes. SunNomad is built for flexible travellers in a campervan, motorhome or RV — and for camping trips where the next stop still depends on the weather. Set a radius, pick a day, compare destinations, then open Stop &amp; Stay for overnight notes.</p>
+    </details>
+    <details>
+      <summary>How do I find better weather near me?</summary>
+      <p>Open SunNomad, set a driving radius and pick a day up to +10. The map compares destinations in range so you can see where it is warmer, sunnier or drier than home — instead of refreshing the forecast for your current location. Also see <a href="/sunny-near-me">Where is it sunny near me?</a></p>
+    </details>
+    <details>
+      <summary>Can I escape rain, cold or heat?</summary>
+      <p>Yes. Compare destinations against home weather on one map. Chase sun after prolonged rain, find cooler air in a heatwave, or move toward milder nights — without checking town after town.</p>
+    </details>
+    <details>
+      <summary>Does it show campsites and overnight parking?</summary>
+      <p>Selected destinations include Stop &amp; Stay notes: a best overnight option, an alternative, and local wild-camping or parking rules where relevant. More in the <a href="/road-trip-weather#stop-stay">road trip weather guide</a>.</p>
+    </details>
+    <details>
+      <summary>Where should I go for sunshine this weekend?</summary>
+      <p>Use the day picker for Saturday or Sunday. Compare sunny places nearby, then check whether badges like Sun King or Worth the Drive make the drive feel justified.</p>
+    </details>
+    <details>
+      <summary>Is SunNomad just another weather forecast app?</summary>
+      <p>No. Most apps tell you what to expect where you already are. SunNomad answers where the weather is better within driving distance, and whether that improvement is worth the drive. Free on iPhone.</p>
+    </details>
+    <details>
+      <summary>Where can I use it?</summary>
+      <p>United States, Canada, Mexico, Europe, Turkey and North Africa.</p>
+    </details>
+  </section>
+
+  <p class="fb-more">
+    Also useful:
+    <a href="/sunny-near-me">Where is it sunny near me?</a> ·
+    <a href="/road-trip-weather">Road trip weather</a> ·
+    <a href="/road-trip-weather#stop-stay">Stop &amp; Stay</a> ·
+    <a href="/weather-badges">Weather badges</a> ·
+    <a href="/destination-badges">Destination badges</a> ·
+    <a href="/someday/">It&rsquo;s Someday</a>
+  </p>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="/assets/goldieapps.png" alt="GoldieApps" width="76" height="76" />
+        <div class="footer__brand-text">
+          <div class="footer__brand-name">GoldieApps</div>
+          <p class="footer__tagline">Built for van life. Inspired by dog life.</p>
+        </div>
+      </div>
+      <nav class="footer__col" aria-labelledby="footer-heading-sunnomad">
+        <h2 class="footer__col-title" id="footer-heading-sunnomad">SunNomad</h2>
+        <ul class="footer__links">
+          <li><a href="/features">Features</a></li>
+          <li><a href="/updates.html">Updates</a></li>
+          <li><a href="/weather-badges">Weather Badges</a></li>
+          <li><a href="/destination-badges">Destination Badges</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="footer-heading-discover">
+        <h2 class="footer__col-title" id="footer-heading-discover">Discover</h2>
+        <ul class="footer__links">
+          <li><a href="/find-better-weather/">Find Better Weather</a></li>
+          <li><a href="/road-trip-weather">Road Trip Weather</a></li>
+          <li><a href="/sunny-near-me">Sunny Near Me</a></li>
+          <li><a href="/the-art-of-feedback">The Art of Feedback</a></li>
+          <li><a href="/someday/">It's Someday</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col footer__col--contact" aria-labelledby="footer-heading-contact">
+        <h2 class="footer__col-title" id="footer-heading-contact">Get in touch</h2>
+        <ul class="footer__links">
+          <li><a href="/support">Support</a></li>
+          <li><a href="mailto:hola@sunnomad.app">Contact</a></li>
+          <li><a href="https://www.linkedin.com/company/goldieapps" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copy">© <span class="footer__year">2026</span> GoldieApps</div>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="/privacy">Privacy</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>(function(){var y=document.querySelectorAll(".footer__year"),n=new Date().getFullYear();for(var i=0;i<y.length;i++)y[i].textContent=n;})();</script>
+
+</body>
+</html>
