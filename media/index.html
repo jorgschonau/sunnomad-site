@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SunNomad Media Kit — Screenshots and Logo</title>
-  <meta name="description" content="Screenshots, logo and the current SunNomad release poster. A weather map for road trips, free on iPhone." />
+  <title>Press &amp; Media Kit — SunNomad</title>
+  <meta name="description" content="Press kit for SunNomad: app screenshots, logo, press banner and campaign artwork. A weather discovery app for road trippers, campers and flexible travellers." />
   <meta name="theme-color" content="#f4efe6" />
   <link rel="canonical" href="https://sunnomad.app/media/" />
-  <meta property="og:title" content="SunNomad Media Kit" />
-  <meta property="og:description" content="Screenshots, logo and the current release poster for SunNomad." />
+  <meta property="og:title" content="Press &amp; Media Kit — SunNomad" />
+  <meta property="og:description" content="Screenshots, logo, press banner and campaign artwork for editorial coverage of SunNomad." />
   <meta property="og:url" content="https://sunnomad.app/media/" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://sunnomad.app/assets/update-v123-maps-boats-automobiles.webp" />
+  <meta property="og:image" content="https://sunnomad.app/assets/media/preview/press-banner.webp" />
   <link rel="icon" href="/assets/logo.png" />
   <link rel="stylesheet" href="/styles.css?v=20261210lp" />
   <style>
@@ -25,17 +25,24 @@
       margin:0 0 12px; font-size:clamp(34px,4.4vw,52px); font-weight:800;
       letter-spacing:-.045em; line-height:1.02;
     }
-    .md-lead{ margin:0 0 10px; max-width:38em; font-size:18px; line-height:1.5; color:var(--muted); }
-    .md-note{ margin:0 0 28px; max-width:38em; font-size:15px; line-height:1.5; color:var(--muted); }
-    .md-note a, .md-card a{ color:var(--accent); font-weight:700; }
+    .md-lead{ margin:0 0 10px; max-width:40em; font-size:18px; line-height:1.5; color:var(--muted); }
+    .md-note{ margin:0 0 18px; max-width:40em; font-size:15px; line-height:1.5; color:var(--muted); }
+    .md-note a, .md-card a, .md-story a, .md-rights a{ color:var(--accent); font-weight:700; }
+    .md-actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 8px; }
+    .md-actions .btn{ text-decoration:none; }
+    .md-android{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 14px; border-radius:14px; border:1px solid var(--line);
+      background:rgba(255,255,255,.7); color:var(--muted); font-size:14px; font-weight:700;
+    }
     .md-wrap h2{
       margin:36px 0 14px; font-size:clamp(22px,2.6vw,30px); font-weight:800;
       letter-spacing:-.035em;
     }
     .md-grid{
-      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px;
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px;
     }
-    .md-grid--brand{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .md-grid--shots{ grid-template-columns:repeat(3,minmax(0,1fr)); }
     .md-card{
       background:rgba(255,255,255,.82); border:1px solid rgba(21,32,51,.08);
       border-radius:18px; padding:14px; box-shadow:0 10px 28px rgba(15,27,45,.05);
@@ -43,16 +50,43 @@
     .md-card img{
       width:100%; height:auto; border-radius:12px; background:#fff;
     }
-    .md-card--logo img{ background:#0b1220; padding:18px; object-fit:contain; aspect-ratio:1 / 1; }
+    .md-card--logo img{
+      background:
+        linear-gradient(45deg, #efe6d6 25%, transparent 25%),
+        linear-gradient(-45deg, #efe6d6 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #efe6d6 75%),
+        linear-gradient(-45deg, transparent 75%, #efe6d6 75%);
+      background-size:16px 16px;
+      background-position:0 0, 0 8px, 8px -8px, -8px 0;
+      background-color:#f7f1e6;
+      padding:18px; object-fit:contain;
+    }
     .md-card--icon img{ background:#f7f1e6; object-fit:contain; }
+    .md-card--wide{ grid-column:1 / -1; }
     .md-card strong{ display:block; margin:12px 0 4px; font-size:15px; }
     .md-card span{ display:block; margin:0 0 8px; font-size:13px; line-height:1.4; color:var(--muted); }
-    .md-contact{ margin-top:40px; font-size:16px; line-height:1.5; color:var(--muted); }
+    .md-missing{
+      margin:14px 0 0; max-width:46em; font-size:14px; line-height:1.5; color:var(--muted);
+    }
+    .md-story{
+      display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+      gap:22px; align-items:center;
+      background:rgba(255,255,255,.82); border:1px solid rgba(21,32,51,.08);
+      border-radius:18px; padding:18px; box-shadow:0 10px 28px rgba(15,27,45,.05);
+    }
+    .md-story p{ margin:0 0 10px; font-size:16px; line-height:1.55; color:var(--muted); }
+    .md-story p:last-child{ margin:0; }
+    .md-story img{ width:100%; height:auto; border-radius:12px; }
+    .md-rights{ margin:16px 0 0; font-size:15px; line-height:1.5; color:var(--muted); }
+    .md-contact{ margin-top:28px; font-size:16px; line-height:1.5; color:var(--muted); }
+    .md-contact a{ color:var(--accent); font-weight:700; }
     @media (max-width:860px){
-      .md-grid, .md-grid--brand{ grid-template-columns:1fr 1fr; }
+      .md-grid, .md-grid--shots{ grid-template-columns:1fr 1fr; }
+      .md-story{ grid-template-columns:1fr; }
     }
     @media (max-width:520px){
-      .md-grid, .md-grid--brand{ grid-template-columns:1fr; }
+      .md-grid, .md-grid--shots{ grid-template-columns:1fr; }
+      .md-actions .btn{ width:100%; justify-content:center; }
     }
   </style>
 </head>
@@ -67,61 +101,116 @@
 
 <main class="md-wrap">
   <p class="md-eyebrow">Media</p>
-  <h1>Screenshots and logo</h1>
-  <p class="md-lead">SunNomad is a weather map for road trips. It compares destinations within driving distance and shows which ones are worth the drive.</p>
-  <p class="md-note">Free on iPhone. <a href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website&amp;mt=8">App Store</a> · <a href="mailto:hola@sunnomad.app">hola@sunnomad.app</a></p>
+  <h1>Press &amp; Media Kit</h1>
+  <p class="md-lead">SunNomad is an independently developed weather discovery app for road trippers, campers and flexible travellers. Instead of forecasting the weather at a fixed destination, it helps you discover where to go for better weather.</p>
+  <p class="md-note">Born on the road, travelling across Europe in a campervan with three dogs.</p>
+  <p class="md-note">
+    <a href="https://apps.apple.com/app/apple-store/id6759536165?pt=128581418&amp;ct=website&amp;mt=8">App Store</a>
+    · <a href="https://sunnomad.app/">Website</a>
+    · <a href="mailto:hola@sunnomad.app">hola@sunnomad.app</a>
+    · Android coming soon
+  </p>
+  <div class="md-actions">
+    <a class="btn btn--dark" href="/assets/media/download/SunNomad-Press-Kit.zip" download="SunNomad-Press-Kit.zip">Download complete press kit (.zip)</a>
+    <span class="md-android">ZIP · 3.4 MB · 12 files</span>
+  </div>
 
-  <h2>Logo</h2>
-  <div class="md-grid md-grid--brand">
+  <h2>App Screenshots</h2>
+  <div class="md-grid md-grid--shots">
+    <article class="md-card">
+      <img src="/assets/media/preview/weather-map.webp" alt="SunNomad weather map with destinations inside a driving radius" width="1170" height="2532" />
+      <strong>Weather Map</strong>
+      <span>Preview WebP · Download JPEG · 1170 × 2532</span>
+      <a href="/assets/media/download/sunnomad-weather-map.jpg" download="sunnomad-weather-map.jpg">Download JPEG</a>
+    </article>
+    <article class="md-card">
+      <img src="/assets/media/preview/best-match.webp" alt="SunNomad Best Match suggestion for Laguna Beach" width="1170" height="2532" loading="lazy" />
+      <strong>Best Match</strong>
+      <span>Preview WebP · Download JPEG · 1170 × 2532</span>
+      <a href="/assets/media/download/sunnomad-best-match.jpg" download="sunnomad-best-match.jpg">Download JPEG</a>
+    </article>
+    <article class="md-card">
+      <img src="/assets/media/preview/destination-details.webp" alt="SunNomad destination details for Laguna Beach" width="1170" height="2532" loading="lazy" />
+      <strong>Destination Details</strong>
+      <span>Preview WebP · Download JPEG · 1170 × 2532</span>
+      <a href="/assets/media/download/sunnomad-destination-details.jpg" download="sunnomad-destination-details.jpg">Download JPEG</a>
+    </article>
+    <article class="md-card">
+      <img src="/assets/media/preview/feelin-lucky.webp" alt="SunNomad Feelin’ Lucky screen with mood and distance choices" width="1170" height="2532" loading="lazy" />
+      <strong>Feelin’ Lucky</strong>
+      <span>Preview WebP · Download JPEG · 1170 × 2532</span>
+      <a href="/assets/media/download/sunnomad-feelin-lucky.jpg" download="sunnomad-feelin-lucky.jpg">Download JPEG</a>
+    </article>
+    <article class="md-card">
+      <img src="/assets/media/preview/stop-and-stay.webp" alt="SunNomad Stop and Stay notes for Moab" width="1170" height="2532" loading="lazy" />
+      <strong>Stop &amp; Stay</strong>
+      <span>Preview WebP · Download JPEG · 1170 × 2532</span>
+      <a href="/assets/media/download/sunnomad-stop-and-stay.jpg" download="sunnomad-stop-and-stay.jpg">Download JPEG</a>
+    </article>
+  </div>
+  <p class="md-missing">Vintage Road Atlas: no clean production screenshot is available. The captures on file are from a development build and show debug overlays, so they are not included.</p>
+
+  <h2>Brand Assets</h2>
+  <div class="md-grid">
     <article class="md-card md-card--icon">
-      <img src="/assets/logo_appicon.png" alt="SunNomad app icon with a camper van and a sunset" width="1024" height="1024" />
+      <img src="/assets/media/preview/app-icon.webp" alt="SunNomad app icon with a camper van and a sunset" width="1024" height="1024" />
       <strong>App icon</strong>
-      <span>1024 × 1024 PNG</span>
-      <a href="/assets/logo_appicon.png" download="sunnomad-app-icon.png">Download</a>
+      <span>Preview WebP · Download PNG · 1024 × 1024</span>
+      <a href="/assets/media/download/sunnomad-app-icon.png" download="sunnomad-app-icon.png">Download PNG</a>
     </article>
     <article class="md-card md-card--logo">
-      <img src="/assets/sunnomad-logo.png" alt="SunNomad wordmark with the camper-van badge on a dark background" width="1024" height="359" />
-      <strong>Wordmark</strong>
-      <span>1024 × 359 PNG, dark background</span>
-      <a href="/assets/sunnomad-logo.png" download="sunnomad-logo.png">Download</a>
+      <img src="/assets/media/preview/logo.webp" alt="SunNomad logo with camper-van badge, wordmark and tagline on a transparent background" width="2048" height="718" />
+      <strong>SunNomad logo</strong>
+      <span>Preview WebP · Download PNG · 2048 × 718 · transparent background</span>
+      <a href="/assets/media/download/sunnomad-logo.png" download="sunnomad-logo.png">Download PNG</a>
     </article>
-    <article class="md-card">
-      <img src="/assets/update-v123-maps-boats-automobiles.webp" alt="SunNomad 1.2.3 poster: Maps, Boats and Automobiles" width="512" height="768" />
-      <strong>Current release poster</strong>
-      <span>Version 1.2.3 · 512 × 768 WebP</span>
-      <a href="/assets/update-v123-maps-boats-automobiles.webp" download="sunnomad-1-2-3.webp">Download</a>
+    <article class="md-card md-card--wide">
+      <img src="/assets/media/preview/press-banner.webp" alt="Landscape press banner: a camper van on the Amalfi Coast at sunset, with the SunNomad name on the van" width="1672" height="941" loading="lazy" />
+      <strong>Press banner</strong>
+      <span>Preview WebP · Download JPEG · 1672 × 941 · landscape</span>
+      <a href="/assets/media/download/sunnomad-press-banner.jpg" download="sunnomad-press-banner.jpg">Download JPEG</a>
     </article>
   </div>
 
-  <h2>Screenshots</h2>
+  <h2>The Story Behind SunNomad</h2>
+  <div class="md-story">
+    <div>
+      <p>SunNomad was built on the road, while travelling across Europe in a campervan with Dana, Mila and Goldie.</p>
+      <p>The question was practical: not what the weather would be in one place, but where to go next for better weather. The three dogs made the preference clear. They wanted sunshine.</p>
+    </div>
+    <img src="/assets/media/preview/three-dogs.webp" alt="Dana, Mila and Goldie looking out from a camper van toward sunlit mountains and a grey valley" width="660" height="440" loading="lazy" />
+  </div>
+  <p class="md-rights"><a href="/assets/media/download/sunnomad-three-dogs.jpg" download="sunnomad-three-dogs.jpg">Download story image</a> · Preview WebP · Download JPEG · 660 × 440</p>
+
+  <h2>Campaign Artwork</h2>
   <div class="md-grid">
     <article class="md-card">
-      <img src="/assets/home-flow/01-map-overview.webp" alt="SunNomad weather map with destinations inside a driving radius" width="592" height="1280" />
-      <strong>Weather map</strong>
-      <span>592 × 1280 WebP</span>
-      <a href="/assets/home-flow/01-map-overview.webp" download="sunnomad-weather-map.webp">Download</a>
+      <img src="/assets/media/preview/maps-boats-automobiles.webp" alt="SunNomad 1.2.3 poster: Maps, Boats and Automobiles" width="1080" height="1350" loading="lazy" />
+      <strong>Maps, Boats &amp; Automobiles</strong>
+      <span>Version 1.2.3 · Preview WebP · Download JPEG · 1080 × 1350</span>
+      <a href="/assets/media/download/sunnomad-maps-boats-automobiles.jpg" download="sunnomad-maps-boats-automobiles.jpg">Download JPEG</a>
     </article>
     <article class="md-card">
-      <img src="/assets/home-flow/02-best-match-tip.webp" alt="SunNomad Best Match suggestion for Laguna Beach" width="592" height="1280" loading="lazy" />
-      <strong>Best Match</strong>
-      <span>592 × 1280 WebP</span>
-      <a href="/assets/home-flow/02-best-match-tip.webp" download="sunnomad-best-match.webp">Download</a>
+      <img src="/assets/media/preview/the-good-the-bad-the-mediocre.webp" alt="SunNomad 1.2.2 poster: The Good, the Bad, the Mediocre" width="900" height="1350" loading="lazy" />
+      <strong>The Good, the Bad, the Mediocre</strong>
+      <span>Version 1.2.2 · Preview WebP · Download JPEG · 900 × 1350</span>
+      <a href="/assets/media/download/sunnomad-the-good-the-bad-the-mediocre.jpg" download="sunnomad-the-good-the-bad-the-mediocre.jpg">Download JPEG</a>
     </article>
     <article class="md-card">
-      <img src="/assets/home-flow/03-best-match-detail.webp" alt="SunNomad destination detail for Laguna Beach with weather badges" width="592" height="1280" loading="lazy" />
-      <strong>Destination</strong>
-      <span>592 × 1280 WebP</span>
-      <a href="/assets/home-flow/03-best-match-detail.webp" download="sunnomad-destination.webp">Download</a>
-    </article>
-    <article class="md-card">
-      <img src="/assets/moab_stopstay.webp" alt="SunNomad Stop and Stay notes for Moab" width="1170" height="2533" loading="lazy" />
-      <strong>Stop &amp; Stay</strong>
-      <span>1170 × 2533 WebP</span>
-      <a href="/assets/moab_stopstay.webp" download="sunnomad-stop-and-stay.webp">Download</a>
+      <img src="/assets/media/preview/the-map-has-spoken.webp" alt="SunNomad 1.2.1 poster: The Map Has Spoken" width="819" height="1024" loading="lazy" />
+      <strong>The Map Has Spoken</strong>
+      <span>Version 1.2.1 · Preview WebP · Download JPEG · 819 × 1024</span>
+      <a href="/assets/media/download/sunnomad-the-map-has-spoken.jpg" download="sunnomad-the-map-has-spoken.jpg">Download JPEG</a>
     </article>
   </div>
 
-  <p class="md-contact">Questions or a higher-resolution file: <a href="mailto:hola@sunnomad.app">hola@sunnomad.app</a></p>
+  <h2>Downloads</h2>
+  <p class="md-note">Website previews are WebP. Press downloads are PNG or JPEG at the original pixel size, with light compression. The ZIP contains the screenshots, logo, app icon, press banner, story image and campaign artwork.</p>
+  <div class="md-actions">
+    <a class="btn btn--dark" href="/assets/media/download/SunNomad-Press-Kit.zip" download="SunNomad-Press-Kit.zip">Download complete press kit (.zip)</a>
+  </div>
+  <p class="md-rights">All assets may be used for editorial coverage of SunNomad.</p>
+  <p class="md-contact">Questions: <a href="mailto:hola@sunnomad.app">hola@sunnomad.app</a></p>
 </main>
 
 <footer class="footer" role="contentinfo">
